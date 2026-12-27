@@ -112,19 +112,19 @@ tpsit-5-sistemi-distribuiti/
 
 | ID | Padre | Percorso Cartella | Titolo del Modulo | Ruolo (`type`) | Durata (min) | Prerequisiti | Generatore Esercizi | Stato | Drive Folder ID (opz.) |
 | :--- | :--- | :--- | :--- | :--- | :-: | :--- | :-: | :--- | :--- |
-| `T1` | — | `01_T1_Da_Socket_a_WebSocket` | Dai Socket TCP ai WebSocket: Handshake RFC 6455 | `mandatory` | 120 | — | Sì | Pronto | — |
-| `T2` | — | `02_T2_Server_WebSocket_Java_JSON` | Server WebSocket Concorrente in Java con Gson e Messaggi JSON+MD | `core` | 120 | `T1` | Sì | Pronto | — |
-| `T3` | — | `03_T3_Client_Eterogenei_Swing_Web` | Interoperabilità Live: Client Desktop Java Swing (EDT) e Dashboard Web | `core` | 180 | `T2` | Sì | Pronto | — |
-| `T4` | — | `04_T4_Architetture_RealTime_MQTT` | Polling, SSE, WebSocket e MQTT: Scegliere il Protocollo Real-Time | `core` | 60 | `T3` | Sì | Pronto | — |
-| `T5` | — | `05_T5_Git_GitHub_Workflow` | Git & GitHub Workflow: .gitignore, Branch, Pull Request e Conflitti | `mandatory` | 180 | `T3` | No | Pronto | — |
-| `T6` | — | `06_T6_Architetture_Distribuite_REST_SOAP` | Architetture Distribuite, Web Services REST/JSON e Confronto SOAP/XML | `core` | 120 | `T4` | Sì | Pronto | — |
-| `T7` | — | `07_T7_MicroAPI_PHP_Token_Testing` | Micro-API REST Stateless su XAMPP, Auth Token, CORS e Testing (curl) | `core` | 150 | `T5`, `T6` | Sì | Pronto | — |
-| `T8` | — | `08_T8_Client_Swing_HttpClient_Ibrido` | Client Java Swing con HttpClient e Integrazione Ibrida REST + WebSocket | `core` | 150 | `T3`, `T7` | Sì | Pronto | — |
-| `T9` | — | `09_T9_Verifica_Intermedia_SmartCampus` | Palestra e Verifica Pratica Intermedia: Modulo Smart Campus | `mandatory` | 120 | `T7`, `T8` | No | Pronto | — |
-| `T10` | — | `10_T10_IA_Consapevole_CodeReview` | Uso Critico dell'IA nel Coding: Caccia alle Allucinazioni, Test e Sicurezza | `core` | 180 | `T5`, `T8` | Sì | Pronto | — |
-| `T11` | — | `11_T11_Docker_CICD_Cloud_Concettuale` | Container (Docker/Compose), CI/CD GitHub Actions e Cloud in Produzione | `advanced` | 180 | `T5`, `T8` | Sì | Pronto | — |
-| `T12` | — | `12_T12_Difesa_Progetto_Colloquio_Esame` | Difesa Orale Smart Campus, Capolavoro e Tracce Esame di Stato | `advanced` | 120 | `T9`, `T10`, `T11` | No | Pronto | — |
-| `T13` | — | `13_T13_Verifica_Finale_Sistemi_Distribuiti` | Palestra e Verifica Finale Completa: Sistemi Distribuiti (stile Esame) | `mandatory` | 120 | `T9`, `T10`, `T11`, `T12` | No | Pronto | — |
+| `T1` | — | `01_T1_Da_Socket_a_WebSocket` | Dai Socket TCP ai WebSocket: Handshake RFC 6455 | `mandatory` | 120 | — | Sì | Pronto | `1_kJ8G9_pfz1P2HfgzLRiw9yBjuklOtBN` |
+| `T2` | — | `02_T2_Server_WebSocket_Java_JSON` | Server WebSocket Concorrente in Java con Gson e Messaggi JSON+MD | `core` | 120 | `T1` | Sì | Pronto | `1ez3Pl_bHR-QnWhcxuUXW5ABMkykgLHZE` |
+| `T3` | — | `03_T3_Client_Eterogenei_Swing_Web` | Interoperabilità Live: Client Desktop Java Swing (EDT) e Dashboard Web | `core` | 180 | `T2` | Sì | Pronto | `1TmyjXXk3zjh8uDtzhTAb2ERehIn7mtWy` |
+| `T4` | — | `04_T4_Architetture_RealTime_MQTT` | Polling, SSE, WebSocket e MQTT: Scegliere il Protocollo Real-Time | `core` | 60 | `T3` | Sì | Pronto | `1wlYjykjsz0r5dd9x0VwbcwpNtbo7KkWm` |
+| `T5` | — | `05_T5_Git_GitHub_Workflow` | Git & GitHub Workflow: .gitignore, Branch, Pull Request e Conflitti | `mandatory` | 180 | `T3` | No | Pronto | `1e9SmUZXHarFvJ8kHc_soMSLbSC_cPX01` |
+| `T6` | — | `06_T6_Architetture_Distribuite_REST_SOAP` | Architetture Distribuite, Web Services REST/JSON e Confronto SOAP/XML | `core` | 120 | `T4` | Sì | Pronto | `199oVGcytQWi987BCDClAgA7dBMl8UWVT` |
+| `T7` | — | `07_T7_MicroAPI_PHP_Token_Testing` | Micro-API REST Stateless su XAMPP, Auth Token, CORS e Testing (curl) | `core` | 150 | `T5`, `T6` | Sì | Pronto | `143I6dQRMBQHDO5vPx8sAOtwj6zbQ9X5a` |
+| `T8` | — | `08_T8_Client_Swing_HttpClient_Ibrido` | Client Java Swing con HttpClient e Integrazione Ibrida REST + WebSocket | `core` | 150 | `T3`, `T7` | Sì | Pronto | `1_ZBseSAAYscJXs3SyNveIBT649OQmvbR` |
+| `T9` | — | `09_T9_Verifica_Intermedia_SmartCampus` | Palestra e Verifica Pratica Intermedia: Modulo Smart Campus | `mandatory` | 120 | `T7`, `T8` | No | Pronto | `1NTnDHZvVkMAUHV6R8V3zWGkhdJslSGuv` |
+| `T10` | — | `10_T10_IA_Consapevole_CodeReview` | Uso Critico dell'IA nel Coding: Caccia alle Allucinazioni, Test e Sicurezza | `core` | 180 | `T5`, `T8` | Sì | Pronto | `1dEiP9k79Zh-9w8csgmYxSUx5YdPKMLXN` |
+| `T11` | — | `11_T11_Docker_CICD_Cloud_Concettuale` | Container (Docker/Compose), CI/CD GitHub Actions e Cloud in Produzione | `advanced` | 180 | `T5`, `T8` | Sì | Pronto | `101zp2ZrPNToekAGc73dmSauumFBA7JJl` |
+| `T12` | — | `12_T12_Difesa_Progetto_Colloquio_Esame` | Difesa Orale Smart Campus, Capolavoro e Tracce Esame di Stato | `advanced` | 120 | `T9`, `T10`, `T11` | No | Pronto | `1D99Q3lmNASQfLW-FX0pL8dRDwHihR5Ds` |
+| `T13` | — | `13_T13_Verifica_Finale_Sistemi_Distribuiti` | Palestra e Verifica Finale Completa: Sistemi Distribuiti (stile Esame) | `mandatory` | 120 | `T9`, `T10`, `T11`, `T12` | No | Pronto | `1QSg7NEEhIF8Hk6n8sSVtFbtPrGQn1wy8` |
 
 ---
 *Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini*
