@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T4 — Polling, SSE, WebSocket e MQTT: Scegliere il Protocollo Real-Time (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T4</span>
+    <span class="brand-text">
+      <span class="brand-title">Polling, SSE, WebSocket e MQTT: Scegliere il Protocollo Real-Time</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 1 · Real-Time</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/04_T4_Architetture_RealTime_MQTT/T4_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T4 · SPINA DORSALE</span>
+      <span class="meta">UDA 1 · Real-Time &nbsp;•&nbsp; ⏱ 60 minuti</span>
+    </div>
+    <h1 class="cover-title">Polling, SSE, WebSocket e MQTT: Scegliere il Protocollo Real-Time</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">All'Esame di Stato e in azienda conta saper <strong>motivare la scelta del protocollo</strong> in base a direzione del traffico, latenza, batteria e numero di client.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> 200 dashboard in Polling ogni 1s generano <strong>12.000 richieste/min</strong>; MQTT usa un header fisso minimo di <strong>2 byte</strong>.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Moduli T1–T3 (esperienza pratica WebSocket).</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> LIM, Quaderno architetturale / Markdown</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Matrice decisionale dei 4 protocolli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Pillola IoT: MQTT Broker, Topic e QoS</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: calcoli e scelte</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula e ponte verso REST</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T4 · Slide 2 di 7</span>
+      <span class="meta">Architetture Real-Time</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Short Polling cieco ogni secondo</h2>
+        <ul>
+          <li><code>setInterval(() => fetch(...), 1000)</code> bombarda il server anche a dati invariati.</li>
+          <li>Con 200 utenti genera <strong>75–200 richieste/sec</strong> sprecando CPU e banda.</li>
+          <li>Latenza media pari a metà dell'intervallo e alto consumo energetico su mobile.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Scelta guidata dai requisiti</h2>
+        <ul>
+          <li><strong>Solo Server → Browser:</strong> scegli <strong>SSE</strong> su HTTP standard.</li>
+          <li><strong>Bidirezionale interattivo Web/Desktop:</strong> scegli <strong>WebSocket</strong>.</li>
+          <li><strong>Reti di sensori IoT a batteria:</strong> scegli <strong>MQTT Pub/Sub</strong> con Broker.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: MATRICE DECISIONALE -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T4 · Slide 3 di 7</span>
+      <span class="meta">Architetture Real-Time</span>
+    </div>
+    <h1 class="slide-title">Matrice decisionale dei protocolli Real-Time</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📡 HTTP Polling e SSE</h2>
+        <table class="clean-table">
+          <thead><tr><th>Protocollo</th><th>Direzione</th><th>Uso ideale</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Short Polling</strong></td><td>Client → Server</td><td>Aggiornamenti rari (ogni 5–10 min)</td></tr>
+            <tr><td><strong>Long Polling</strong></td><td>Client → Server</td><td>Fallback legacy su reti restrittive</td></tr>
+            <tr><td><strong>SSE</strong></td><td><strong>Server → Client</strong></td><td>Feed live, risultati, streaming LLM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>⚡ WebSocket e MQTT</h2>
+        <table class="clean-table">
+          <thead><tr><th>Protocollo</th><th>Modello</th><th>Uso ideale</th></tr></thead>
+          <tbody>
+            <tr><td><strong>WebSocket</strong></td><td>Full-duplex 1:1 su TCP</td><td>Chat, console operatore, giochi live</td></tr>
+            <tr><td><strong>MQTT</strong></td><td><strong>Pub/Sub</strong> via Broker</td><td>Sensori IoT (ESP32), telemetria industriale</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PILLOLA MQTT -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T4 · Slide 4 di 7</span>
+      <span class="meta">IoT e Microservizi</span>
+    </div>
+    <h1 class="slide-title">Come funziona MQTT in uno Smart Campus reale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🔀 Broker e Topic gerarchici</h2>
+        <ul>
+          <li><strong>Disaccoppiamento:</strong> sensori e monitor parlano solo con il <strong>Broker</strong> (es. Mosquitto).</li>
+          <li><strong>Topic gerarchico:</strong> <code>campus/piano1/lab-info-2/co2</code>.</li>
+          <li><strong>Wildcard <code>+</code>:</strong> sostituisce 1 solo livello (<code>campus/piano1/+/co2</code>).</li>
+          <li><strong>Wildcard <code>#</code>:</strong> intercetta tutti i sottolivelli (<code>campus/#</code>).</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>🎚️ Livelli QoS (Quality of Service)</h2>
+        <ul>
+          <li><strong>QoS 0 (At most once):</strong> invia e dimentica; veloce, ideale per temperature ogni 5s.</li>
+          <li><strong>QoS 1 (At least once):</strong> consegna garantita con ACK; ideale per allarmi CO2.</li>
+          <li><strong>QoS 2 (Exactly once):</strong> 4-way handshake; zero duplicati per comandi critici.</li>
+        </ul>
+        <div class="quote-box"><strong>Ponte UDA 3:</strong> per storico e ricerche su database serve affiancare <strong>API REST</strong> al canale live!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T4 · Slide 5 di 7</span>
+      <span class="meta">Architetture Real-Time</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: carico Polling, scelte e Topic MQTT</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT4">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T4 · Slide 6 di 7</span>
+      <span class="meta">Laboratorio architetturale · 30 minuti</span>
+    </div>
+    <h1 class="slide-title">Attività d'aula a 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Scegli il protocollo ottimale per 4 casi reali motivando direzione e latenza.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Disegna in Markdown/Mermaid la catena <code>ESP32 → MQTT → Bridge → WS → Client</code>.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Prepara uno speech orale di 90 secondi stile Colloquio su Real-Time + REST.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🎓 Spunto Esame di Stato</h2>
+        <ul>
+          <li>Collega <strong>TCP</strong> (Sistemi e Reti) al risparmio di handshake di WebSocket.</li>
+          <li>Distingui sempre tra <strong>flusso eventi live</strong> (WS/MQTT) e <strong>stato persistente</strong> (REST + SQL).</li>
+          <li>Specifica il livello <strong>QoS</strong> adatto a ogni tipologia di messaggio IoT.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T4 · Slide 7 di 7</span>
+      <span class="meta">Architetture Real-Time</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T4</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Calcolo il carico richieste/minuto dello Short Polling.</li>
+          <li><span class="chk">☐</span> Distinguo SSE (unidirezionale) da WebSocket (bidirezionale).</li>
+          <li><span class="chk">☐</span> Uso correttamente Broker, Topic (<code>+</code>, <code>#</code>) e QoS (0/1/2) in MQTT.</li>
+          <li><span class="chk">☐</span> Motivo perché affiancare API REST ai canali real-time.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: UDA 2 (Modulo T5)</h2>
+        <p>Prima di far crescere Smart Campus con le API REST PHP, portiamo il progetto in un vero <strong>workflow professionale su Git &amp; GitHub</strong> (branch, PR e risoluzione conflitti).</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../03_T3_Client_Eterogenei_Swing_Web/T3_LIM.html">← T3 · Interoperabilità Live</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../05_T5_Git_GitHub_Workflow/T5_LIM.html">T5 · Git &amp; GitHub Workflow →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base', current = null, lastKey = '';
+    const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let i = 0; i < 6; i++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function buildExerciseT4(level) {
+    if (level === 'base') {
+      const clients = randInt(4, 25) * 10;
+      const intervallo = [2, 3, 4, 5, 6][randInt(0, 4)];
+      const reqPerMin = clients * (60 / intervallo);
+      return {
+        questionHtml: `<strong>${clients} client</strong> eseguono HTTP Short Polling ogni <strong>${intervallo} secondi</strong>. Quante <strong>richieste HTTP al minuto</strong> riceve il server?`,
+        hintHtml: `Calcola prima quante richieste fa 1 client in 60 secondi (<code>60 / ${intervallo}</code>), poi moltiplica per <code>${clients}</code>.`,
+        solutionHtml: `1. Richieste/min per client: <code>60 / ${intervallo} = ${60 / intervallo}</code>.<br>2. Totale: <code>${clients} × ${60 / intervallo} = <strong>${reqPerMin}</strong> richieste/minuto</code>.`,
+        expected: String(reqPerMin)
+      };
+    }
+    if (level === 'inter') {
+      const scenarios = [
+        { desc: 'streaming unidirezionale di log di build dal server al browser', ans: 'SSE', reason: 'flusso solo Server → Client su HTTP con riconnessione automatica' },
+        { desc: 'chat collaborativa bidirezionale tra 40 studenti via browser', ans: 'WebSocket', reason: 'comunicazione full-duplex continua a bassa latenza' },
+        { desc: '60 sensori ESP32 a batteria che inviano CO2 su Wi-Fi instabile', ans: 'MQTT', reason: 'header minimo da 2 byte, Broker Pub/Sub e supporto QoS' }
+      ];
+      const pick = scenarios[randInt(0, scenarios.length - 1)];
+      return {
+        questionHtml: `Devi progettare: <strong>${pick.desc}</strong>. Qual è il protocollo più adatto tra <code>SSE</code>, <code>WebSocket</code> e <code>MQTT</code>?`,
+        hintHtml: `Valuta direzione del traffico (unidirezionale vs bidirezionale) e vincoli hardware/batteria.`,
+        solutionHtml: `Scelta ottimale: <strong>${pick.ans}</strong> — ${pick.reason}.`,
+        expected: pick.ans
+      };
+    }
+    const edifici = ['nord', 'sud', 'est'];
+    const sensori = ['co2', 'temp', 'rumore'];
+    const ed = edifici[randInt(0, 2)];
+    const sens = sensori[randInt(0, 2)];
+    const pattern = `campus/${ed}/+/${sens}`;
+    return {
+      questionHtml: `Schema topic MQTT: <code>campus/&lt;edificio&gt;/&lt;aula&gt;/&lt;sensore&gt;</code>. Scrivi il filtro topic con wildcard per ascoltare <strong>tutte le aule</strong> dell'edificio <code>${ed}</code> solo per il sensore <code>${sens}</code>.`,
+      hintHtml: `Usa la wildcard singolo-livello <code>+</code> nella posizione corrispondente ad <code>&lt;aula&gt;</code>.`,
+      solutionHtml: `1. Livelli fissi: <code>campus</code>, <code>${ed}</code>, <code>${sens}</code>.<br>2. Livello variabile (singolo): <code>+</code>.<br>3. Filtro corretto: <code><strong>${pattern}</strong></code>.`,
+      expected: pattern
+    };
+  }
+
+  mountExerciseGenerator('exGenT4', buildExerciseT4);
+</script>
+</body>
+</html>

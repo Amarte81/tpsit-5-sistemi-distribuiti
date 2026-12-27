@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T7 — Micro-API REST Stateless su XAMPP, Auth Token, CORS e Testing (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T7</span>
+    <span class="brand-text">
+      <span class="brand-title">Micro-API REST Stateless su XAMPP, Auth Token, CORS e Testing (curl)</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 3 · Web Services</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/07_T7_MicroAPI_PHP_Token_Testing/T7_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T7 · SPINA DORSALE</span>
+      <span class="meta">UDA 3 · Web Services &nbsp;•&nbsp; ⏱ 150 minuti</span>
+    </div>
+    <h1 class="cover-title">Micro-API REST Stateless su XAMPP, Auth Token, CORS e Testing (curl)</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Trasformiamo PHP su XAMPP in un vero <strong>micro-servizio JSON stateless</strong> (senza HTML né sessioni), pronto per Java Swing, Dashboard Web e testing automatico con <code>curl</code>.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>3 micro-script PHP</strong> (<code>aule</code>, <code>letture</code>, <code>soglie</code>) + <strong>5 test curl automatici</strong> coprono tutto il backend persistente.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Moduli T5–T6 e basi di PHP/PDO di Informatica 5ª.</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> XAMPP (Apache + MySQL + PHP 8+), <code>curl</code>, Hoppscotch, VS Code</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Auth Token (Bearer / JWT) e Preflight CORS</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Simulatore live: Richiesta REST &amp; Status HTTP</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: sicurezza e codici API</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T7 · Slide 2 di 7</span>
+      <span class="meta">Micro-API REST PHP</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Sessioni PHP, segreti nel codice e CORS *</h2>
+        <ul>
+          <li><code>session_start()</code> blocca i client desktop Java Swing e i sensori.</li>
+          <li>Passare la chiave nell'URL (<code>?key=123</code>) espone il segreto nei log del server.</li>
+          <li><code>Access-Control-Allow-Origin: *</code> apre l'API a qualsiasi dominio esterno.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Stateless, Bearer Token e PDO sicuro</h2>
+        <ul>
+          <li>Header <code>Authorization: Bearer &lt;token&gt;</code> verificato con <code>hash_equals()</code>.</li>
+          <li>Credenziali in <code>config.php</code> escluso da <code>.gitignore</code> (o variabili ambiente).</li>
+          <li>CORS mirato + risposta immediata <code>204 No Content</code> al preflight <code>OPTIONS</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: AUTH & CORS -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T7 · Slide 3 di 7</span>
+      <span class="meta">Sicurezza API</span>
+    </div>
+    <h1 class="slide-title">Autenticazione Stateless (Bearer / JWT) e Preflight CORS</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🔐 API Key, Bearer Token e JWT</h2>
+        <ul>
+          <li><strong>API Key / Bearer:</strong> viaggiano solo negli header HTTP, mai nell'URL.</li>
+          <li><strong>JWT (3 parti):</strong> <code>Header.Payload.Signature</code> firmato e auto-contenuto.</li>
+          <li><strong>Validazione input:</strong> PDO Prepared Statements + controllo intervalli (<code>422</code>).</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>🌐 Come funziona il Preflight CORS</h2>
+        <ol>
+          <li>Dashboard su <code>localhost:5500</code> invia <code>PUT</code> con <code>Authorization</code> verso <code>localhost:80</code>.</li>
+          <li>Il browser anticipa automaticamente una richiesta <strong><code>OPTIONS</code></strong>.</li>
+          <li><code>common.php</code> risponde <strong><code>204 No Content</code></strong> con gli header <code>Access-Control-Allow-*</code>.</li>
+          <li>Solo allora il browser invia la <code>PUT</code> reale.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: WIDGET SIMULATORE REST LIVE -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T7 · Slide 4 di 7</span>
+      <span class="meta">Simulatore interattivo offline</span>
+    </div>
+    <h1 class="slide-title">Simulatore live: prova le micro-API Smart Campus</h1>
+    <div class="two-col" data-widget="rest-sim" id="restSimT7">
+      <div class="card">
+        <h2>🛠️ Costruisci la richiesta <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="sim-control-group">
+          <label for="simEndpoint"><strong>Endpoint e Verbo</strong></label>
+          <select id="simEndpoint" class="ex-input">
+            <option value="GET /api/aule.php">GET /api/aule.php</option>
+            <option value="GET /api/aule.php?codice=NON-ESISTE">GET /api/aule.php?codice=NON-ESISTE</option>
+            <option value="POST /api/letture.php">POST /api/letture.php</option>
+            <option value="PUT /api/soglie.php">PUT /api/soglie.php</option>
+            <option value="OPTIONS /api/soglie.php">OPTIONS /api/soglie.php (Preflight CORS)</option>
+            <option value="DELETE /api/aule.php">DELETE /api/aule.php</option>
+          </select>
+        </div>
+        <div class="sim-control-group">
+          <label for="simAuth"><strong>Header Authorization</strong></label>
+          <select id="simAuth" class="ex-input">
+            <option value="valid">Bearer SMART-CAMPUS-2026-DEMO (Valido)</option>
+            <option value="missing">Assente</option>
+            <option value="invalid">Bearer TOKEN-ERRATO</option>
+          </select>
+        </div>
+        <div class="sim-control-group">
+          <label for="simPayload"><strong>Payload JSON (per POST/PUT)</strong></label>
+          <select id="simPayload" class="ex-input">
+            <option value="valid">Valido (es. LAB-INFO-2, 950 ppm)</option>
+            <option value="range">Fuori range (soglia_co2 = 50)</option>
+            <option value="broken">JSON sintatticamente rotto</option>
+          </select>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" id="btnRunRestSim">▶ Invia richiesta simulata</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>📥 Risposta simulata + comando curl</h2>
+        <div class="ok-box" id="simStatusBox" aria-live="polite">HTTP 200 OK</div>
+        <pre class="prompt-box"><code id="simRespBody">{ "totale": 4, "aule": [...] }</code></pre>
+        <p class="small-note"><strong>Comando curl equivalente:</strong></p>
+        <pre class="prompt-box"><code id="simCurlCmd">curl -i http://localhost/smart-campus/api/aule.php</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T7 · Slide 5 di 7</span>
+      <span class="meta">Micro-API REST PHP</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: Auth Token, validazione e CORS</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT7">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi il codice HTTP (es. 401, 422)..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T7 · Slide 6 di 7</span>
+      <span class="meta">Laboratorio XAMPP · 75 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività pratica</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Importa <code>smart_campus.sql</code>, copia <code>api-php/</code> su XAMPP e lancia <code>smoke_test.ps1</code>.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Su branch <code>feat/api-filtri</code> aggiungi <code>?solo_allarmi=1</code> a <code>letture.php</code> con PDO.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Aggiungi paginazione (<code>?page=1&amp;limit=10</code>) con metadati <code>total_records</code> e apri PR.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>💻 Comando curl personalizzabile</h2>
+        <pre class="prompt-box"><code>curl -i -X PUT http://localhost/smart-campus/api/soglie.php \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer [token: SMART-CAMPUS-2026-DEMO]" \
+  -d '{"aula":"[aula: LAB-INFO-2]","soglia_co2":[soglia: 950]}'</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T7 · Slide 7 di 7</span>
+      <span class="meta">Micro-API REST PHP</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T7</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho attivato le 3 micro-API PHP su XAMPP proteggendo <code>config.php</code> con <code>.gitignore</code>.</li>
+          <li><span class="chk">☐</span> Proteggo <code>POST</code> e <code>PUT</code> con Bearer Token / API Key e <code>hash_equals()</code>.</li>
+          <li><span class="chk">☐</span> So spiegare il preflight CORS <code>OPTIONS</code> → <code>204 No Content</code>.</li>
+          <li><span class="chk">☐</span> Verifico con <code>curl</code> tutti i casi positivi e negativi (<code>200/201/401/404/422</code>).</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: Modulo T8</h2>
+        <p>Colleghiamo la <strong>Console Desktop Java Swing</strong> e il <strong>Server WebSocket Java</strong> alle nostre micro-API PHP usando <code>java.net.http.HttpClient</code>!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../06_T6_Architetture_Distribuite_REST_SOAP/T6_LIM.html">← T6 · Architetture REST e SOAP</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../08_T8_Client_Swing_HttpClient_Ibrido/T8_LIM.html">T8 · Client Java Swing HttpClient e Integrazione Ibrida →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  // --- Widget Simulatore REST Live ---
+  (function initRestSim() {
+    const epEl = document.getElementById('simEndpoint');
+    const authEl = document.getElementById('simAuth');
+    const payEl = document.getElementById('simPayload');
+    const statusBox = document.getElementById('simStatusBox');
+    const bodyEl = document.getElementById('simRespBody');
+    const curlEl = document.getElementById('simCurlCmd');
+    if (!epEl || !statusBox) return;
+
+    function runSim() {
+      const [method, path] = epEl.value.split(' ');
+      const auth = authEl.value;
+      const pay = payEl.value;
+      const base = 'http://localhost/smart-campus';
+      let code = '200 OK';
+      let json = '';
+      let curl = `curl -i -X ${method} "${base}${path}"`;
+
+      if (method === 'OPTIONS') {
+        code = '204 No Content (Preflight CORS autorizzato)';
+        json = 'Access-Control-Allow-Origin: http://localhost:5500\nAccess-Control-Allow-Methods: PUT, OPTIONS\nAccess-Control-Allow-Headers: Content-Type, Authorization';
+        curl += ' -H "Origin: http://localhost:5500"';
+      } else if (method === 'DELETE') {
+        code = '405 Method Not Allowed';
+        json = JSON.stringify({ errore: 'Metodo non consentito. Usa GET.' }, null, 2);
+      } else if (method === 'GET' && path.includes('NON-ESISTE')) {
+        code = '404 Not Found';
+        json = JSON.stringify({ errore: 'Aula non trovata', codice: 'NON-ESISTE' }, null, 2);
+      } else if (method === 'GET') {
+        code = '200 OK';
+        json = JSON.stringify({ totale: 4, aule: [{ codice: 'LAB-INFO-2', soglia_co2: 1000, stato: 'OK' }] }, null, 2);
+      } else {
+        if (auth === 'valid') curl += ' -H "Authorization: Bearer SMART-CAMPUS-2026-DEMO"';
+        if (auth === 'invalid') curl += ' -H "Authorization: Bearer TOKEN-ERRATO"';
+        curl += ' -H "Content-Type: application/json"';
+
+        if (auth !== 'valid') {
+          code = '401 Unauthorized';
+          json = JSON.stringify({ errore: 'Autenticazione richiesta o token non valido' }, null, 2);
+        } else if (pay === 'broken') {
+          code = '400 Bad Request';
+          json = JSON.stringify({ errore: 'Payload JSON non valido: Syntax error' }, null, 2);
+          curl += " -d '{\"aula\":\"LAB-INFO-2\"'";
+        } else if (pay === 'range') {
+          code = '422 Unprocessable Entity';
+          json = JSON.stringify({ errore: 'Valore fuori intervallo ammesso (400..5000 ppm)' }, null, 2);
+          curl += " -d '{\"aula\":\"LAB-INFO-2\",\"soglia_co2\":50}'";
+        } else if (method === 'POST') {
+          code = '201 Created';
+          json = JSON.stringify({ messaggio: 'Lettura salvata correttamente', id: 42, aula: 'LAB-INFO-2', in_allarme: true }, null, 2);
+          curl += " -d '{\"aula\":\"LAB-INFO-2\",\"sensore\":\"CO2\",\"valore\":1280}'";
+        } else {
+          code = '200 OK';
+          json = JSON.stringify({ messaggio: 'Soglie aggiornate correttamente', aula: 'LAB-INFO-2', soglia_co2: 950 }, null, 2);
+          curl += " -d '{\"aula\":\"LAB-INFO-2\",\"soglia_co2\":950}'";
+        }
+      }
+
+      statusBox.textContent = 'HTTP ' + code;
+      bodyEl.textContent = json;
+      curlEl.textContent = curl;
+    }
+
+    document.getElementById('btnRunRestSim')?.addEventListener('click', runSim);
+    epEl.addEventListener('change', runSim);
+    authEl.addEventListener('change', runSim);
+    payEl.addEventListener('change', runSim);
+    runSim();
+  })();
+
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base', current = null, lastKey = '';
+    const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let i = 0; i < 6; i++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function buildExerciseT7(level) {
+    if (level === 'base') {
+      const endpoints = ['POST /api/letture.php', 'PUT /api/soglie.php'];
+      const ep = endpoints[randInt(0, 1)];
+      return {
+        questionHtml: `Un client invia <code>${ep}</code> con JSON corretto ma <strong>senza header Authorization né X-API-Key</strong>. Quale codice HTTP risponde <code>sc_require_token()</code>?`,
+        hintHtml: `Indica che manca un'autenticazione valida.`,
+        solutionHtml: `<code>sc_require_token()</code> verifica il token e, non trovandolo, termina subito con <strong>401</strong> (Unauthorized).`,
+        expected: '401'
+      };
+    }
+    if (level === 'inter') {
+      const badVal = Math.random() < 0.5 ? randInt(50, 350) : randInt(5500, 9000);
+      return {
+        questionHtml: `Con token valido invii <code>PUT /api/soglie.php</code> con <code>{"aula":"LAB-INFO-2","soglia_co2":${badVal}}</code> (intervallo ammesso: <code>400..5000</code>). Quale codice HTTP restituisce l'endpoint?`,
+        hintHtml: `Il JSON è ben formato (non è 400), ma viola la regola semantica del dominio.`,
+        solutionHtml: `<code>${badVal}</code> è fuori dal range <code>400..5000</code>: <code>soglie.php</code> restituisce <strong>422</strong> (Unprocessable Entity).`,
+        expected: '422'
+      };
+    }
+    const port = [3000, 5173, 5500, 8080][randInt(0, 3)];
+    return {
+      questionHtml: `La Dashboard gira su <code>http://localhost:${port}</code> ed esegue una <code>PUT</code> con header <code>Authorization</code> verso <code>http://localhost/smart-campus/api/soglie.php</code>. Quale codice HTTP deve restituire PHP alla richiesta automatica <code>OPTIONS</code> di preflight?`,
+      hintHtml: `È il codice di successo senza corpo usato in <code>sc_setup_headers()</code> per approvare il preflight CORS.`,
+      solutionHtml: `Il browser invia prima <code>OPTIONS</code> (preflight CORS). PHP imposta gli header <code>Access-Control-Allow-*</code> e risponde <strong>204</strong> (No Content).`,
+      expected: '204'
+    };
+  }
+
+  mountExerciseGenerator('exGenT7', buildExerciseT7);
+</script>
+</body>
+</html>

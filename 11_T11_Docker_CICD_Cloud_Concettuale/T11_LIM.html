@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T11 — Container (Docker/Compose), CI/CD GitHub Actions e Cloud in Produzione (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="advanced">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T11</span>
+    <span class="brand-text">
+      <span class="brand-title">Container (Docker/Compose), CI/CD GitHub Actions e Cloud in Produzione</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 5 · DevOps &amp; Cloud</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/11_T11_Docker_CICD_Cloud_Concettuale/T11_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T11 · AVANZATO / EXTRA</span>
+      <span class="meta">UDA 5 · DevOps &amp; Cloud &nbsp;•&nbsp; ⏱ 180 minuti</span>
+    </div>
+    <h1 class="cover-title">Container (Docker/Compose), CI/CD GitHub Actions e Cloud in Produzione</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Eliminiamo il classico <em>"sul mio PC funziona"</em>: impari a leggere/scrivere <code>Dockerfile</code>, <code>docker-compose.yml</code> e pipeline CI <strong>GitHub Actions</strong>, collegando Cloud e Reverse Proxy a Sistemi e Reti.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>1 solo comando</strong> (<code>docker compose up</code>) avvia tutti e <strong>3 i servizi</strong> (MySQL + PHP + WS Java) in pochi secondi senza configurazioni manuali.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Git/GitHub (T5) e stack Smart Campus (T8). Nessuna installazione Docker richiesta sui PC studenti.</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> VS Code, GitHub Actions, <code>codice/docker/</code>, Demo live docente</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Schema SVG: Virtual Machine vs Container</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Anatomia Dockerfile e docker-compose.yml</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">CI/CD GitHub Actions, Cloud e Reverse Proxy</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Allenamento guidato: porte, rete e volumi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Laboratorio concettuale + CI live</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T11 · Slide 2 di 8</span>
+      <span class="meta">Dal locale alla produzione</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Setup manuale fragile</h2>
+        <ul>
+          <li>Versioni diverse di PHP, MySQL e JDK sui PC dei compagni.</li>
+          <li>20 passi di configurazione a mano prima di ogni consegna.</li>
+          <li>Errori di sintassi o test rotti scoperti troppo tardi in aula.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Infrastruttura dichiarativa + CI</h2>
+        <ul>
+          <li><code>Dockerfile</code> fissa runtime esatto (<code>php:8.3-apache</code>, <code>temurin:21</code>).</li>
+          <li><code>docker-compose.yml</code> collega <code>db</code>, <code>api-php</code> e <code>ws-java</code> su rete privata.</li>
+          <li><code>.github/workflows/ci.yml</code> verifica PHP, Java e WebSocket a ogni Pull Request!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: SCHEMA SVG VM VS CONTAINER -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">T11 · Slide 3 di 8</span>
+      <span class="meta">Architettura di virtualizzazione</span>
+    </div>
+    <h1 class="slide-title">Virtual Machine vs Container (Docker)</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Le VM duplicano l'OS guest; i Container condividono il <strong>kernel host</strong>.</p>
+      <svg viewBox="0 0 820 265" role="img" aria-label="Virtual Machine vs Container Docker" style="width:100%;height:auto;max-height:340px;">
+        <text x="195" y="24" text-anchor="middle" font-family="Lexend, sans-serif" font-size="15" font-weight="700" fill="#7e22ce">VM (GB · 30–60s)</text>
+        <rect x="30" y="38" width="155" height="44" rx="8" fill="#ede9fe" stroke="#7e22ce" stroke-width="2"/>
+        <text x="107" y="65" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#3b0764">App A</text>
+        <rect x="205" y="38" width="155" height="44" rx="8" fill="#ede9fe" stroke="#7e22ce" stroke-width="2"/>
+        <text x="282" y="65" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#3b0764">App B</text>
+
+        <rect x="30" y="88" width="155" height="42" rx="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+        <text x="107" y="114" text-anchor="middle" font-family="Lexend, sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">Guest OS</text>
+        <rect x="205" y="88" width="155" height="42" rx="8" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+        <text x="282" y="114" text-anchor="middle" font-family="Lexend, sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">Guest OS</text>
+
+        <rect x="30" y="138" width="330" height="40" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+        <text x="195" y="163" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Hypervisor</text>
+
+        <rect x="30" y="186" width="330" height="36" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+        <text x="195" y="209" text-anchor="middle" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Host OS + Hardware</text>
+
+        <text x="615" y="24" text-anchor="middle" font-family="Lexend, sans-serif" font-size="15" font-weight="700" fill="#047857">Container (MB · 1–3s)</text>
+        <rect x="445" y="38" width="106" height="92" rx="8" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
+        <text x="498" y="88" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#052e16">db</text>
+
+        <rect x="562" y="38" width="106" height="92" rx="8" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
+        <text x="615" y="88" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#052e16">api-php</text>
+
+        <rect x="679" y="38" width="106" height="92" rx="8" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
+        <text x="732" y="88" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#052e16">ws-java</text>
+
+        <rect x="445" y="138" width="340" height="40" rx="8" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+        <text x="615" y="163" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">Docker Engine</text>
+
+        <rect x="445" y="186" width="340" height="36" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+        <text x="615" y="209" text-anchor="middle" font-family="Lexend, sans-serif" font-size="12" font-weight="600" fill="#1e293b">Kernel Condiviso + HW</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: DOCKERFILE & COMPOSE -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T11 · Slide 4 di 8</span>
+      <span class="meta">codice/docker/</span>
+    </div>
+    <h1 class="slide-title">Anatomia di Dockerfile e docker-compose.yml</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📦 Dockerfile.ws-java (6 istruzioni chiave)</h2>
+        <pre class="prompt-box"><code>FROM eclipse-temurin:21-jdk-alpine
+WORKDIR /app
+COPY ws-java/lib/gson-2.11.0.jar ./lib/
+COPY ws-java/*.java ./
+RUN javac -cp "lib/gson-2.11.0.jar" MiniWebSocketServer.java SmartCampusWsServer.java
+EXPOSE 8081
+CMD ["java", "-cp", ".:lib/gson-2.11.0.jar", "SmartCampusWsServer"]</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🎼 3 concetti vitali in docker-compose.yml</h2>
+        <ul>
+          <li><strong>DNS interno:</strong> usa <code>DB_HOST: db</code> e <code>http://api-php/api</code>, <strong>mai</strong> <code>127.0.0.1</code> tra container!</li>
+          <li><strong>Porte <code>HOST:CONTAINER</code>:</strong> <code>"8080:80"</code> mappa la porta 80 interna di Apache su <code>localhost:8080</code>.</li>
+          <li><strong>Volumi persistenti:</strong> <code>sc_mysql_data:/var/lib/mysql</code> salva i dati oltre la vita del container.</li>
+          <li><strong>Segreti <code>.env</code>:</strong> <code>${DB_PASS}</code> letto da file locale escluso in <code>.gitignore</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: CI/CD & CLOUD -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T11 · Slide 5 di 8</span>
+      <span class="meta">CI/CD e Sistemi in Produzione</span>
+    </div>
+    <h1 class="slide-title">GitHub Actions CI, Cloud (IaaS/PaaS/SaaS) e Reverse Proxy</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🤖 Pipeline CI (<code>.github/workflows/ci.yml</code>)</h2>
+        <ul>
+          <li>Si attiva automaticamente a ogni <code>push</code> o <code>pull_request</code> su <code>main</code>.</li>
+          <li>Controlla sintassi di tutti i PHP (<code>php -l</code>).</li>
+          <li>Valida i JSON di contratto (<code>json.tool</code>).</li>
+          <li>Compila tutte le classi Java e lancia <code>WsEndToEndTest</code>!</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>☁️ Cloud &amp; Reverse Proxy (Ponte Sistemi)</h2>
+        <ul>
+          <li><strong>IaaS:</strong> noleggi VM e rete (gestisci tu OS e runtime).</li>
+          <li><strong>PaaS:</strong> distribuisci codice/container; il provider gestisce OS e TLS.</li>
+          <li><strong>SaaS:</strong> app pronta nel browser (GitHub, Workspace).</li>
+          <li><strong>Reverse Proxy (Nginx/Caddy):</strong> termina <strong>HTTPS + WSS</strong> su porta <code>443</code> e smista <code>/api</code> e <code>/ws</code> ai container interni.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T11 · Slide 6 di 8</span>
+      <span class="meta">Docker, CI/CD e Cloud</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: porte, rete interna e Cloud</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT11">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: LABORATORIO -->
+  <section class="slide" data-index="6" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T11 · Slide 7 di 8</span>
+      <span class="meta">Laboratorio concettuale · 80 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio d'aula a 3 livelli (zero installazioni locali)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività pratica</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Analizza in VS Code i file di <code>codice/docker/</code> e commenta ogni istruzione chiave.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Aggiungi <code>.github/workflows/ci.yml</code> al tuo repo e verifica la spunta verde CI su una PR!</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Progetta un 4° servizio <code>proxy</code> (<code>nginx:alpine</code>) su porta 443 verso <code>api-php</code> e <code>ws-java</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🎬 Demo Live Docente alla LIM</h2>
+        <p>Comando unico di avvio dell'intero stack Smart Campus:</p>
+        <pre class="prompt-box"><code>cp .env.example .env
+docker compose --env-file .env up --build</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: CHECKLIST FINALE -->
+  <section class="slide" data-index="7" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T11 · Slide 8 di 8</span>
+      <span class="meta">Docker, CI/CD e Cloud</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T11</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Distinguo chiaramente Container e Virtual Machine.</li>
+          <li><span class="chk">☐</span> Leggo <code>Dockerfile</code> e <code>docker-compose.yml</code> (porte, rete interna, volumi).</li>
+          <li><span class="chk">☐</span> Comprendo il ruolo di GitHub Actions CI su ogni Pull Request.</li>
+          <li><span class="chk">☐</span> Collego IaaS/PaaS/SaaS e Reverse Proxy <code>HTTPS/WSS</code> a Sistemi e Reti.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: Modulo T12</h2>
+        <p>Il sistema è completo dal codice al deploy: prepariamo ora la <strong>Difesa Orale di Smart Campus</strong>, la <strong>Mappa del Colloquio</strong> e il <strong>Capolavoro E-Portfolio</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../10_T10_IA_Consapevole_CodeReview/T10_LIM.html">← T10 · Uso Critico dell'IA</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../12_T12_Difesa_Progetto_Colloquio_Esame/T12_LIM.html">T12 · Difesa Orale e Colloquio d'Esame →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base', current = null, lastKey = '';
+    const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let i = 0; i < 6; i++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function buildExerciseT11(level) {
+    if (level === 'base') {
+      const hostPort = [8080, 8088, 9000, 3000][randInt(0, 3)];
+      const contPort = [80, 8081, 3306][randInt(0, 2)];
+      return {
+        questionHtml: `In <code>docker-compose.yml</code> leggi <code>ports: - "${hostPort}:${contPort}"</code>. Su quale porta ti colleghi dal browser sul <strong>PC host</strong> (<code>localhost:???</code>)?`,
+        hintHtml: `La sintassi Docker è sempre <code>PORTA_HOST:PORTA_CONTAINER</code>.`,
+        solutionHtml: `Il numero a sinistra (<strong>${hostPort}</strong>) è la porta sul PC host; <code>${contPort}</code> è la porta interna al container.`,
+        expected: String(hostPort)
+      };
+    }
+    if (level === 'inter') {
+      const svc = ['db', 'api-php', 'mysql-campus'][randInt(0, 2)];
+      return {
+        questionHtml: `Nel Compose hai il servizio chiamato <code>${svc}</code> collegato alla rete <code>smart_campus_net</code>. Quale hostname devi scrivere nella variabile <code>DB_HOST</code> del servizio PHP per raggiungerlo (non <code>localhost</code>)?`,
+        hintHtml: `Il DNS interno della rete bridge Docker risolve direttamente il nome del servizio Compose.`,
+        solutionHtml: `Usa il nome esatto del servizio Compose: <code>DB_HOST: <strong>${svc}</strong></code> (perché <code>localhost</code> punta al container PHP stesso!).`,
+        expected: svc
+      };
+    }
+    const cloudCases = [
+      { desc: 'noleggiare una macchina virtuale Linux vuota gestendo manualmente aggiornamenti OS e firewall', ans: 'IaaS' },
+      { desc: 'caricare direttamente un container Docker delegando al provider OS, scaling automatico e certificati HTTPS', ans: 'PaaS' },
+      { desc: 'usare GitHub o Google Drive direttamente via browser senza gestire codice né server', ans: 'SaaS' }
+    ];
+    const pick = cloudCases[randInt(0, cloudCases.length - 1)];
+    return {
+      questionHtml: `Quale modello di servizio Cloud (<code>IaaS</code>, <code>PaaS</code> o <code>SaaS</code>) corrisponde a: <strong>${pick.desc}</strong>?`,
+      hintHtml: `Confronta il livello di gestione: Infrastruttura (IaaS), Piattaforma applicativa (PaaS), Software finito (SaaS).`,
+      solutionHtml: `Modello corretto: <strong>${pick.ans}</strong>.`,
+      expected: pick.ans
+    };
+  }
+
+  mountExerciseGenerator('exGenT11', buildExerciseT11);
+</script>
+</body>
+</html>

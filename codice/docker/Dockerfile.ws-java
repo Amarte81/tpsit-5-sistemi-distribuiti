@@ -1,0 +1,16 @@
+# Dockerfile didattico (Modulo T11) — Server WebSocket Java Smart Campus
+FROM eclipse-temurin:21-jdk-alpine
+
+WORKDIR /app
+
+# Copia solo sorgenti e libreria Gson
+COPY ws-java/lib/gson-2.11.0.jar ./lib/gson-2.11.0.jar
+COPY ws-java/MiniWebSocketServer.java ws-java/SmartCampusWsServer.java ./
+
+# Compilazione dentro l'immagine (ambiente 100% riproducibile)
+RUN javac -encoding UTF-8 -cp "lib/gson-2.11.0.jar" MiniWebSocketServer.java SmartCampusWsServer.java
+
+EXPOSE 8081
+
+# Avvio con parametri letti dalle variabili d'ambiente del compose
+CMD ["java", "-cp", ".:lib/gson-2.11.0.jar", "SmartCampusWsServer"]

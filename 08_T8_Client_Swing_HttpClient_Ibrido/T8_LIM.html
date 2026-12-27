@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T8 — Client Java Swing con HttpClient e Integrazione Ibrida REST + WebSocket (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T8</span>
+    <span class="brand-text">
+      <span class="brand-title">Client Java Swing con HttpClient e Integrazione Ibrida REST + WebSocket</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 3 · Web Services</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/08_T8_Client_Swing_HttpClient_Ibrido/T8_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T8 · SPINA DORSALE</span>
+      <span class="meta">UDA 3 · Web Services &nbsp;•&nbsp; ⏱ 150 minuti</span>
+    </div>
+    <h1 class="cover-title">Client Java Swing con HttpClient e Integrazione Ibrida REST + WebSocket</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Uniamo tutti i pezzi di <strong>Smart Campus</strong>: la Console Java Swing e il Server WebSocket parlano alle micro-API PHP su XAMPP con <code>java.net.http.HttpClient</code> asincrono.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>4 nodi</strong> (Swing + Browser + WS Java + PHP/MySQL) cooperano in tempo reale con <strong>0 chiamate bloccanti</strong> sull'EDT.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Modulo T3 (Swing WS) e Modulo T7 (API PHP su XAMPP).</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> JDK 11+ (<code>HttpClient</code>), <code>gson-2.11.0.jar</code>, XAMPP</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Ciclo completo ibrido REST + WebSocket</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">HttpRequest PUT asincrono + errori rete/HTTP</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: sendAsync e coerenza stato</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula: demo end-to-end</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T8 · Slide 2 di 7</span>
+      <span class="meta">HttpClient Asincrono in Swing</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — client.send() sincrono sull'EDT</h2>
+        <ul>
+          <li>Blocca il thread grafico mentre aspetta Apache/MySQL.</li>
+          <li>Se XAMPP è spento, l'intera finestra Swing si congela (<em>UI freeze</em>).</li>
+          <li>Senza timeout esplicito, la chiamata può restare appesa a lungo.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — sendAsync() + timeout + invokeLater()</h2>
+        <ul>
+          <li><code>sendAsync()</code> restituisce un <code>CompletableFuture</code> in background.</li>
+          <li><code>.timeout(Duration.ofSeconds(5))</code> garantisce risposta deterministica.</li>
+          <li><code>.thenAccept(...)</code> torna sull'EDT; <code>.exceptionally(...)</code> gestisce la rete offline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: DIAGRAMMA SVG IBRIDO -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">T8 · Slide 3 di 7</span>
+      <span class="meta">Architettura ibrida Smart Campus</span>
+    </div>
+    <h1 class="slide-title">Flusso ibrido: modifica soglia da Swing → MySQL → WebSocket → Web</h1>
+    <div class="single-col-wide">
+      <p class="small-note">MySQL via PHP resta la <strong>fonte di verità persistente</strong>; solo dopo <code>HTTP 200 OK</code> il client aggiorna il canale WebSocket live.</p>
+      <svg viewBox="0 0 840 270" role="img" aria-label="Flusso ibrido REST e WebSocket di Smart Campus" style="width:100%;height:auto;max-height:340px;">
+        <rect x="20" y="90" width="170" height="90" rx="12" fill="#dcfce7" stroke="#047857" stroke-width="2.5"/>
+        <text x="105" y="128" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#052e16">Console Swing</text>
+        <text x="105" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#065f46">HttpClient + WS</text>
+
+        <rect x="275" y="20" width="210" height="88" rx="12" fill="#ede9fe" stroke="#7e22ce" stroke-width="2.5"/>
+        <text x="380" y="55" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#3b0764">API REST PHP (XAMPP)</text>
+        <text x="380" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#581c87">PUT soglie · POST letture</text>
+
+        <rect x="275" y="162" width="210" height="88" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="380" y="198" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#0c4a6e">Server WS Java :8081</text>
+        <text x="380" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#0369a1">Soglie live + Broadcast</text>
+
+        <rect x="590" y="20" width="220" height="88" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+        <text x="700" y="56" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Database MySQL 8+</text>
+        <text x="700" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#334155">aule + storico letture</text>
+
+        <rect x="590" y="162" width="220" height="88" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+        <text x="700" y="198" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#451a03">Dashboard Web</text>
+        <text x="700" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#78350f">fetch() + WebSocket</text>
+
+        <line x1="190" y1="115" x2="270" y2="68" stroke="#7e22ce" stroke-width="2.5"/>
+        <polygon points="275,65 262,66 268,76" fill="#7e22ce"/>
+        <text x="212" y="74" font-family="Lexend, sans-serif" font-size="11" font-weight="700" fill="#7e22ce">1. PUT</text>
+
+        <line x1="485" y1="64" x2="585" y2="64" stroke="#475569" stroke-width="2.5"/>
+        <polygon points="590,64 578,58 578,70" fill="#475569"/>
+        <text x="537" y="54" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="700" fill="#334155">2. PDO</text>
+
+        <line x1="190" y1="155" x2="270" y2="200" stroke="#0369a1" stroke-width="2.5"/>
+        <polygon points="275,203 268,192 262,202" fill="#0369a1"/>
+        <text x="208" y="206" font-family="Lexend, sans-serif" font-size="11" font-weight="700" fill="#0369a1">3. WS</text>
+
+        <line x1="380" y1="162" x2="380" y2="112" stroke="#7e22ce" stroke-width="2" stroke-dasharray="5,4"/>
+        <polygon points="380,108 374,119 386,119" fill="#7e22ce"/>
+        <text x="438" y="140" font-family="Lexend, sans-serif" font-size="10" font-weight="700" fill="#7e22ce">POST allarmi</text>
+
+        <line x1="485" y1="206" x2="585" y2="206" stroke="#b45309" stroke-width="2.5"/>
+        <polygon points="590,206 578,200 578,212" fill="#b45309"/>
+        <text x="537" y="196" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="700" fill="#b45309">4. Live</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: CODICE HTTPCLIENT -->
+  <section class="slide" data-index="3" data-slide-type="code">
+    <div class="slide-header">
+      <span class="badge">T8 · Slide 4 di 7</span>
+      <span class="meta">codice/client-swing/SmartCampusSwingClient.java</span>
+    </div>
+    <h1 class="slide-title">Richiesta PUT asincrona in Java 11+ con Bearer Token</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Nota la doppia protezione: <code>resp.statusCode()</code> gestisce errori HTTP (<code>401/422</code>), mentre <code>.exceptionally()</code> gestisce server spento o timeout.</p>
+      <pre class="prompt-box"><code>HttpRequest req = HttpRequest.newBuilder()
+    .uri(URI.create(apiUrl + "/soglie.php"))
+    .timeout(Duration.ofSeconds(5))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Bearer " + token)
+    .PUT(HttpRequest.BodyPublishers.ofString(gson.toJson(new PayloadSoglia(aula, nuovaSoglia))))
+    .build();
+
+httpClient.sendAsync(req, HttpResponse.BodyHandlers.ofString())
+    .thenAccept(resp -> SwingUtilities.invokeLater(() -> {
+        if (resp.statusCode() == 200) {
+            lblStatoRest.setText("HTTP 200 OK · Soglia salvata!");
+            notificaWebSocket(aula, nuovaSoglia);
+        } else {
+            lblStatoRest.setText("Errore HTTP " + resp.statusCode());
+        }
+    }))
+    .exceptionally(ex -> {
+        SwingUtilities.invokeLater(() -> lblStatoRest.setText("Rete non raggiungibile"));
+        return null;
+    });</code></pre>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T8 · Slide 5 di 7</span>
+      <span class="meta">Integrazione Ibrida</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: sendAsync, errori e coerenza</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT8">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T8 · Slide 6 di 7</span>
+      <span class="meta">Laboratorio integrato · 75 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività pratica</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Avvia tutto lo stack e popola la <code>JTable</code> di Swing tramite <code>GET /api/letture.php</code>.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Demo ibrida live: cambia soglia da Swing (<code>PUT</code>) → verifica l'allarme su Browser + DB!</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Aggiungi filtro per aula nello storico Swing (<code>?aula=...</code>) e avviso <code>JOptionPane</code> su <code>401</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔌 Abilitare il ponte WS → REST</h2>
+        <p>In <code>codice/ws-java/avvia_server.bat</code> decommenta:</p>
+        <pre class="prompt-box"><code>set API_BASE_URL=http://localhost/smart-campus/api
+set API_TOKEN=[token: SMART-CAMPUS-2026-DEMO]</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T8 · Slide 7 di 7</span>
+      <span class="meta">Integrazione Ibrida</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T8</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Uso <code>HttpClient.sendAsync()</code> con <code>timeout()</code> e ritorno su EDT.</li>
+          <li><span class="chk">☐</span> Invio richieste autenticate <code>Authorization: Bearer</code> da Java a PHP.</li>
+          <li><span class="chk">☐</span> Gestisco separatamente <code>statusCode()</code> ed <code>.exceptionally()</code>.</li>
+          <li><span class="chk">☐</span> Ho completato la demo live Swing ↔ PHP/MySQL ↔ WS ↔ Browser.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: Modulo T9 (Verifica Intermedia)</h2>
+        <p>Mettiamo alla prova quanto costruito finora con la <strong>Palestra e Verifica Pratica Intermedia</strong> di fine UDA 3 (120 minuti, 100 punti).</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../07_T7_MicroAPI_PHP_Token_Testing/T7_LIM.html">← T7 · Micro-API REST PHP</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../09_T9_Verifica_Intermedia_SmartCampus/T9_LIM.html">T9 · Palestra e Verifica Pratica Intermedia →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base', current = null, lastKey = '';
+    const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let i = 0; i < 6; i++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function buildExerciseT8(level) {
+    if (level === 'base') {
+      const code = [401, 404, 422, 500][randInt(0, 3)];
+      return {
+        questionHtml: `Il client Swing esegue <code>httpClient.sendAsync(...)</code> e Apache risponde <code>HTTP ${code}</code>. Quale ramo del <code>CompletableFuture</code> viene eseguito (<code>thenAccept</code> oppure <code>exceptionally</code>)?`,
+        hintHtml: `<code>exceptionally</code> scatta solo per errori di connessione TCP o timeout, non per risposte HTTP ricevute.`,
+        solutionHtml: `Il server ha risposto validamente con codice <code>${code}</code>: entra in <strong>thenAccept</strong>, dove va controllato <code>resp.statusCode()</code>.`,
+        expected: 'thenAccept'
+      };
+    }
+    if (level === 'inter') {
+      const method = ['sendAsync', 'send'][randInt(0, 1)];
+      const isBlocking = method === 'send';
+      return {
+        questionHtml: `Dentro un <code>ActionListener</code> di un pulsante Swing invochi <code>httpClient.${method}(req, BodyHandlers.ofString())</code> mentre Apache impiega 6 secondi a rispondere. La finestra Swing si congela (<code>SI</code> o <code>NO</code>)?`,
+        hintHtml: `L'<code>ActionListener</code> gira sull'Event Dispatch Thread (EDT): solo le chiamate non bloccanti lo lasciano libero.`,
+        solutionHtml: `<code>${method}()</code> è ${isBlocking ? '<strong>sincrono e bloccante</strong>: congela l’EDT per 6 secondi (<strong>SI</strong>).' : '<strong>asincrono</strong>: libera subito l’EDT (<strong>NO</strong>).'}`,
+        expected: isBlocking ? 'SI' : 'NO'
+      };
+    }
+    const status = [401, 500, 200][randInt(0, 2)];
+    const shouldNotify = status === 200;
+    return {
+      questionHtml: `Dopo <code>PUT /api/soglie.php</code>, PHP restituisce <code>HTTP ${status}</code>. La Console Swing deve inviare il messaggio WebSocket <code>AGGIORNA_SOGLIA</code> al Server WS Java (<code>SI</code> o <code>NO</code>)?`,
+      hintHtml: `MySQL è la fonte di verità persistente: il canale live si allinea solo su modifiche confermate.`,
+      solutionHtml: `Con <code>HTTP ${status}</code> la risposta è <strong>${shouldNotify ? 'SI' : 'NO'}</strong>: ${shouldNotify ? 'la modifica su MySQL è riuscita, quindi si allinea subito il server WebSocket.' : 'il database NON è stato aggiornato; inviare il messaggio WS creerebbe uno stato inconsistente.'}`,
+      expected: shouldNotify ? 'SI' : 'NO'
+    };
+  }
+
+  mountExerciseGenerator('exGenT8', buildExerciseT8);
+</script>
+</body>
+</html>

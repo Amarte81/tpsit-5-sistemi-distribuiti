@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T13 — Palestra e Verifica Finale Completa: Sistemi Distribuiti (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="mandatory">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T13</span>
+    <span class="brand-text">
+      <span class="brand-title">Palestra e Verifica Finale Completa: Sistemi Distribuiti (stile Esame)</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 5 · Verifica Finale</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/13_T13_Verifica_Finale_Sistemi_Distribuiti/T13_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T13 · OBBLIGATORIO</span>
+      <span class="meta">UDA 5 · Verifica Finale &nbsp;•&nbsp; ⏱ 120 minuti</span>
+    </div>
+    <h1 class="cover-title">Palestra e Verifica Finale Completa: Sistemi Distribuiti (stile Esame)</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Obiettivo della prova finale</h2>
+        <p class="big-text">Verificare in modo trasversale tutto il percorso <strong>T1–T12</strong> con la struttura reale della <strong>Seconda Prova e del Colloquio di Maturità</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Struttura:</strong> <strong>120 minuti</strong> · <strong>4 sezioni</strong> (35 / 30 / 20 / 15 pt = <strong>100 pt</strong>) · sufficienza a <strong>60/100</strong>.</div>
+        <p class="small-note"><strong>Nota:</strong> Qui trovi la Simulazione pubblica (<em>Serra Idroponica</em>); la Verifica Finale Ufficiale e la griglia docente restano riservate.</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Editor Markdown / foglio protocollo, griglia 100 punti</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Risposta generica vs risposta da 10 all'Esame</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Struttura della Verifica Finale (100 punti)</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Simulazione Palestra: Sezioni 1 e 2</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Simulazione Palestra: Sezioni 3 e 4</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist finale del corso TPSIT 5ª</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T13 · Slide 2 di 6</span>
+      <span class="meta">Qualità argomentativa</span>
+    </div>
+    <h1 class="slide-title">Risposta all'Esame: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Risposta generica</h2>
+        <ul>
+          <li><em>"Usiamo WebSocket perché è veloce e Docker per il Cloud."</em></li>
+          <li>Nessuna motivazione su direzione traffico, persistenza o sicurezza.</li>
+          <li>Mancano codici HTTP, idempotenza e nomi tecnici precisi.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Risposta ingegneristica da 10</h2>
+        <ul>
+          <li>Distingue <strong>MQTT/WS (`wss://`)</strong> per eventi live da <strong>REST/JSON stateless</strong> per storico.</li>
+          <li>Cita <strong>PDO</strong>, <strong>Bearer Token</strong>, <strong>CORS</strong>, <strong>Swing EDT</strong> e codici <code>200/201/401/404/422</code>.</li>
+          <li>Completa con <strong>Docker Compose</strong> (rete bridge + volumi), <strong>CI</strong> e <strong>Reverse Proxy 443</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: GRIGLIA 100 PUNTI -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T13 · Slide 3 di 6</span>
+      <span class="meta">Struttura prova conclusiva</span>
+    </div>
+    <h1 class="slide-title">Le 4 sezioni della Verifica Finale (100 punti)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📊 Pesi e contenuti</h2>
+        <table class="clean-table">
+          <thead><tr><th>Sezione</th><th>Peso</th><th>Moduli</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Architettura &amp; REST/WS/MQTT</strong></td><td>35 pt</td><td>T1–T4, T6–T7</td></tr>
+            <tr><td><strong>2. Audit Codice IA &amp; Sicurezza</strong></td><td>30 pt</td><td>T3, T7–T8, T10</td></tr>
+            <tr><td><strong>3. Diagnosi Docker, CI &amp; Git</strong></td><td>20 pt</td><td>T5, T11</td></tr>
+            <tr><td><strong>4. Raccordo Cloud &amp; Etica IA</strong></td><td>15 pt</td><td>T10–T12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>⏱️ Gestione consigliata dei 120 minuti</h2>
+        <ul>
+          <li><strong>Min 0–40:</strong> Sezione 1 (schema + 3 endpoint REST + payload JSON).</li>
+          <li><strong>Min 40–75:</strong> Sezione 2 (individuazione e riscrittura sicura dei bug).</li>
+          <li><strong>Min 75–100:</strong> Sezione 3 (errori <code>docker-compose.yml</code> e Git CI).</li>
+          <li><strong>Min 100–120:</strong> Sezione 4 + rilettura tecnica finale.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SIMULAZIONE SEZ 1 E 2 -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T13 · Slide 4 di 6</span>
+      <span class="meta">Simulazione pubblica · Serra Idroponica</span>
+    </div>
+    <h1 class="slide-title">Palestra Finale — Sezioni 1 e 2 (65 punti)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🏗️ Sezione 1 — Architettura (35 pt)</h2>
+        <ul>
+          <li>40 sensori pH/umidità in 4 serre; allarmi live su Browser + Java Swing; storico e soglie su DB.</li>
+          <li>Motiva la scelta tra <strong>Polling, SSE, WebSocket, MQTT e REST</strong> (vs SOAP).</li>
+          <li>Progetta 3 endpoint (<code>/api/serre</code>, <code>/api/misure</code>, <code>/api/soglie</code>) con verbi, idempotenza, Auth e status code.</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>🐛 Sezione 2 — Audit Codice IA (30 pt)</h2>
+        <p>Trova e correggi <strong>4 bug</strong> nei 2 estratti della Dispensa:</p>
+        <ul>
+          <li><strong>Estratto PHP:</strong> <code>CORS *</code>, SQL Injection per concatenazione, status <code>200</code> su risorsa mancante.</li>
+          <li><strong>Estratto Swing:</strong> <code>API_KEY</code> hardcoded + <code>lblUmidita.setText()</code> fuori dall'EDT.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: SIMULAZIONE SEZ 3 E 4 -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T13 · Slide 5 di 6</span>
+      <span class="meta">Simulazione pubblica · Serra Idroponica</span>
+    </div>
+    <h1 class="slide-title">Palestra Finale — Sezioni 3 e 4 (35 punti)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🐳 Sezione 3 — Diagnosi DevOps (20 pt)</h2>
+        <p>Spiega e correggi 3 errori nel deploy Compose/Git:</p>
+        <ol>
+          <li><code>DB_HOST: 127.0.0.1</code> nel container <code>api-php</code>.</li>
+          <li>Servizio <code>db</code> MySQL privo di volume su <code>/var/lib/mysql</code>.</li>
+          <li>File <code>.env</code> con password reale committato su GitHub pubblico.</li>
+        </ol>
+      </div>
+      <div class="card soft-card">
+        <h2>☁️ Sezione 4 — Sintesi Esame (15 pt)</h2>
+        <ul>
+          <li>Confronta deploy <strong>IaaS</strong> vs <strong>PaaS</strong> in massimo 12 righe.</li>
+          <li>Spiega il ruolo del <strong>Reverse Proxy</strong> per <code>HTTPS</code> e <code>WSS</code> su porta 443.</li>
+          <li>Argomenta il principio di <strong>paternità del codice</strong> rispetto agli assistenti IA.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T13 · Slide 6 di 6</span>
+      <span class="meta">Chiusura Percorso TPSIT 5ª</span>
+    </div>
+    <h1 class="slide-title">Checklist finale del corso TPSIT 5ª</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Competenze acquisite (30 ore)</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Progetto sistemi distribuiti combinando WebSocket/MQTT e REST/JSON.</li>
+          <li><span class="chk">☐</span> Scrivo e revisiono codice sicuro (PDO, Token Auth, CORS, Swing EDT).</li>
+          <li><span class="chk">☐</span> Padroneggio GitHub Flow, PR, Docker Compose e CI GitHub Actions.</li>
+          <li><span class="chk">☐</span> Sono pronto per Seconda Prova, Colloquio e inserimento lavorativo!</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>🎓 Percorso completato!</h2>
+        <p>Torna all'<strong>Indice del corso</strong> per ripassare qualsiasi modulo o scaricare il codice di riferimento <em>Smart Campus</em>.</p>
+        <p class="small-note">In bocca al lupo per l'Esame di Stato e per il tuo futuro professionale!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../12_T12_Difesa_Progetto_Colloquio_Esame/T12_LIM.html">← T12 · Difesa Orale e Colloquio</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T9 — Palestra e Verifica Pratica Intermedia: Modulo Smart Campus (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="mandatory">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T9</span>
+    <span class="brand-text">
+      <span class="brand-title">Palestra e Verifica Pratica Intermedia: Modulo Smart Campus</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 3 · Verifica</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/09_T9_Verifica_Intermedia_SmartCampus/T9_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T9 · OBBLIGATORIO</span>
+      <span class="meta">UDA 3 · Verifica &nbsp;•&nbsp; ⏱ 120 minuti</span>
+    </div>
+    <h1 class="cover-title">Palestra e Verifica Pratica Intermedia: Modulo Smart Campus</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Obiettivo della prova intermedia</h2>
+        <p class="big-text">Verificare in autonomia il nucleo operativo di TPSIT 5ª: <strong>API REST PHP</strong>, <strong>testing curl</strong>, <strong>client Java Swing asincrono</strong> ed <strong>eventi WebSocket</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Struttura:</strong> <strong>120 minuti</strong> · <strong>100 punti</strong> su 4 parti progressive · sufficienza a <strong>60/100</strong>.</div>
+        <p class="small-note"><strong>Nota:</strong> Questa pagina mostra la Palestra pubblica (<code>codice/verifica-t9-palestra/</code>); la traccia ufficiale in classe è riservata al docente.</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> XAMPP, JDK 11+, <code>gson-2.11.0.jar</code>, <code>curl</code>, VS Code</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Strategia a tempo: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Pesi e griglia oggettiva (100 punti)</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Simulazione Palestra: Parti A, B, C e D</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento graduato per fascia di voto</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist pre-consegna</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T9 · Slide 2 di 6</span>
+      <span class="meta">Metodo in verifica</span>
+    </div>
+    <h1 class="slide-title">Gestire i 120 minuti: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Errore tipico in prova pratica</h2>
+        <ul>
+          <li>Modificare PHP, Swing e WebSocket insieme senza testare nulla fino alla fine.</li>
+          <li>Consegnare codice Java che non compila o dimenticare <code>invokeLater()</code>.</li>
+          <li>Ignorare i casi di errore <code>401</code>, <code>404</code> e <code>422</code>.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — 4 Checkpoint verificabili</h2>
+        <ol>
+          <li><strong>0–40 min:</strong> PHP + 3 test <code>curl</code> funzionanti (<code>200/404/401</code>).</li>
+          <li><strong>40–75 min:</strong> Swing <code>HttpClient</code> + <code>Gson</code> compilato e su EDT.</li>
+          <li><strong>75–100 min:</strong> Regola WebSocket testata su server locale.</li>
+          <li><strong>100–120 min:</strong> 2 quesiti architetturali + controllo finale.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: GRIGLIA 100 PUNTI -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T9 · Slide 3 di 6</span>
+      <span class="meta">Trasparenza valutativa</span>
+    </div>
+    <h1 class="slide-title">Pesi della verifica e criteri di correzione</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📊 Ripartizione dei 100 punti</h2>
+        <table class="clean-table">
+          <thead><tr><th>Parte</th><th>Peso</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Parte A</strong></td><td>35 pt</td><td>API REST PHP (PDO, Token) + <code>curl</code></td></tr>
+            <tr><td><strong>Parte B</strong></td><td>30 pt</td><td>Swing <code>HttpClient</code> + <code>Gson</code> + EDT</td></tr>
+            <tr><td><strong>Parte C</strong></td><td>20 pt</td><td>Regola broadcast WebSocket Java</td></tr>
+            <tr><td><strong>Parte D</strong></td><td>15 pt</td><td>2 quesiti brevi stile Esame</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🎯 Scala di conversione</h2>
+        <ul>
+          <li><strong>60 / 100 = 6:</strong> Parte A base + Parte B base + Parte D.</li>
+          <li><strong>70 / 100 = 7:</strong> A e B complete con gestione errori.</li>
+          <li><strong>80 / 100 = 8:</strong> Integrazione pulita anche su Parte C.</li>
+          <li><strong>96–100 / 100 = 10:</strong> Codice robusto, sicuro e lessico impeccabile.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PALESTRA PUBBLICA -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T9 · Slide 4 di 6</span>
+      <span class="meta">codice/verifica-t9-palestra/</span>
+    </div>
+    <h1 class="slide-title">Traccia Palestra Pubblica (allenamento)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Parti A e B (REST + Swing)</h2>
+        <ul>
+          <li><strong>A — <code>palestra_aule_starter.php</code>:</strong> completa i 3 <code>TODO</code> (<code>GET ?codice=</code> con <code>404</code>, <code>POST</code> protetta da <code>sc_require_token()</code>, validazione stato <code>OK|ALLARME|OFFLINE</code>).</li>
+          <li><strong>B — <code>PalestraSwingStarter.java</code>:</strong> aggiungi bottone <em>"Segna OFFLINE (POST)"</em> con header <code>X-API-Key</code> e aggiornamento su EDT.</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>⚡ Parti C e D (WebSocket + Esame)</h2>
+        <ul>
+          <li><strong>C — <code>SmartCampusWsServer.java</code>:</strong> genera <code>PRE_ALLARME</code> quando <code>valore &gt; soglia * 0.85</code> e <code>&lt;= soglia</code>.</li>
+          <li><strong>D1:</strong> perché WebSocket vs Socket TCP raw + handshake <code>101</code> (max 8 righe).</li>
+          <li><strong>D2:</strong> tabella 4 righe <code>REST+JSON</code> vs <code>SOAP+XML</code> con casi reali.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PERCORSO ALLENAMENTO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T9 · Slide 5 di 6</span>
+      <span class="meta">Autovalutazione guidata</span>
+    </div>
+    <h1 class="slide-title">Allenamento graduato in 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Obiettivi progressivi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Traguardo</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td><code>TODO 1–2</code> PHP + <code>GET</code> Swing funzionante + Parte D.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Tutti i 3 <code>TODO</code> PHP + <code>POST</code> Swing + 3 test <code>curl</code>.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Aggiungi <code>PRE_ALLARME</code> WS + <code>WsEndToEndTest</code> verde.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔍 Comandi di autoverifica rapida</h2>
+        <pre class="prompt-box"><code>php -l codice/verifica-t9-palestra/palestra_aule_starter.php
+javac -cp "codice/ws-java/lib/gson-2.11.0.jar" codice/verifica-t9-palestra/PalestraSwingStarter.java</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T9 · Slide 6 di 6</span>
+      <span class="meta">Palestra Verifica Intermedia</span>
+    </div>
+    <h1 class="slide-title">Checklist pre-consegna</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Controlli prima di consegnare</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> <code>php -l</code> passa con zero errori su ogni endpoint.</li>
+          <li><span class="chk">☐</span> <code>javac</code> compila senza errori tutti i sorgenti Java.</li>
+          <li><span class="chk">☐</span> Ho verificato con <code>curl</code> i codici <code>200</code>, <code>401</code>, <code>404</code> e <code>422</code>.</li>
+          <li><span class="chk">☐</span> Nessun componente Swing è modificato fuori dall'EDT.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: UDA 4 (Modulo T10)</h2>
+        <p>Superato il giro di boa, affrontiamo una competenza chiave nel mondo del lavoro 2026: <strong>Uso Critico dell'IA nel Coding e Caccia ai 5 Bug</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../08_T8_Client_Swing_HttpClient_Ibrido/T8_LIM.html">← T8 · Client Swing HttpClient</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../10_T10_IA_Consapevole_CodeReview/T10_LIM.html">T10 · Uso Critico dell'IA nel Coding →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+</body>
+</html>

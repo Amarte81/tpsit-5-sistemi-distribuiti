@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps — Indice Navigabile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/course-common.css">
+</head>
+<body class="page-hub" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="index.html">
+    <span class="brand-icon">TPSIT-5-SD</span>
+    <span class="brand-text">
+      <span class="brand-title">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps</span>
+      <span class="brand-sub">TPSIT · Classe 5ª ITIS Informatica</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm btn-primary" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/STRUTTURA_PROGETTO.md" target="_blank" rel="noopener">🗺️ Struttura (.md)</a>
+  </div>
+</header>
+
+<main class="hub-container">
+  <section class="page-hero">
+    <h1>Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps</h1>
+    <p>Classe 5ª ITIS Informatica · Dai Socket Java alla piattaforma interoperabile Smart Campus (30 ore · 13 moduli) &nbsp;•&nbsp; Autore: <strong>Prof. Marco R. Cristaldi</strong> (con supporto Google Gemini)</p>
+  </section>
+
+  <section class="hub-toolbar" aria-label="Legenda e strumenti dell'albero">
+    <div class="legend">
+      <span class="pill mandatory">Obbligatorio</span>
+      <span class="pill core">Spina Dorsale</span>
+      <span class="pill bivio">Bivio d'Aula</span>
+      <span class="pill leaf">Approfondimento</span>
+      <span class="pill advanced">Avanzato</span>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn btn-sm" id="btnExpandTree">Espandi tutto</button>
+      <button type="button" class="btn btn-sm" id="btnCollapseTree">Comprimi rami</button>
+      <button type="button" class="btn btn-sm" id="btnOpenDD">Apri dettagli</button>
+      <button type="button" class="btn btn-sm" id="btnCloseDD">Chiudi dettagli</button>
+    </div>
+  </section>
+
+  <div class="summary-ribbon" id="summaryRibbon">
+    <div><strong id="summaryStats">Caricamento moduli...</strong></div>
+    <div id="summaryActions"></div>
+  </div>
+
+  <ul class="tree-root" id="treeRoot"></ul>
+</main>
+
+<script src="assets/course-common.js"></script>
+<script>
+const COURSE_CONFIG = {
+  githubOwner: "Amarte81",
+  githubRepo: "tpsit-5-sistemi-distribuiti",
+  enableClassroomVoting: false
+};
+const GH_BLOB = `https://github.com/${COURSE_CONFIG.githubOwner}/${COURSE_CONFIG.githubRepo}/blob/main/`;
+
+const TYPE_LABELS = {
+  mandatory: "Obbligatorio",
+  core: "Spina Dorsale",
+  bivio: "Bivio d'Aula",
+  leaf: "Approfondimento",
+  advanced: "Avanzato"
+};
+
+const NODES = {
+  "T1": {
+    "id": "T1",
+    "unit": "UDA 1 · Real-Time",
+    "type": "mandatory",
+    "durationMin": 120,
+    "duration": "120 min",
+    "folder": "01_T1_Da_Socket_a_WebSocket",
+    "title": "Dai Socket TCP ai WebSocket: Handshake RFC 6455",
+    "prereqs": [],
+    "prereqNote": "Prerequisiti d'ingresso: Socket TCP concorrenti in Java, Thread, Semaphore e basi di JSON.",
+    "tools": "JDK 11+, IDE Java / VS Code, Browser DevTools, LIM",
+    "utility": "Spiega perché il browser blocca i socket TCP raw e come nasce una connessione WebSocket tramite HTTP Upgrade 101.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T2": {
+    "id": "T2",
+    "unit": "UDA 1 · Real-Time",
+    "type": "core",
+    "durationMin": 120,
+    "duration": "120 min",
+    "folder": "02_T2_Server_WebSocket_Java_JSON",
+    "title": "Server WebSocket Concorrente in Java con Gson e Messaggi JSON+MD",
+    "prereqs": [
+      "T1"
+    ],
+    "prereqNote": "Richiede l'handshake RFC 6455 e il framing WebSocket di T1.",
+    "tools": "JDK 11+, gson-2.11.0.jar, MiniWebSocketServer.java, VS Code / IDE Java",
+    "utility": "Costruisce il server WebSocket thread-safe di Smart Campus in Java puro con contratto dati ibrido JSON + Markdown.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T3": {
+    "id": "T3",
+    "unit": "UDA 1 · Real-Time",
+    "type": "core",
+    "durationMin": 180,
+    "duration": "180 min",
+    "folder": "03_T3_Client_Eterogenei_Swing_Web",
+    "title": "Interoperabilità Live: Client Desktop Java Swing (EDT) e Dashboard Web",
+    "prereqs": [
+      "T2"
+    ],
+    "prereqNote": "Richiede il Server WebSocket Java di T2 funzionante sulla porta 8081.",
+    "tools": "JDK 11+ (java.net.http.WebSocket + Swing), Browser moderno, VS Code",
+    "utility": "Collega allo stesso server due client di tecnologia diversa gestendo correttamente la thread-safety dell'Event Dispatch Thread in Swing.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T4": {
+    "id": "T4",
+    "unit": "UDA 1 · Real-Time",
+    "type": "core",
+    "durationMin": 60,
+    "duration": "60 min",
+    "folder": "04_T4_Architetture_RealTime_MQTT",
+    "title": "Polling, SSE, WebSocket e MQTT: Scegliere il Protocollo Real-Time",
+    "prereqs": [
+      "T3"
+    ],
+    "prereqNote": "Richiede l'esperienza pratica WebSocket di T1–T3.",
+    "tools": "LIM, Quaderno architetturale / Markdown",
+    "utility": "Fornisce criteri ingegneristici da Esame di Stato per scegliere tra Short/Long Polling, SSE, WebSocket e MQTT Publish/Subscribe.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T5": {
+    "id": "T5",
+    "unit": "UDA 2 · Workflow",
+    "type": "mandatory",
+    "durationMin": 180,
+    "duration": "180 min",
+    "folder": "05_T5_Git_GitHub_Workflow",
+    "title": "Git & GitHub Workflow: .gitignore, Branch, Pull Request e Conflitti",
+    "prereqs": [
+      "T3"
+    ],
+    "prereqNote": "Richiede il codice Smart Campus sviluppato in T1–T3.",
+    "tools": "Git CLI, VS Code, account GitHub personale",
+    "utility": "Introduce il flusso professionale di team (Conventional Commits, branch, PR, code review, risoluzione conflitti e README Markdown).",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T6": {
+    "id": "T6",
+    "unit": "UDA 3 · Web Services",
+    "type": "core",
+    "durationMin": 120,
+    "duration": "120 min",
+    "folder": "06_T6_Architetture_Distribuite_REST_SOAP",
+    "title": "Architetture Distribuite, Web Services REST/JSON e Confronto SOAP/XML",
+    "prereqs": [
+      "T4"
+    ],
+    "prereqNote": "Richiede la distinzione tra push real-time e risorse persistenti di T4.",
+    "tools": "LIM, VS Code (redazione API.md)",
+    "utility": "Fonda la progettazione REST (URI, verbi, idempotenza, codici HTTP) e il confronto d'Esame tra REST/JSON e SOAP/XML.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T7": {
+    "id": "T7",
+    "unit": "UDA 3 · Web Services",
+    "type": "core",
+    "durationMin": 150,
+    "duration": "150 min",
+    "folder": "07_T7_MicroAPI_PHP_Token_Testing",
+    "title": "Micro-API REST Stateless su XAMPP, Auth Token, CORS e Testing (curl)",
+    "prereqs": [
+      "T5",
+      "T6"
+    ],
+    "prereqNote": "Richiede la specifica API.md di T6 e basi di PHP/PDO di Informatica 5ª.",
+    "tools": "XAMPP (Apache + MySQL + PHP 8+), curl, Hoppscotch/Browser, VS Code",
+    "utility": "Realizza micro-servizi REST JSON stateless protetti da Bearer Token / API Key con CORS corretto e test ripetibili da terminale.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T8": {
+    "id": "T8",
+    "unit": "UDA 3 · Web Services",
+    "type": "core",
+    "durationMin": 150,
+    "duration": "150 min",
+    "folder": "08_T8_Client_Swing_HttpClient_Ibrido",
+    "title": "Client Java Swing con HttpClient e Integrazione Ibrida REST + WebSocket",
+    "prereqs": [
+      "T3",
+      "T7"
+    ],
+    "prereqNote": "Richiede la Console Swing WS di T3 e le API REST PHP di T7.",
+    "tools": "JDK 11+ (java.net.http.HttpClient), gson-2.11.0.jar, XAMPP",
+    "utility": "Unisce live WebSocket e storico/soglie REST PHP nella stessa applicazione Java Swing e nella Dashboard Web con chiamate asincrone.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T9": {
+    "id": "T9",
+    "unit": "UDA 3 · Verifica",
+    "type": "mandatory",
+    "durationMin": 120,
+    "duration": "120 min",
+    "folder": "09_T9_Verifica_Intermedia_SmartCampus",
+    "title": "Palestra e Verifica Pratica Intermedia: Modulo Smart Campus",
+    "prereqs": [
+      "T7",
+      "T8"
+    ],
+    "prereqNote": "Richiede il completamento di WebSocket (T1–T4) e REST interoperabile (T6–T8).",
+    "tools": "XAMPP, JDK 11+, gson-2.11.0.jar, curl, VS Code",
+    "utility": "Consolida e verifica in autonomia endpoint REST, testing curl, client Java Swing asincrono e broadcast WebSocket.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T10": {
+    "id": "T10",
+    "unit": "UDA 4 · IA Critica",
+    "type": "core",
+    "durationMin": 180,
+    "duration": "180 min",
+    "folder": "10_T10_IA_Consapevole_CodeReview",
+    "title": "Uso Critico dell'IA nel Coding: Caccia alle Allucinazioni, Test e Sicurezza",
+    "prereqs": [
+      "T5",
+      "T8"
+    ],
+    "prereqNote": "Richiede il progetto Smart Campus su GitHub (T5) e lo stack REST+WS (T8).",
+    "tools": "VS Code, Git, curl, codice/ai-audit-sfida/, assistente IA opzionale",
+    "utility": "Allena a individuare bug subdoli generati da LLM (EDT, segreti, SQLi, CORS, null) e a scrivere smoke test automatici con paternità del codice.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T11": {
+    "id": "T11",
+    "unit": "UDA 5 · DevOps & Cloud",
+    "type": "advanced",
+    "durationMin": 180,
+    "duration": "180 min",
+    "folder": "11_T11_Docker_CICD_Cloud_Concettuale",
+    "title": "Container (Docker/Compose), CI/CD GitHub Actions e Cloud in Produzione",
+    "prereqs": [
+      "T5",
+      "T8"
+    ],
+    "prereqNote": "Richiede GitHub workflow (T5) e architettura multi-componente Smart Campus (T8).",
+    "tools": "VS Code, GitHub Actions, LIM (demo live Docker del docente)",
+    "utility": "Completa il ciclo dal codice alla produzione: Container vs VM, Dockerfile, docker-compose.yml, CI automatica e Reverse Proxy HTTPS/WSS.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T12": {
+    "id": "T12",
+    "unit": "UDA 5 · Esame & Portfolio",
+    "type": "advanced",
+    "durationMin": 120,
+    "duration": "120 min",
+    "folder": "12_T12_Difesa_Progetto_Colloquio_Esame",
+    "title": "Difesa Orale Smart Campus, Capolavoro e Tracce Esame di Stato",
+    "prereqs": [
+      "T9",
+      "T10",
+      "T11"
+    ],
+    "prereqNote": "Richiede il completamento del progetto Smart Campus, audit IA e manifest Docker.",
+    "tools": "Repository GitHub Smart Campus, LIM, Scheda Capolavoro",
+    "utility": "Prepara l'esposizione tecnica del progetto, i collegamenti interdisciplinari per il Colloquio e il caricamento nell'E-Portfolio.",
+    "children": [],
+    "defaultSelected": true
+  },
+  "T13": {
+    "id": "T13",
+    "unit": "UDA 5 · Verifica Finale",
+    "type": "mandatory",
+    "durationMin": 120,
+    "duration": "120 min",
+    "folder": "13_T13_Verifica_Finale_Sistemi_Distribuiti",
+    "title": "Palestra e Verifica Finale Completa: Sistemi Distribuiti (stile Esame)",
+    "prereqs": [
+      "T9",
+      "T10",
+      "T11",
+      "T12"
+    ],
+    "prereqNote": "Richiede l'intero percorso T1–T12.",
+    "tools": "Foglio/Editor Markdown, codice di riferimento, griglia di autovalutazione",
+    "utility": "Verifica in formato Seconda Prova + Colloquio tutte le competenze trasversali: architettura WebSocket/REST, code review IA, Docker/CI e sicurezza.",
+    "children": [],
+    "defaultSelected": true
+  }
+};
+
+const ROOT_NODES = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13"];
+
+const state = {
+  votes: Object.fromEntries(Object.keys(NODES).map(id => [id, 0])),
+  selected: new Set(Object.values(NODES).filter(n => n.defaultSelected).map(n => n.id)),
+  collapsed: new Set(Object.values(NODES).filter(n => n.children.length > 0).map(n => n.id))
+};
+
+function getDescendants(id) {
+  return NODES[id].children.flatMap(ch => [ch, ...getDescendants(ch)]);
+}
+
+function formatDuration(id) {
+  const n = NODES[id];
+  const desc = getDescendants(id);
+  if (!desc.length) return `⏱ <strong>${n.duration}</strong>`;
+  return `⏱ <strong>${n.duration}</strong> + ${desc.map(c => NODES[c].duration).join(" + ")}`;
+}
+
+function buildItem(id) {
+  const n = NODES[id];
+  const li = document.createElement("li");
+  li.className = "tree-item";
+  const hasChildren = n.children.length > 0;
+  const isCollapsed = state.collapsed.has(id);
+  const isSelected = state.selected.has(id);
+  const limHref = `${n.folder}/${n.id}_LIM.html`;
+  const mdHref = `${GH_BLOB}${n.folder}/${n.id}_Dispensa.md`;
+
+  const votingHtml = COURSE_CONFIG.enableClassroomVoting ? `
+    <div class="vote-group">
+      <button type="button" class="btn btn-sm btn-icon-only" onclick="vote('${id}', -1)">−</button>
+      <span>★ ${state.votes[id]}</span>
+      <button type="button" class="btn btn-sm btn-icon-only" onclick="vote('${id}', 1)">+1</button>
+    </div>
+    <button type="button" class="btn btn-sm" onclick="toggleSelect('${id}')">${isSelected ? "✓ Nel percorso" : "+ Includi"}</button>
+  ` : "";
+
+  const card = document.createElement("div");
+  card.className = `node-card ${n.type} ${COURSE_CONFIG.enableClassroomVoting && isSelected ? "selected" : ""}`;
+  card.innerHTML = `
+    <div class="node-header">
+      <div class="node-left">
+        <button type="button" class="branch-toggle ${hasChildren ? "" : "empty"}" onclick="toggleBranch('${id}')" aria-label="Espandi o comprimi">${isCollapsed ? "▸" : "▾"}</button>
+        <div>
+          <div class="node-meta-row">
+            <span class="pill ${n.type}">${n.id} · ${TYPE_LABELS[n.type] || n.type}</span>
+            <span class="enc-badge">${n.unit}</span>
+            <span class="dur-badge">${formatDuration(id)}</span>
+            <a class="md-link" href="${mdHref}" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+          </div>
+          <a class="node-title-link" href="${limHref}"><span>${n.title}</span><span>↗</span></a>
+        </div>
+      </div>
+      <div class="node-actions">
+        ${hasChildren ? `<button type="button" class="btn btn-sm" onclick="toggleBranch('${id}')">${isCollapsed ? "▸ Apri sottoparti" : "▾ Chiudi sottoparti"} (${getDescendants(id).length})</button>` : ""}
+        ${votingHtml}
+      </div>
+    </div>
+    <div class="dropdowns-grid">
+      <details class="dd">
+        <summary><span>🔗 Prerequisiti</span><span>${n.prereqs.length ? n.prereqs.join(", ") : "Nessuno"}</span></summary>
+        <div class="dd-body">${n.prereqNote}</div>
+      </details>
+      <details class="dd">
+        <summary><span>💡 Utilità pratica</span><span>▼</span></summary>
+        <div class="dd-body">${n.utility}<br><strong>Strumenti:</strong> ${n.tools}</div>
+      </details>
+    </div>
+  `;
+  li.appendChild(card);
+
+  if (hasChildren) {
+    const ul = document.createElement("ul");
+    ul.className = `tree-children ${isCollapsed ? "collapsed" : ""}`;
+    n.children.forEach(ch => ul.appendChild(buildItem(ch)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+
+function render() {
+  const root = document.getElementById("treeRoot");
+  root.innerHTML = "";
+  ROOT_NODES.forEach(id => root.appendChild(buildItem(id)));
+  const all = Object.values(NODES);
+  const totalMin = (COURSE_CONFIG.enableClassroomVoting ? all.filter(n => state.selected.has(n.id)) : all)
+    .reduce((acc, n) => acc + n.durationMin, 0);
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
+  document.getElementById("summaryStats").textContent = COURSE_CONFIG.enableClassroomVoting
+    ? `${state.selected.size} / ${all.length} moduli selezionati • ⏱ ${totalMin} min (${h}h ${m}m)`
+    : `${all.length} moduli disponibili • ⏱ Durata complessiva ${totalMin} min (${h}h ${m}m)`;
+}
+
+function toggleBranch(id) {
+  state.collapsed.has(id) ? state.collapsed.delete(id) : state.collapsed.add(id);
+  render();
+}
+function vote(id, d) { state.votes[id] = Math.max(0, state.votes[id] + d); render(); }
+function toggleSelect(id) { state.selected.has(id) ? state.selected.delete(id) : state.selected.add(id); render(); }
+
+document.getElementById("btnExpandTree").addEventListener("click", () => { state.collapsed.clear(); render(); });
+document.getElementById("btnCollapseTree").addEventListener("click", () => {
+  Object.values(NODES).forEach(n => { if (n.children.length) state.collapsed.add(n.id); });
+  render();
+});
+document.getElementById("btnOpenDD").addEventListener("click", () => document.querySelectorAll("details.dd").forEach(d => d.open = true));
+document.getElementById("btnCloseDD").addEventListener("click", () => document.querySelectorAll("details.dd").forEach(d => d.open = false));
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T3 — Interoperabilità Live: Client Desktop Java Swing (EDT) e Dashboard Web (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T3</span>
+    <span class="brand-text">
+      <span class="brand-title">Interoperabilità Live: Client Desktop Java Swing (EDT) e Dashboard Web</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 1 · Real-Time</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/03_T3_Client_Eterogenei_Swing_Web/T3_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T3 · SPINA DORSALE</span>
+      <span class="meta">UDA 1 · Real-Time &nbsp;•&nbsp; ⏱ 180 minuti</span>
+    </div>
+    <h1 class="cover-title">Interoperabilità Live: Client Desktop Java Swing (EDT) e Dashboard Web</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Un solo server WebSocket Java serve contemporaneamente una <strong>Dashboard Web HTML/JS</strong> e una <strong>Console Desktop Java Swing</strong>, dimostrando la vera interoperabilità di TPSIT.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>1 solo protocollo (WS + JSON)</strong> alimenta <strong>2 client diversi</strong> (Browser + JDK 11+ nativo) con <strong>0 librerie client</strong> extra.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Modulo T2 (Server WebSocket attivo su porta 8081).</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> JDK 11+ (<code>java.net.http.WebSocket</code> + Swing), Browser, VS Code</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Schema architetturale: 2 client, 1 server</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Event Dispatch Thread (EDT) e frammenti onText</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: EDT, frammenti e XSS</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T3 · Slide 2 di 7</span>
+      <span class="meta">Client Eterogenei Live</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Violazione EDT e XSS nel DOM</h2>
+        <ul>
+          <li>Modificare <code>JLabel</code> o <code>JTable</code> direttamente dal thread di rete genera freeze e glitch in Swing.</li>
+          <li>Usare <code>innerHTML</code> sui dati JSON permette esecuzione di script malevoli (<strong>XSS</strong>).</li>
+          <li>Ignorare il booleano <code>last</code> in <code>onText()</code> tronca i messaggi lunghi.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — EDT sicuro e DOM XSS-safe</h2>
+        <ul>
+          <li>Ogni modifica alla GUI Swing passa in <code>SwingUtilities.invokeLater(...)</code>.</li>
+          <li>Il browser usa <code>document.createElement</code> e <code>textContent</code>.</li>
+          <li><code>StringBuilder</code> ricompone i frammenti finché <code>last == true</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: DIAGRAMMA SVG ARCHITETTURA -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">T3 · Slide 3 di 7</span>
+      <span class="meta">Interoperabilità reale</span>
+    </div>
+    <h1 class="slide-title">Schema live: un server Java, due client di tecnologie diverse</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Il server non conosce il linguaggio del client: tutti condividono lo stesso contratto JSON su porta <strong>8081</strong>.</p>
+      <svg viewBox="0 0 820 290" role="img" aria-label="Schema interoperabilità WebSocket Smart Campus" style="width:100%;height:auto;max-height:360px;">
+        <rect x="20" y="95" width="180" height="90" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="110" y="132" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Simulatore Sensori</text>
+        <text x="110" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#334155">Java CLI (CO2/3s)</text>
+
+        <rect x="295" y="75" width="220" height="130" rx="14" fill="#0369a1" stroke="#075985" stroke-width="2.5"/>
+        <text x="405" y="118" text-anchor="middle" font-family="Lexend, sans-serif" font-size="15" font-weight="700" fill="#ffffff">SmartCampusWsServer</text>
+        <text x="405" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#e0f2fe">ws://localhost:8081</text>
+        <text x="405" y="170" text-anchor="middle" font-family="Lexend, sans-serif" font-size="12" fill="#bae6fd">Java puro + Gson + Thread-safe</text>
+
+        <rect x="605" y="25" width="195" height="95" rx="12" fill="#dcfce7" stroke="#047857" stroke-width="2.5"/>
+        <text x="702" y="60" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#052e16">Client Desktop Swing</text>
+        <text x="702" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#065f46">java.net.http.WebSocket</text>
+        <text x="702" y="103" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#065f46">EDT: invokeLater()</text>
+
+        <rect x="605" y="165" width="195" height="95" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+        <text x="702" y="200" text-anchor="middle" font-family="Lexend, sans-serif" font-size="14" font-weight="700" fill="#451a03">Dashboard Web</text>
+        <text x="702" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#78350f">new WebSocket() + JS</text>
+        <text x="702" y="243" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#78350f">DOM sicuro textContent</text>
+
+        <line x1="200" y1="140" x2="290" y2="140" stroke="#0369a1" stroke-width="3"/>
+        <polygon points="295,140 283,133 283,147" fill="#0369a1"/>
+        <text x="247" y="128" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" font-weight="600" fill="#0369a1">JSON live</text>
+
+        <line x1="515" y1="115" x2="600" y2="75" stroke="#047857" stroke-width="3"/>
+        <polygon points="605,73 592,72 597,84" fill="#047857"/>
+
+        <line x1="515" y1="165" x2="600" y2="210" stroke="#b45309" stroke-width="3"/>
+        <polygon points="605,213 597,201 592,213" fill="#b45309"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: CONCETTI CHIAVE SWING & WEB -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T3 · Slide 4 di 7</span>
+      <span class="meta">Concorrenza Swing e Client Web</span>
+    </div>
+    <h1 class="slide-title">Event Dispatch Thread (EDT) e frammentazione onText</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧵 Regole dell'EDT in Java Swing</h2>
+        <ol>
+          <li><strong>Un solo thread grafico:</strong> solo l'EDT disegna e modifica i componenti Swing.</li>
+          <li><strong>Mai rete sull'EDT:</strong> usa sempre <code>buildAsync()</code> e <code>sendAsync()</code>.</li>
+          <li><strong>Ritorno sicuro:</strong> sposta <code>setText()</code> e <code>addRow()</code> in <code>SwingUtilities.invokeLater()</code>.</li>
+        </ol>
+      </div>
+      <div class="card soft-card">
+        <h2>🧩 Ricomposizione frammenti JDK 11+</h2>
+        <pre class="prompt-box"><code>public CompletionStage&lt;?&gt; onText(
+    WebSocket ws, CharSequence data, boolean last) {
+  wsBuffer.append(data);
+  if (last) {
+    String json = wsBuffer.toString();
+    wsBuffer.setLength(0);
+    gestisciMessaggioWs(json);
+  }
+  return WebSocket.Listener.super.onText(ws, data, last);
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T3 · Slide 5 di 7</span>
+      <span class="meta">Client Eterogenei Live</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: EDT, frammentazione e sicurezza</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT3">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T3 · Slide 6 di 7</span>
+      <span class="meta">Laboratorio d'aula · 90 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead>
+            <tr><th>Livello</th><th>Attività pratica</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Collega in parallelo <code>client-web/index.html</code> e <code>avvia_client_swing.bat</code> al server.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Imposta filtro <code>LAB-INFO-2</code> su Swing e <code>ALL</code> sul browser: verifica la differenza live.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Aggiungi in <code>app.js</code> riconnessione automatica dopo 3s e contatore di allarmi ricevuti.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>📋 Verifica di interoperabilità</h2>
+        <ul>
+          <li><strong>Finestra 1:</strong> <code>SmartCampusWsServer</code> attivo su porta <code>8081</code>.</li>
+          <li><strong>Finestra 2:</strong> <code>SensoreSimulatore</code> che invia telemetria CO2.</li>
+          <li><strong>Client A:</strong> Browser aperto su <code>codice/client-web/index.html</code>.</li>
+          <li><strong>Client B:</strong> Console Desktop <code>SmartCampusSwingClient</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T3 · Slide 7 di 7</span>
+      <span class="meta">Client Eterogenei Live</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T3</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho connesso sia Java Swing sia la Dashboard Web allo stesso server WS.</li>
+          <li><span class="chk">☐</span> Rispetto l'EDT in Swing tramite <code>SwingUtilities.invokeLater(...)</code>.</li>
+          <li><span class="chk">☐</span> Gestisco <code>onText(..., boolean last)</code> con un buffer dedicato.</li>
+          <li><span class="chk">☐</span> Evito <code>innerHTML</code> su dati esterni nel browser usando <code>textContent</code>.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: Modulo T4</h2>
+        <p>Chiudiamo l'UDA 1 con lo sguardo d'Esame: confrontiamo <strong>Short/Long Polling, SSE, WebSocket e MQTT</strong> per imparare a motivare ogni scelta architetturale.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../02_T2_Server_WebSocket_Java_JSON/T2_LIM.html">← T2 · Server WebSocket Concorrente</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../04_T4_Architetture_RealTime_MQTT/T4_LIM.html">T4 · Polling, SSE, WebSocket e MQTT →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base', current = null, lastKey = '';
+    const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let i = 0; i < 6; i++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function buildExerciseT3(level) {
+    if (level === 'base') {
+      const comps = ['lblAllarme.setText(...)', 'txtLog.append(...)', 'modelStorico.addRow(...)', 'btnConnetti.setEnabled(false)'];
+      const comp = comps[randInt(0, comps.length - 1)];
+      return {
+        questionHtml: `Dentro il callback <code>onText()</code> di <code>java.net.http.WebSocket</code> devi eseguire <code>${comp}</code>. Quale nome di metodo statico di <code>SwingUtilities</code> devi usare?`,
+        hintHtml: `È il metodo che accoda una lambda sull'Event Dispatch Thread (EDT) senza bloccare il thread di rete.`,
+        solutionHtml: `1. <code>onText()</code> gira su un thread di rete.<br>2. Devi racchiudere <code>${comp}</code> dentro <code>SwingUtilities.<strong>invokeLater</strong>(() -> ${comp});</code>.`,
+        expected: (val) => val.toLowerCase().includes('invokelater')
+      };
+    }
+    if (level === 'inter') {
+      const chunks = randInt(2, 5);
+      const bytesPerChunk = randInt(40, 120);
+      const totalChars = chunks * bytesPerChunk;
+      return {
+        questionHtml: `Un messaggio JSON lungo <strong>${totalChars} caratteri</strong> arriva in <strong>${chunks} frammenti</strong> uguali da ${bytesPerChunk} caratteri a <code>onText(ws, data, last)</code>. Alla chiamata numero <strong>${chunks}</strong>, quanto vale il booleano <code>last</code> e quanti caratteri contiene <code>wsBuffer</code> prima dell'azzeramento? (rispondi es. <code>true ${totalChars}</code>)`,
+        hintHtml: `Solo sull'ultimo frammento <code>last</code> diventa <code>true</code> e il buffer contiene la somma di tutti i frammenti.`,
+        solutionHtml: `1. Per i primi ${chunks - 1} frammenti <code>last = false</code>.<br>2. Al frammento ${chunks}, <code>last = <strong>true</strong></code> e <code>wsBuffer.length() = ${chunks} × ${bytesPerChunk} = <strong>${totalChars}</strong></code>.<br>3. Ora si invoca <code>gson.fromJson()</code> e si azzera il buffer.`,
+        expected: (val) => val.toLowerCase().includes('true') && val.includes(String(totalChars))
+      };
+    }
+    const maxItems = randInt(15, 40);
+    const incoming = maxItems + randInt(5, 25);
+    return {
+      questionHtml: `Nella Dashboard Web, la funzione <code>appendLiveEvent()</code> mantiene al massimo <strong>${maxItems} elementi</strong> in <code>#liveFeed</code> (rimuovendo <code>lastChild</code>) e inserisce il testo con <code>textContent</code>. Se arrivano <strong>${incoming} eventi</strong>, quanti elementi <code>&lt;li&gt;</code> restano nel DOM e quale proprietà sicura impedisce XSS? (es. <code>${maxItems} textContent</code>)`,
+      hintHtml: `Il ciclo <code>while (feed.children.length > ${maxItems})</code> limita il DOM al tetto massimo; la proprietà DOM sicura tratta l'HTML come testo letterale.`,
+      solutionHtml: `1. Vengono rimossi <code>${incoming - maxItems}</code> elementi vecchi: restano esattamente <strong>${maxItems}</strong> nodi <code>&lt;li&gt;</code>.<br>2. La proprietà sicura anti-XSS è <strong>textContent</strong> (mai <code>innerHTML</code>).`,
+      expected: (val) => val.includes(String(maxItems)) && val.toLowerCase().includes('textcontent')
+    };
+  }
+
+  mountExerciseGenerator('exGenT3', buildExerciseT3);
+</script>
+</body>
+</html>

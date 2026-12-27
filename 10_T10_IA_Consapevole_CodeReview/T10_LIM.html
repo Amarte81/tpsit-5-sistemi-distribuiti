@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T10 — Uso Critico dell'IA nel Coding: Caccia alle Allucinazioni, Test e Sicurezza (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T10</span>
+    <span class="brand-text">
+      <span class="brand-title">Uso Critico dell'IA nel Coding: Caccia alle Allucinazioni, Test e Sicurezza</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 4 · IA Critica</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/10_T10_IA_Consapevole_CodeReview/T10_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T10 · SPINA DORSALE</span>
+      <span class="meta">UDA 4 · IA Critica &nbsp;•&nbsp; ⏱ 180 minuti</span>
+    </div>
+    <h1 class="cover-title">Uso Critico dell'IA nel Coding: Caccia alle Allucinazioni, Test e Sicurezza</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Un assistente IA produce codice plausibile, <strong>non verificato</strong>. In azienda e all'Esame devi agire da <strong>revisore critico</strong>: trovare bug di sicurezza, scrivere test negativi e difendere ogni riga committata.</p>
+        <div class="efficacy-box"><strong>📊 Regola chiave:</strong> <strong>5 bug tipici</strong> coprono la maggior parte degli errori IA nei sistemi distribuiti; <strong>100% della responsabilità</strong> resta dello sviluppatore.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Git/PR (T5) e stack Smart Campus completo (T8).</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> VS Code, Git, <code>curl</code>, <code>codice/ai-audit-sfida/</code></p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">I 5 bug tipici dell'IA nei sistemi distribuiti</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Audit interattivo live: trova i 5 difetti</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: sicurezza e test negativi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio: Sfida ai-audit-sfida e AI_REVIEW_LOG</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T10 · Slide 2 di 7</span>
+      <span class="meta">Prompting e Code Review</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Prompt vago e copia-incolla cieco</h2>
+        <ul>
+          <li><em>"Scrivimi un'API PHP e un client Swing per le aule"</em> senza vincoli di sicurezza.</li>
+          <li>Incollare password reali o dump del DB dentro una chat esterna.</li>
+          <li>Committare codice che "sembra funzionare" senza testare casi negativi.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Prompt vincolato + Audit + Smoke Test</h2>
+        <ul>
+          <li>Specifica sempre: <strong>PDO Prepared Statements</strong>, <strong>Bearer Token da env</strong>, <strong>EDT</strong>, <strong>timeout</strong>.</li>
+          <li>Verifica con <code>php -l</code>, <code>javac</code> e comandi <code>curl</code> su <code>400/401/404/422</code>.</li>
+          <li>Documenta in <code>AI_REVIEW_LOG.md</code> cosa hai accettato e cosa hai corretto.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: TASSONOMIA 5 BUG -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T10 · Slide 3 di 7</span>
+      <span class="meta">Sicurezza e Concorrenza</span>
+    </div>
+    <h1 class="slide-title">Tassonomia dei 5 bug tipici dell'IA</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🐛 Lato Backend REST (PHP)</h2>
+        <ol>
+          <li><strong>CORS wildcard cieco:</strong> <code>Access-Control-Allow-Origin: *</code> ovunque.</li>
+          <li><strong>HTTP <code>200 OK</code> su errore:</strong> maschera errori bloccando il client.</li>
+          <li><strong>SQL Injection:</strong> concatenazione <code>"WHERE aula = '" . $a . "'"</code> invece di PDO parametrizzato.</li>
+        </ol>
+      </div>
+      <div class="card soft-card">
+        <h2>🐛 Lato Client Desktop (Java Swing)</h2>
+        <ol start="4">
+          <li><strong>Segreti hardcoded:</strong> token o password scritti nella classe Java pronti per GitHub!</li>
+          <li><strong>Violazione EDT + zero timeout:</strong> <code>lbl.setText()</code> fuori da <code>invokeLater()</code> e nessun controllo su <code>statusCode()</code> o <code>null</code>.</li>
+        </ol>
+        <div class="quote-box"><strong>Regola d'oro:</strong> ogni riga committata porta il tuo nome, non quello dell'IA.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: WIDGET AUDIT INTERATTIVO -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T10 · Slide 4 di 7</span>
+      <span class="meta">Simulatore Code Review</span>
+    </div>
+    <h1 class="slide-title">Audit interattivo live: individua il bug nello snippet IA</h1>
+    <div class="two-col" data-widget="ai-audit-sim" id="aiAuditSimT10">
+      <div class="card">
+        <h2>🔎 Snippet da revisionare <span class="live-badge"><span class="live-dot"></span>Caso <span id="auditIdx">1</span>/5</span></h2>
+        <pre class="prompt-box"><code id="auditCode">Caricamento snippet...</code></pre>
+        <div class="widget-actions">
+          <button type="button" class="btn" id="btnAuditPrev">← Precedente</button>
+          <button type="button" class="btn btn-primary" id="btnAuditNext">Prossimo caso →</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🩺 Classifica il difetto principale</h2>
+        <div class="widget-actions" id="auditChoices">
+          <button type="button" class="btn" data-bug="sqli">SQL Injection</button>
+          <button type="button" class="btn" data-bug="secret">Segreto Hardcoded</button>
+          <button type="button" class="btn" data-bug="edt">Violazione Swing EDT</button>
+          <button type="button" class="btn" data-bug="cors">CORS * / Status errato</button>
+        </div>
+        <div class="ex-feedback" id="auditFeedback" aria-live="polite"></div>
+        <div class="ok-box is-hidden" id="auditPatchBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T10 · Slide 5 di 7</span>
+      <span class="meta">Audit &amp; Testing IA</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: diagnosi bug e test negativi</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT10">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T10 · Slide 6 di 7</span>
+      <span class="meta">Laboratorio di Code Review · 100 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio: Sfida ai-audit-sfida a 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività pratica</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Apri <code>codice/ai-audit-sfida/</code>, trova i 5 bug e compila la Tabella 1 di <code>AI_REVIEW_LOG.md</code>.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Patcha entrambi i file su branch <code>fix/ai-audit</code>, verifica <code>php -l</code>/<code>javac</code> e apri PR.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Aggiungi 2 test negativi a <code>smoke_test.ps1</code> e motiva 1 output IA accettato + 1 rifiutato.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>📝 Template Prompt Ingegneristico</h2>
+        <pre class="prompt-box"><code>Ruolo: Senior Reviewer [linguaggio: PHP 8 + Java 11].
+Contesto: Smart Campus REST + WebSocket.
+Vincoli: PDO Prepared Statements, zero segreti hardcoded,
+SwingUtilities.invokeLater(), status 400/401/404/422.
+Compito: proponi 3 test curl negativi per [endpoint: soglie.php].</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T10 · Slide 7 di 7</span>
+      <span class="meta">Uso Critico dell'IA</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T10</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho trovato e corretto tutti i 5 bug in <code>codice/ai-audit-sfida/</code>.</li>
+          <li><span class="chk">☐</span> Non inserisco mai segreti o dati personali dentro un prompt IA.</li>
+          <li><span class="chk">☐</span> Uso test negativi <code>curl</code> e compilazione per verificare ogni patch.</li>
+          <li><span class="chk">☐</span> Ho compilato e committato <code>AI_REVIEW_LOG.md</code> sul mio repo.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: UDA 5 (Modulo T11)</h2>
+        <p>Portiamo Smart Campus dal PC di laboratorio alla visione di produzione: <strong>Container Docker/Compose, CI/CD con GitHub Actions e Cloud</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../09_T9_Verifica_Intermedia_SmartCampus/T9_LIM.html">← T9 · Palestra Verifica Intermedia</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../11_T11_Docker_CICD_Cloud_Concettuale/T11_LIM.html">T11 · Container Docker, CI/CD e Cloud →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  // --- Widget Audit Codice IA (5 casi da codice/ai-audit-sfida/) ---
+  (function initAuditWidget() {
+    const cases = [
+      {
+        code: "$sql = \"SELECT * FROM letture WHERE codice_aula = '\" . $aula . \"'\";\n$rows = $pdo->query($sql)->fetchAll();",
+        bug: "sqli",
+        patch: "Usa Prepared Statement PDO: $stmt = $pdo->prepare('SELECT ... WHERE codice_aula = :a'); $stmt->execute([':a' => $aula]);"
+      },
+      {
+        code: "private static final String SECRET_API_TOKEN =\n    \"PROD-SUPER-SECRET-TOKEN-998877\";",
+        bug: "secret",
+        patch: "Rimuovi la stringa dal sorgente: usa System.getenv(\"API_TOKEN\") o un file locale escluso in .gitignore."
+      },
+      {
+        code: "client.sendAsync(req, BodyHandlers.ofString())\n  .thenAccept(resp -> lblRisultato.setText(resp.body()));",
+        bug: "edt",
+        patch: "Wrappa la modifica grafica in SwingUtilities.invokeLater(() -> ...) e controlla prima resp.statusCode() == 200."
+      },
+      {
+        code: "header('Access-Control-Allow-Origin: *');\nif ($aula === '') { http_response_code(200); echo json_encode(['errore'=>'manca']); }",
+        bug: "cors",
+        patch: "Restringi Access-Control-Allow-Origin all'origine configurata e restituisci HTTP 400 Bad Request su parametro mancante."
+      },
+      {
+        code: "$stmt = $pdo->query(\"UPDATE aule SET soglia_co2 = \" . $_POST['soglia']);",
+        bug: "sqli",
+        patch: "Valida con filter_var(..., FILTER_VALIDATE_INT) e usa $pdo->prepare('UPDATE aule SET soglia_co2 = :s ...')."
+      }
+    ];
+    let idx = 0;
+    const codeEl = document.getElementById('auditCode');
+    const idxEl = document.getElementById('auditIdx');
+    const fbEl = document.getElementById('auditFeedback');
+    const patchEl = document.getElementById('auditPatchBox');
+    if (!codeEl) return;
+
+    function render() {
+      idxEl.textContent = String(idx + 1);
+      codeEl.textContent = cases[idx].code;
+      fbEl.textContent = '';
+      fbEl.className = 'ex-feedback';
+      patchEl.classList.add('is-hidden');
+      patchEl.textContent = '';
+    }
+
+    document.querySelectorAll('#auditChoices button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = cases[idx];
+        if (btn.dataset.bug === c.bug) {
+          fbEl.textContent = '✓ Esatto! Bug individuato correttamente.';
+          fbEl.className = 'ex-feedback ok';
+          patchEl.innerHTML = '<strong>Patch sicura:</strong> ' + c.patch;
+          patchEl.classList.remove('is-hidden');
+        } else {
+          fbEl.textContent = 'Non è il difetto principale di questo snippet: rileggi attentamente la riga chiave.';
+          fbEl.className = 'ex-feedback warn';
+        }
+      });
+    });
+
+    document.getElementById('btnAuditPrev')?.addEventListener('click', () => { idx = (idx - 1 + cases.length) % cases.length; render(); });
+    document.getElementById('btnAuditNext')?.addEventListener('click', () => { idx = (idx + 1) % cases.length; render(); });
+    render();
+  })();
+
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base', current = null, lastKey = '';
+    const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let i = 0; i < 6; i++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function buildExerciseT10(level) {
+    if (level === 'base') {
+      const envName = ['API_TOKEN', 'DB_PASS', 'SMART_KEY'][randInt(0, 2)];
+      return {
+        questionHtml: `L'IA ha scritto <code>String token = "SECRET-123";</code> in Java. Quale chiamata Java standard sostituisce il segreto hardcoded leggendo la variabile d'ambiente <code>${envName}</code>?`,
+        hintHtml: `Usa il metodo statico della classe <code>System</code> per leggere variabili d'ambiente del sistema operativo.`,
+        solutionHtml: `Sostituisci con <code><strong>System.getenv("${envName}")</strong></code> (e non committare mai il file <code>.env</code>).`,
+        expected: (v) => v.includes('System.getenv') && v.includes(envName)
+      };
+    }
+    if (level === 'inter') {
+      const badCases = [
+        { desc: 'parametro ?aula= mancante o vuoto', expected: '400', wrong: '200' },
+        { desc: 'header Authorization assente su PUT /api/soglie.php', expected: '401', wrong: '200' },
+        { desc: 'valore soglia_co2 negativo (-50 ppm)', expected: '422', wrong: '200' }
+      ];
+      const pick = badCases[randInt(0, badCases.length - 1)];
+      return {
+        questionHtml: `Uno script PHP generato da IA restituisce <code>HTTP ${pick.wrong}</code> nel caso: <strong>${pick.desc}</strong>. Con quale <strong>codice HTTP corretto</strong> devi sostituirlo nella code review?`,
+        hintHtml: `Scegli il codice 4xx coerente con il tipo di errore del client.`,
+        solutionHtml: `Sostituisci <code>http_response_code(${pick.wrong})</code> con <code>http_response_code(<strong>${pick.expected}</strong>)</code> e aggiungi un test <code>curl</code> negativo.`,
+        expected: pick.expected
+      };
+    }
+    const timeoutSec = randInt(3, 8);
+    return {
+      questionHtml: `Stai revisionando un client Java Swing generato da IA che fa <code>sendAsync()</code> senza timeout e aggiorna <code>JTable</code> direttamente in <code>thenAccept()</code>. Scrivi i <strong>2 nomi di metodi</strong> da aggiungere per: (1) limitare l'attesa a ${timeoutSec}s su <code>HttpRequest</code> e (2) tornare sull'EDT (es. <code>timeout invokeLater</code>).`,
+      hintHtml: `Uno è un metodo del builder <code>HttpRequest</code>, l'altro è un metodo statico di <code>SwingUtilities</code>.`,
+      solutionHtml: `1. Su <code>HttpRequest.newBuilder()</code>: <code>.<strong>timeout</strong>(Duration.ofSeconds(${timeoutSec}))</code>.<br>2. Dentro <code>thenAccept()</code>: <code>SwingUtilities.<strong>invokeLater</strong>(() -> ...)</code>.`,
+      expected: (v) => v.toLowerCase().includes('timeout') && v.toLowerCase().includes('invokelater')
+    };
+  }
+
+  mountExerciseGenerator('exGenT10', buildExerciseT10);
+</script>
+</body>
+</html>

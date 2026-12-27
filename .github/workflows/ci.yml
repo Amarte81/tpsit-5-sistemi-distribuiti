@@ -1,0 +1,57 @@
+name: Smart Campus CI (PHP + Java + WebSocket E2E + JSON)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verifica-codice:
+    name: Lint PHP, Compila Java, Test WebSocket & JSON
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Controllo sintassi PHP (php -l)
+        run: |
+          for f in codice/api-php/*.php codice/verifica-t9-palestra/*.php codice/ai-audit-sfida/*.php; do
+            echo "Linting $f..."
+            php -l "$f"
+          done
+
+      - name: Validazione file JSON di contratto
+        run: |
+          python3 -m json.tool codice/tests/sample_telemetria.json > /dev/null
+          echo "JSON valido!"
+
+      - name: Compilazione sorgenti Java (WS Server, Simulatore, Client Swing, Audit, Palestra)
+        run: |
+          mkdir -p /tmp/sc-build
+          javac -encoding UTF-8 -d /tmp/sc-build \
+            -cp "codice/ws-java/lib/gson-2.11.0.jar" \
+            codice/ws-java/HandshakeDemoServer.java \
+            codice/ws-java/MiniWebSocketServer.java \
+            codice/ws-java/SmartCampusWsServer.java \
+            codice/ws-java/SensoreSimulatore.java \
+            codice/client-swing/SmartCampusSwingClient.java \
+            codice/ai-audit-sfida/ModuloAuditBuggy.java \
+            codice/verifica-t9-palestra/PalestraSwingStarter.java \
+            codice/tests/WsEndToEndTest.java
+
+      - name: Test End-to-End WebSocket RFC 6455 + Gson
+        run: |
+          java -cp "/tmp/sc-build:codice/ws-java/lib/gson-2.11.0.jar" WsEndToEndTest

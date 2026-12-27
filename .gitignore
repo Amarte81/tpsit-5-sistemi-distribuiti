@@ -1,0 +1,20 @@
+# Compilati Java
+*.class
+*.jar
+!codice/ws-java/lib/gson-2.11.0.jar
+out/
+bin/
+build/
+
+# Segreti e configurazioni locali (MAI su Git!)
+.env
+codice/api-php/config.php
+codice/docker/.env
+
+# IDE e sistema operativo
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

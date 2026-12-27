@@ -1,0 +1,63 @@
+# docker-compose.yml didattico (Modulo T11) — Stack completo Smart Campus
+# Avvio demo docente: docker compose --env-file .env up --build
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: sc-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-smartcampus_dev}
+      MYSQL_DATABASE: ${DB_NAME:-smart_campus}
+    ports:
+      - "3307:3306"
+    volumes:
+      - sc_mysql_data:/var/lib/mysql
+      - ../db/smart_campus.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    networks:
+      - smart_campus_net
+
+  api-php:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api-php
+    container_name: sc-api-php
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-smart_campus}
+      DB_USER: root
+      DB_PASS: ${DB_PASS:-smartcampus_dev}
+      API_TOKEN: ${API_TOKEN:-SMART-CAMPUS-2026-DEMO}
+      ALLOWED_ORIGIN: http://localhost:8080
+    ports:
+      - "8080:80"
+    networks:
+      - smart_campus_net
+
+  ws-java:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ws-java
+    container_name: sc-ws-java
+    restart: unless-stopped
+    depends_on:
+      - api-php
+    environment:
+      WS_PORT: "8081"
+      API_BASE_URL: http://api-php/api
+      API_TOKEN: ${API_TOKEN:-SMART-CAMPUS-2026-DEMO}
+    ports:
+      - "8081:8081"
+    networks:
+      - smart_campus_net
+
+volumes:
+  sc_mysql_data:
+
+networks:
+  smart_campus_net:
+    driver: bridge

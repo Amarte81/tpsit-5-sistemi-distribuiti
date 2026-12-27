@@ -1,0 +1,11 @@
+# Dockerfile didattico (Modulo T11) — Micro-API REST PHP 8+ Smart Campus
+FROM php:8.3-apache
+
+# Abilita l'estensione PDO MySQL per connettersi al container db
+RUN docker-php-ext-install pdo pdo_mysql
+
+# Copia gli endpoint REST PHP nella document root di Apache
+COPY api-php/ /var/www/html/api/
+COPY client-web/ /var/www/html/
+
+EXPOSE 80

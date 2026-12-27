@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T12 — Difesa Orale Smart Campus, Capolavoro e Tracce Esame di Stato (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="advanced">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T12</span>
+    <span class="brand-text">
+      <span class="brand-title">Difesa Orale Smart Campus, Capolavoro e Tracce Esame di Stato</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 5 · Esame &amp; Portfolio</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/12_T12_Difesa_Progetto_Colloquio_Esame/T12_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T12 · AVANZATO / EXTRA</span>
+      <span class="meta">UDA 5 · Esame &amp; Portfolio &nbsp;•&nbsp; ⏱ 120 minuti</span>
+    </div>
+    <h1 class="cover-title">Difesa Orale Smart Campus, Capolavoro e Tracce Esame di Stato</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">All'Esame di Stato e ai colloqui tecnici vince chi sa <strong>argomentare le scelte progettuali</strong> in 6 minuti, dimostrando padronanza reale del codice e collegamenti multidisciplinari.</p>
+        <div class="efficacy-box"><strong>📊 Formato Difesa:</strong> <strong>6 minuti</strong> di pitch + demo live + <strong>2 domande critiche</strong> valutate su <strong>4 dimensioni</strong> trasparenti.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Progetto Smart Campus completato su GitHub (T1–T11).</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Repository GitHub, LIM, Scheda Capolavoro E-Portfolio</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Pitch tecnico: PRIMA e DOPO (4 atti)</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Mappa multidisciplinare per il Colloquio</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Rubrica autentica del Progetto Filo Rosso</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Scheda Capolavoro e 3 domande critiche</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Checklist finale di presentazione</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T12 · Slide 2 di 6</span>
+      <span class="meta">Tecnica di esposizione</span>
+    </div>
+    <h1 class="slide-title">Esporre un progetto: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Elenco di file senza filo logico</h2>
+        <ul>
+          <li>Leggere righe di codice senza spiegare il problema reale.</li>
+          <li>Non saper motivare perché WebSocket + REST invece di solo Polling.</li>
+          <li>Andare in crisi su domande di sicurezza, Git o uso dell'IA.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Pitch in 4 atti (6 minuti)</h2>
+        <ol>
+          <li><strong>1,5 min:</strong> Problema + architettura 3-tier (WS live + REST storico).</li>
+          <li><strong>2,0 min:</strong> Demo live Swing ↔ PHP/MySQL ↔ WebSocket ↔ Browser.</li>
+          <li><strong>1,5 min:</strong> 1 PR su GitHub + CI verde + 1 bug IA corretto.</li>
+          <li><strong>1,0 min:</strong> Deploy Docker/HTTPS-WSS + collegamenti Esame.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: MAPPA SVG MULTIDISCIPLINARE -->
+  <section class="slide" data-index="2" data-slide-type="chart">
+    <div class="slide-header">
+      <span class="badge">T12 · Slide 3 di 6</span>
+      <span class="meta">Colloquio Esame di Stato</span>
+    </div>
+    <h1 class="slide-title">Mappa Multidisciplinare: come spendere Smart Campus all'Orale</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Un solo progetto collega <strong>5 discipline</strong> al Colloquio.</p>
+      <svg viewBox="0 0 840 265" role="img" aria-label="Mappa multidisciplinare Smart Campus" style="width:100%;height:auto;max-height:340px;">
+        <rect x="295" y="16" width="250" height="58" rx="14" fill="#7e22ce" stroke="#581c87" stroke-width="2.5"/>
+        <text x="420" y="51" text-anchor="middle" font-family="Lexend, sans-serif" font-size="15" font-weight="700" fill="#ffffff">SMART CAMPUS</text>
+
+        <rect x="16" y="125" width="150" height="115" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+        <text x="91" y="152" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">TPSIT</text>
+        <text x="91" y="182" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">WS · REST · Swing</text>
+        <text x="91" y="206" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">Docker · IA</text>
+
+        <rect x="180" y="125" width="150" height="115" rx="10" fill="#dcfce7" stroke="#047857" stroke-width="2"/>
+        <text x="255" y="152" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#052e16">Informatica</text>
+        <text x="255" y="182" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">ER · MySQL · PDO</text>
+        <text x="255" y="206" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">PHP 8 · Anti-SQLi</text>
+
+        <rect x="345" y="125" width="150" height="115" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="420" y="152" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#451a03">Sistemi</text>
+        <text x="420" y="182" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">TCP · HTTPS/WSS</text>
+        <text x="420" y="206" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">CORS · Cloud</text>
+
+        <rect x="510" y="125" width="150" height="115" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+        <text x="585" y="152" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#0f172a">GPOI</text>
+        <text x="585" y="182" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">Agile · Git Flow</text>
+        <text x="585" y="206" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">CI/CD · Test</text>
+
+        <rect x="674" y="125" width="150" height="115" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+        <text x="749" y="152" text-anchor="middle" font-family="Lexend, sans-serif" font-size="13" font-weight="700" fill="#831843">Ed. Civica</text>
+        <text x="749" y="182" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">CO2 · Ambiente</text>
+        <text x="749" y="206" text-anchor="middle" font-family="Lexend, sans-serif" font-size="11" fill="#1e293b">Etica IA</text>
+
+        <line x1="340" y1="74" x2="91" y2="125" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="380" y1="74" x2="255" y2="125" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="420" y1="74" x2="420" y2="125" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="460" y1="74" x2="585" y2="125" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="500" y1="74" x2="749" y2="125" stroke="#7e22ce" stroke-width="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: RUBRICA AUTENTICA -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T12 · Slide 4 di 6</span>
+      <span class="meta">Valutazione autentica</span>
+    </div>
+    <h1 class="slide-title">Rubrica di valutazione del Progetto Filo Rosso</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>⚖️ Le 4 dimensioni e i pesi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Dimensione</th><th>Peso</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Architettura, Protocolli &amp; Interoperabilità</strong></td><td>35%</td></tr>
+            <tr><td><strong>2. Qualità del Codice &amp; Sicurezza Applicativa</strong></td><td>25%</td></tr>
+            <tr><td><strong>3. Git/GitHub Workflow &amp; Documentazione MD</strong></td><td>20%</td></tr>
+            <tr><td><strong>4. Difesa Orale &amp; Uso Critico dell'IA</strong></td><td>20%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🏆 Cosa distingue il livello 9–10</h2>
+        <ul>
+          <li>Demo end-to-end fluida su entrambi i client (Swing + Web) senza errori.</li>
+          <li>Cronologia Git pulita con branch, PR, <code>.gitignore</code> e CI verde.</li>
+          <li><code>AI_REVIEW_LOG.md</code> con almeno una correzione motivata all'IA.</li>
+          <li>Collegamenti spontanei con Informatica, Sistemi e mondo del lavoro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: CAPOLAVORO E DOMANDE -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T12 · Slide 5 di 6</span>
+      <span class="meta">E-Portfolio e allenamento domande</span>
+    </div>
+    <h1 class="slide-title">Capolavoro E-Portfolio e 3 domande critiche tipiche</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📁 Scheda Capolavoro (4 punti)</h2>
+        <ol>
+          <li><strong>Problema reale:</strong> monitoraggio CO2 e storico aule scolastiche.</li>
+          <li><strong>Scelte tecniche:</strong> WebSocket Java puro + REST PHP + Swing/Web.</li>
+          <li><strong>Metodo:</strong> GitHub Flow, Pull Request, CI e sicurezza segreti.</li>
+          <li><strong>Spirito critico:</strong> un bug (o errore IA) scoperto e risolto da solo.</li>
+        </ol>
+      </div>
+      <div class="card soft-card">
+        <h2>🎤 3 domande da preparare subito</h2>
+        <ul>
+          <li><em>"Perché WebSocket + REST insieme e non solo Polling?"</em></li>
+          <li><em>"Quali due rischi hai prevenuto su Swing (EDT) e su PHP (PDO/Token)?"</em></li>
+          <li><em>"Come porteresti Smart Campus in produzione sicura su porta 443?"</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CHECKLIST FINALE -->
+  <section class="slide" data-index="5" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T12 · Slide 6 di 6</span>
+      <span class="meta">Difesa Orale &amp; Esame</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T12</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho provato il mio pitch da 6 minuti con demo funzionante.</li>
+          <li><span class="chk">☐</span> Ho verificato il repo rispetto alle 4 dimensioni della Rubrica.</li>
+          <li><span class="chk">☐</span> Padroneggio i collegamenti tra TPSIT, Informatica, Sistemi ed Ed. Civica.</li>
+          <li><span class="chk">☐</span> Ho salvato la scheda pronta per il Capolavoro dello Studente.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Ultimo passo: Modulo T13 (Verifica Finale)</h2>
+        <p>Chiudiamo il percorso da 30 ore con la <strong>Palestra e Verifica Finale Completa stile Esame di Stato</strong> (120 minuti su tutti i moduli <code>T1</code>–<code>T12</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../11_T11_Docker_CICD_Cloud_Concettuale/T11_LIM.html">← T11 · Docker, CI/CD e Cloud</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../13_T13_Verifica_Finale_Sistemi_Distribuiti/T13_LIM.html">T13 · Palestra e Verifica Finale Completa →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+</body>
+</html>

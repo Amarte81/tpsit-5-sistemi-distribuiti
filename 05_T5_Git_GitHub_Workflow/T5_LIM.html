@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T5 — Git &amp; GitHub Workflow: .gitignore, Branch, Pull Request e Conflitti (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="mandatory">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T5</span>
+    <span class="brand-text">
+      <span class="brand-title">Git &amp; GitHub Workflow: .gitignore, Branch, Pull Request e Conflitti</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 2 · Workflow</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/05_T5_Git_GitHub_Workflow/T5_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T5 · OBBLIGATORIO</span>
+      <span class="meta">UDA 2 · Workflow &nbsp;•&nbsp; ⏱ 180 minuti</span>
+    </div>
+    <h1 class="cover-title">Git &amp; GitHub Workflow: .gitignore, Branch, Pull Request e Conflitti</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Il controllo versione distribuito con Git e le Pull Request su GitHub sono la prima competenza richiesta in azienda e il contenitore del tuo <strong>Capolavoro</strong> d'Esame.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>5 passi fissi</strong> (GitHub Flow) proteggono <code>main</code> da regressioni e segreti esposti in ogni progetto di team.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Codice Smart Campus WebSocket sviluppato in T1–T3.</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Git CLI, VS Code, account GitHub personale</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">.gitignore sicuro e Conventional Commits</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">GitHub Flow: branch, Pull Request e Review</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Risolvere un Merge Conflict senza panico</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio in coppia a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T5 · Slide 2 di 7</span>
+      <span class="meta">Git &amp; GitHub Workflow</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Commit diretti su main e file sporchi</h2>
+        <ul>
+          <li><code>git commit -m "roba"</code> rende impossibile capire cosa è cambiato.</li>
+          <li>Finiscono su GitHub file compilati (<code>*.class</code>) e password (<code>.env</code>, <code>config.php</code>).</li>
+          <li><code>push --force</code> sovrascrive e distrugge il lavoro dei compagni.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Feature Branch e Pull Request</h2>
+        <ul>
+          <li><code>.gitignore</code> blocca segreti, <code>.class</code> e cartelle locali dell'IDE.</li>
+          <li>Ogni modifica nasce su <code>feat/...</code> o <code>fix/...</code> con commit parlanti.</li>
+          <li>Nessun codice entra in <code>main</code> senza revisione in Pull Request.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: .GITIGNORE E CONVENTIONAL COMMITS -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T5 · Slide 3 di 7</span>
+      <span class="meta">Igiene del Repository</span>
+    </div>
+    <h1 class="slide-title">.gitignore sicuro e Conventional Commits</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🛡️ Cosa escludere sempre</h2>
+        <pre class="prompt-box"><code>*.class
+*.jar
+!codice/ws-java/lib/gson-2.11.0.jar
+.env
+codice/api-php/config.php
+.idea/
+.vscode/</code></pre>
+        <p class="small-note">Verifica prima del commit con <code>git status</code> o <code>git check-ignore -v</code>.</p>
+      </div>
+      <div class="card soft-card">
+        <h2>🏷️ Prefissi Conventional Commits</h2>
+        <ul>
+          <li><strong><code>feat:</code></strong> nuova funzionalità (es. <code>feat(ws): aggiungi filtro aula</code>).</li>
+          <li><strong><code>fix:</code></strong> correzione bug (es. <code>fix(swing): usa invokeLater su EDT</code>).</li>
+          <li><strong><code>docs:</code></strong> solo documentazione (es. <code>docs: aggiorna API.md</code>).</li>
+          <li><strong><code>refactor:</code></strong> pulizia interna a comportamento invariato.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: GITHUB FLOW -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T5 · Slide 4 di 7</span>
+      <span class="meta">Collaborazione in team</span>
+    </div>
+    <h1 class="slide-title">Il ciclo GitHub Flow in 5 passi</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🔄 Passi operativi</h2>
+        <ol>
+          <li>Aggiorna <code>main</code> con <code>git pull</code>.</li>
+          <li>Crea un branch: <code>git checkout -b feat/nome</code>.</li>
+          <li>Esegui commit atomici e verificati.</li>
+          <li>Pubblica con <code>git push -u origin feat/nome</code> e apri una <strong>Pull Request</strong>.</li>
+          <li>Revisione del compagno in Markdown → <strong>Merge</strong> su <code>main</code>.</li>
+        </ol>
+      </div>
+      <div class="card soft-card">
+        <h2>📋 Comandi pronti da personalizzare</h2>
+        <pre class="prompt-box"><code>git checkout main
+git pull origin main
+git checkout -b [branch: feat/filtro-aule]
+git add [file: SmartCampusWsServer.java]
+git commit -m "feat: [descrizione: aggiungi filtro aula]"
+git push -u origin [branch: feat/filtro-aule]</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: MERGE CONFLICTS -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T5 · Slide 5 di 7</span>
+      <span class="meta">Gestione conflitti</span>
+    </div>
+    <h1 class="slide-title">Anatomia e risoluzione di un Merge Conflict</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>⚠️ Cosa scrive Git nel file</h2>
+        <pre class="prompt-box"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+soglieCo2.put("LAB-INFO-2", 950.0);
+=======
+soglieCo2.put("LAB-INFO-2", 1000.0);
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/aggiorna-soglie</code></pre>
+        <p class="small-note">Git non cancella nulla: ti chiede semplicemente quale versione tenere.</p>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Procedura in 4 mosse (VS Code)</h2>
+        <ol>
+          <li>Apri il file segnalato da <code>git status</code> nel <strong>Merge Editor</strong>.</li>
+          <li>Scegli la modifica corretta (o combina entrambe) eliminando i marcatori <code>&lt;&lt;&lt; === &gt;&gt;&gt;</code>.</li>
+          <li><strong>Ricompila e testa</strong> il codice prima del commit.</li>
+          <li>Chiudi il merge con <code>git add &lt;file&gt;</code> e <code>git commit</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T5 · Slide 6 di 7</span>
+      <span class="meta">Laboratorio in coppia · 110 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività pratica</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Crea repo GitHub <code>smart-campus-tpsit</code>, <code>.gitignore</code> e <code>README.md</code> con schema JSON.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>In coppia: 2 branch paralleli, Conventional Commits, Pull Request e Code Review incrociata.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Genera un conflitto controllato sulla stessa riga, risolvilo in VS Code e completa il merge.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>📌 Uso trasversale fino a fine anno</h2>
+        <ul>
+          <li>Da <strong>T6 a T12</strong> ogni nuova funzionalità entra via branch + PR.</li>
+          <li>La qualità della cronologia Git pesa per il <strong>20% della rubrica finale</strong> del progetto.</li>
+          <li>Il <code>README.md</code> in Markdown diventerà la vetrina del tuo Capolavoro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T5 · Slide 7 di 7</span>
+      <span class="meta">Git &amp; GitHub Workflow</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T5</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho un <code>.gitignore</code> che protegge <code>*.class</code>, <code>.env</code> e <code>config.php</code>.</li>
+          <li><span class="chk">☐</span> Uso prefissi Conventional Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>).</li>
+          <li><span class="chk">☐</span> Ho aperto e revisionato almeno una Pull Request in coppia.</li>
+          <li><span class="chk">☐</span> So risolvere un merge conflict verificando la compilazione.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: UDA 3 (Modulo T6)</h2>
+        <p>Con il repository pronto e pulito, passiamo al cuore di TPSIT 5ª: <strong>Architetture Distribuite, Web Services REST/JSON e confronto SOAP/XML</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../04_T4_Architetture_RealTime_MQTT/T4_LIM.html">← T4 · Real-Time e MQTT</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../06_T6_Architetture_Distribuite_REST_SOAP/T6_LIM.html">T6 · Architetture Distribuite, REST e SOAP →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+</body>
+</html>

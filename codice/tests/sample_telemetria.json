@@ -1,0 +1,10 @@
+{
+  "tipo": "TELEMETRIA",
+  "aula": "LAB-INFO-2",
+  "sensore": "CO2",
+  "valore": 1350,
+  "unita": "ppm",
+  "soglia": 1000,
+  "timestamp": "2026-04-14T10:15:30Z",
+  "report_md": "### Allarme CO2 — **LAB-INFO-2**\n- Valore rilevato: `1350 ppm` (soglia `1000 ppm`)\n- Azione consigliata: aprire le finestre per 10 minuti."
+}

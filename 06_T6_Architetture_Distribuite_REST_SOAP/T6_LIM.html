@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T6 — Architetture Distribuite, Web Services REST/JSON e Confronto SOAP/XML (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="core">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T6</span>
+    <span class="brand-text">
+      <span class="brand-title">Architetture Distribuite, Web Services REST/JSON e Confronto SOAP/XML</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 3 · Web Services</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/06_T6_Architetture_Distribuite_REST_SOAP/T6_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T6 · SPINA DORSALE</span>
+      <span class="meta">UDA 3 · Web Services &nbsp;•&nbsp; ⏱ 120 minuti</span>
+    </div>
+    <h1 class="cover-title">Architetture Distribuite, Web Services REST/JSON e Confronto SOAP/XML</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">I Web Services REST sono il cuore di TPSIT 5ª all'Esame di Stato e lo standard nel 90% delle applicazioni aziendali per gestire risorse persistenti su HTTP.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>4 verbi HTTP</strong> (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) e <strong>3 famiglie di status</strong> (<code>2xx/4xx/5xx</code>) governano l'intero ecosistema REST.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Modulo T4 (distinzione tra streaming live e storico persistente).</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> LIM, VS Code (redazione specifica <code>API.md</code>)</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Architetture 2-tier, 3-tier, SOA e verbi REST</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Confronto d'Esame: REST+JSON vs SOAP+XML</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: verbi, idempotenza e status</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula: progettare API.md</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T6 · Slide 2 di 7</span>
+      <span class="meta">Progettazione REST</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — URL RPC e tutto 200 OK</h2>
+        <ul>
+          <li><code>GET /api/cancellaLettura.php?id=5</code> modifica dati usando <code>GET</code>!</li>
+          <li>Errori mascherati da <code>HTTP 200 OK</code> con <code>{"ok": false}</code>.</li>
+          <li>Stato legato a sessioni server incompatibili con client Java/IoT.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — URI a risorse e semantica HTTP</h2>
+        <ul>
+          <li><code>GET /api/aule.php?codice=LAB-INFO-2</code> → <code>200</code> o <code>404</code>.</li>
+          <li><code>POST /api/letture.php</code> → <code>201 Created</code> (o <code>401</code>/<code>422</code>).</li>
+          <li><code>PUT /api/soglie.php</code> → <code>200 OK</code>, <strong>stateless e idempotente</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: ARCHITETTURE & VERBI -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T6 · Slide 3 di 7</span>
+      <span class="meta">Architetture Distribuite</span>
+    </div>
+    <h1 class="slide-title">Architettura 3-Tier, verbi HTTP e idempotenza</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🏛️ Da 2-Tier a 3-Tier e Microservizi</h2>
+        <ul>
+          <li><strong>2-Tier:</strong> Client ↔ DB diretto (fragile e insicuro).</li>
+          <li><strong>3-Tier:</strong> Presentazione (Swing/Web) ↔ Logica (API PHP + WS Java) ↔ Dati (MySQL).</li>
+          <li><strong>Stateless:</strong> ogni richiesta HTTP è autosufficiente (porta il proprio token).</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>⚖️ Verbi REST e Idempotenza</h2>
+        <table class="clean-table">
+          <thead><tr><th>Verbo</th><th>Idempotente?</th><th>Codici tipici</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GET</strong></td><td>Sì (sicuro)</td><td><code>200</code>, <code>404</code></td></tr>
+            <tr><td><strong>POST</strong></td><td><strong>No</strong> (duplica)</td><td><code>201</code>, <code>400</code>, <code>401</code>, <code>422</code></td></tr>
+            <tr><td><strong>PUT</strong></td><td><strong>Sì</strong></td><td><code>200</code>, <code>401</code>, <code>404</code>, <code>422</code></td></tr>
+            <tr><td><strong>DELETE</strong></td><td><strong>Sì</strong></td><td><code>200</code>, <code>204</code>, <code>404</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: REST VS SOAP -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T6 · Slide 4 di 7</span>
+      <span class="meta">Confronto classico Esame di Stato</span>
+    </div>
+    <h1 class="slide-title">Confronto d'Esame: REST+JSON vs SOAP+XML</h1>
+    <div class="two-col">
+      <div class="card ok-card">
+        <h2>🚀 REST + JSON</h2>
+        <ul>
+          <li><strong>Stile architetturale</strong> leggero direttamente sopra i verbi HTTP.</li>
+          <li>Payload <strong>JSON</strong> compatto, nativo nel browser e veloce su reti mobili.</li>
+          <li>Contratto flessibile (OpenAPI / Swagger opzionale).</li>
+          <li><strong>Ideale per:</strong> Web App, app mobile, IoT, microservizi, Smart Campus.</li>
+        </ul>
+      </div>
+      <div class="card info-card">
+        <h2>🏛️ SOAP + XML</h2>
+        <ul>
+          <li><strong>Protocollo formale</strong> con busta XML (<code>Envelope</code>, <code>Header</code>, <code>Body</code>).</li>
+          <li>Contratto rigoroso definito tramite <strong>WSDL</strong> e schemi <strong>XSD</strong>.</li>
+          <li>Sicurezza a livello di messaggio integrata (<strong>WS-Security</strong>).</li>
+          <li><strong>Ideale per:</strong> banche, Pubblica Amministrazione, sistemi legacy enterprise.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="4" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T6 · Slide 5 di 7</span>
+      <span class="meta">Architetture REST e SOAP</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: status code, idempotenza e scelte</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT6">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta (es. 404 o PUT)..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T6 · Slide 6 di 7</span>
+      <span class="meta">Laboratorio di progettazione · 45 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio: redazione del contratto API.md</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività pratica</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Documenta in <code>API.md</code> i 3 endpoint Smart Campus (URI, verbo, codici attesi).</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Aggiungi esempi JSON di richiesta/risposta per <code>400</code>, <code>401</code>, <code>404</code> e <code>422</code>.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Progetta un 4° endpoint <code>DELETE /api/letture.php?id=N</code> con distinzione <code>401</code> vs <code>403</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>📝 Struttura minima di API.md</h2>
+        <ul>
+          <li><strong>Intestazione:</strong> URL base + header di autenticazione.</li>
+          <li><strong>Tabella endpoint:</strong> Verbo · Percorso · Auth · Status.</li>
+          <li><strong>Esempi payload:</strong> blocchi <code>```json</code> validati e coerenti con T2.</li>
+          <li><strong>Git workflow:</strong> committa su branch <code>docs/api-spec</code> e apri PR!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T6 · Slide 7 di 7</span>
+      <span class="meta">Architetture REST e SOAP</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T6</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Distinguo architettura 2-tier, 3-tier e principio stateless.</li>
+          <li><span class="chk">☐</span> Scelgo verbi HTTP corretti sapendo quali sono idempotenti.</li>
+          <li><span class="chk">☐</span> Riconosco i codici <code>200/201/400/401/403/404/422/500</code>.</li>
+          <li><span class="chk">☐</span> So confrontare REST+JSON e SOAP+XML in chiave d'Esame.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: Modulo T7</h2>
+        <p>Trasformiamo la specifica <code>API.md</code> in codice reale: costruiamo su <strong>XAMPP</strong> le 3 micro-API PHP 8+ protette da <strong>Bearer Token</strong> e le testiamo con <strong>curl</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"><a class="btn btn-sm" href="../05_T5_Git_GitHub_Workflow/T5_LIM.html">← T5 · Git &amp; GitHub Workflow</a></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../07_T7_MicroAPI_PHP_Token_Testing/T7_LIM.html">T7 · Micro-API REST PHP, Token Auth e Testing →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base', current = null, lastKey = '';
+    const levelLabels = { base: ['Base', 'pill-base'], inter: ['Intermedio', 'pill-inter'], adv: ['Avanzato', 'pill-adv'] };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let i = 0; i < 6; i++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl; badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden'); solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); level = btn.dataset.level; nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function buildExerciseT6(level) {
+    if (level === 'base') {
+      const cases = [
+        { desc: 'creazione riuscita di una nuova lettura via POST', code: '201', why: '201 Created indica che una nuova risorsa è stata creata sul server.' },
+        { desc: 'richiesta GET per un codice aula inesistente nel DB', code: '404', why: '404 Not Found indica che la risorsa identificata dall’URI non esiste.' },
+        { desc: 'invio di un metodo DELETE verso un endpoint che accetta solo GET', code: '405', why: '405 Method Not Allowed indica verbo HTTP non supportato sulla risorsa.' },
+        { desc: 'corpo JSON sintatticamente rotto (manca una parentesi graffa)', code: '400', why: '400 Bad Request segnala una richiesta malformata dal client.' }
+      ];
+      const c = cases[randInt(0, cases.length - 1)];
+      return {
+        questionHtml: `Quale <strong>codice di stato HTTP</strong> è più appropriato per: <strong>${c.desc}</strong>?`,
+        hintHtml: `Ricorda le famiglie: 2xx successo, 4xx errore del client, 5xx errore del server.`,
+        solutionHtml: `Codice corretto: <strong>${c.code}</strong>.<br>${c.why}`,
+        expected: c.code
+      };
+    }
+    if (level === 'inter') {
+      const n = randInt(2, 5);
+      const isPost = Math.random() < 0.5;
+      const initRows = randInt(10, 40);
+      if (isPost) {
+        const finalRows = initRows + n;
+        return {
+          questionHtml: `La tabella <code>letture</code> contiene <strong>${initRows} righe</strong>. Un client ripete <strong>${n} volte</strong> la stessa richiesta <code>POST /api/letture.php</code> valida. Quante righe avrà la tabella alla fine?`,
+          hintHtml: `<code>POST</code> non è idempotente: ogni invocazione valida crea una nuova risorsa.`,
+          solutionHtml: `Poiché <code>POST</code> non è idempotente, inserisce <code>${n}</code> nuove righe.<br>Totale: <code>${initRows} + ${n} = <strong>${finalRows}</strong></code>.`,
+          expected: String(finalRows)
+        };
+      }
+      const newVal = randInt(7, 13) * 100;
+      return {
+        questionHtml: `Un operatore invia per errore <strong>${n} volte</strong> consecutive <code>PUT /api/soglie.php</code> con <code>{"aula":"LAB-INFO-2","soglia_co2":${newVal}}</code>. Qual è il valore finale di <code>soglia_co2</code> sul DB (e perché)?`,
+        hintHtml: `<code>PUT</code> è un verbo idempotente: applicarlo 1 volta o ${n} volte produce lo stesso stato finale.`,
+        solutionHtml: `Poiché <code>PUT</code> è idempotente, lo stato finale è sempre <strong>${newVal}</strong> ppm (nessuna riga duplicata).`,
+        expected: String(newVal)
+      };
+    }
+    const enterprise = Math.random() < 0.5;
+    if (enterprise) {
+      return {
+        questionHtml: `Un ente pubblico richiede contratto formale <strong>WSDL/XSD</strong> e sicurezza a livello di messaggio <strong>WS-Security</strong> in XML. Quale tecnologia scegli (<code>REST</code> oppure <code>SOAP</code>)?`,
+        hintHtml: `Verifica quale tecnologia impone busta XML, WSDL e standard WS-* nativi.`,
+        solutionHtml: `Scelta obbligata: <strong>SOAP</strong> (su XML), pensato per contratti rigorosi WSDL e transazioni enterprise/PA.`,
+        expected: 'SOAP'
+      };
+    }
+    return {
+      questionHtml: `Un'app mobile su rete 4G deve scaricare elenchi compatti di aule e aggiornare soglie con caching HTTP e latenza minima. Quale architettura scegli (<code>REST</code> oppure <code>SOAP</code>)?`,
+      hintHtml: `Valuta compattezza del payload JSON e leggerezza sopra HTTP nativo.`,
+      solutionHtml: `Scelta ottimale: <strong>REST</strong> (+ JSON), leggero, cacheable via HTTP e nativo per browser e mobile.`,
+      expected: 'REST'
+    };
+  }
+
+  mountExerciseGenerator('exGenT6', buildExerciseT6);
+</script>
+</body>
+</html>

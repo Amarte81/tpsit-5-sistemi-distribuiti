@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T1 — Dai Socket TCP ai WebSocket: Handshake RFC 6455 (LIM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course-common.css">
+</head>
+<body class="page-deck" data-node-type="mandatory">
+
+<button type="button" class="floating-nav-restore-btn" data-action="restore-nav" aria-label="Mostra barra di navigazione">☰ Menù</button>
+
+<header class="top-header">
+  <a class="brand" href="../index.html" title="Torna all'indice del corso">
+    <span class="brand-icon">T1</span>
+    <span class="brand-text">
+      <span class="brand-title">Dai Socket TCP ai WebSocket: Handshake RFC 6455</span>
+      <span class="brand-sub">Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps · UDA 1 · Real-Time</span>
+    </span>
+  </a>
+
+  <button type="button" class="btn btn-sm mobile-menu-toggle-btn" data-action="toggle-mobile-nav" aria-expanded="false">☰ Menù</button>
+
+  <div class="header-controls">
+    <a class="btn btn-sm" href="../index.html" title="Torna all'indice del corso">🏠 Indice</a>
+    <div class="control-group" role="group" aria-label="Dimensione testo">
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-dec" title="Riduci testo">A−</button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-reset" title="Ripristina dimensione testo"><span data-role="font-scale-label">100%</span></button>
+      <button type="button" class="btn btn-sm btn-icon-only" data-action="font-inc" title="Ingrandisci testo">A+</button>
+    </div>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme" aria-pressed="false">🌙 Scuro</button>
+    <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/01_T1_Da_Socket_a_WebSocket/T1_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button type="button" class="btn btn-sm" id="btnAll" data-action="toggle-print-all">🖨️ Vista completa / Stampa</button>
+  </div>
+</header>
+
+<div class="slide-progress-container" aria-hidden="true">
+  <div class="slide-progress-bar" id="progress"></div>
+</div>
+
+<main class="deck">
+  <div class="mobile-scroll-notice">
+    <span>📱 Vista smartphone: scorri verticalmente tutte le slide del modulo</span>
+  </div>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0" data-slide-type="cover">
+    <div class="slide-header">
+      <span class="badge">T1 · OBBLIGATORIO</span>
+      <span class="meta">UDA 1 · Real-Time &nbsp;•&nbsp; ⏱ 120 minuti</span>
+    </div>
+    <h1 class="cover-title">Dai Socket TCP ai WebSocket: Handshake RFC 6455</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo modulo serve</h2>
+        <p class="big-text">Il browser blocca i socket TCP grezzi. Il protocollo WebSocket trasforma una normale richiesta HTTP in un canale TCP full-duplex standard.</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> Un frame WebSocket usa solo <strong>2–14 byte</strong> di intestazione, contro <strong>400–800 byte</strong> per ogni richiesta HTTP di polling.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Socket TCP Java, Thread, Semaphore e basi JSON.</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> JDK 11+, IDE Java / VS Code, Browser DevTools, LIM</p>
+        <ol class="toc-list">
+          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">I 4 passi dell'Handshake e i frame</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Simulatore live: calcola Sec-WebSocket-Accept</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Handshake in Java puro (ServerSocket)</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Laboratorio d'aula a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PRIMA E DOPO -->
+  <section class="slide" data-index="1" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T1 · Slide 2 di 8</span>
+      <span class="meta">Dai Socket TCP ai WebSocket</span>
+    </div>
+    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Socket TCP proprietario</h2>
+        <ul>
+          <li><strong>Isolato dal browser:</strong> JavaScript non può aprire socket TCP grezzi per sicurezza sandbox.</li>
+          <li><strong>Firewall e proxy:</strong> le porte TCP custom vengono spesso bloccate nelle reti aziendali.</li>
+          <li><strong>Framing fragile:</strong> con <code>readLine()</code> un carattere a capo dentro i dati spezza il messaggio.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — WebSocket standard (HTTP 101)</h2>
+        <ul>
+          <li><strong>Interoperabile:</strong> lo stesso server Java parla con browser Web, Java Swing e app mobile.</li>
+          <li><strong>Full-duplex persistente:</strong> client e server inviano frame in tempo reale sullo stesso socket TCP.</li>
+          <li><strong>Cifrabile in produzione:</strong> passa facilmente da <code>ws://</code> a <code>wss://</code> su TLS (porta 443).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CONCETTI CHIAVE -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T1 · Slide 3 di 8</span>
+      <span class="meta">Dai Socket TCP ai WebSocket</span>
+    </div>
+    <h1 class="slide-title">Handshake 101 e anatomia del frame</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📌 I 4 passi dell'Handshake</h2>
+        <ol>
+          <li>Il client apre TCP e invia HTTP <code>GET</code> con <code>Upgrade: websocket</code>.</li>
+          <li>Il client allega <code>Sec-WebSocket-Key</code> (16 byte casuali in Base64).</li>
+          <li>Il server calcola <code>Base64(SHA-1(Key + Magic GUID))</code>.</li>
+          <li>Il server risponde <code>HTTP/1.1 101 Switching Protocols</code>.</li>
+        </ol>
+        <div class="formula-box">GUID = 258EAFA5-E914-47DA-95CA-C5AB0DC85B11</div>
+      </div>
+      <div class="card soft-card">
+        <h2>🔍 Struttura binaria di un frame</h2>
+        <table class="clean-table">
+          <thead>
+            <tr><th>Campo</th><th>Ruolo operativo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Opcode</strong></td><td><code>0x1</code> Testo · <code>0x8</code> Close · <code>0x9</code> Ping · <code>0xA</code> Pong</td></tr>
+            <tr><td><strong>MASK (1 bit)</strong></td><td><code>1</code> obbligatorio dal client; <code>0</code> dal server</td></tr>
+            <tr><td><strong>Payload Len</strong></td><td><code>0..125</code> diretto · <code>126</code> (+2 B) · <code>127</code> (+8 B)</td></tr>
+            <tr><td><strong>XOR Mask (4 B)</strong></td><td><code>payload[i] ^= mask[i % 4]</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: WIDGET LIVE CALCOLATORE HANDSHAKE -->
+  <section class="slide" data-index="3" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T1 · Slide 4 di 8</span>
+      <span class="meta">Simulatore interattivo offline</span>
+    </div>
+    <h1 class="slide-title">Simulatore live: Handshake Sec-WebSocket-Accept</h1>
+    <div class="two-col" data-widget="ws-handshake-sim" id="wsHandshakeSim">
+      <div class="card">
+        <h2>🔑 Richiesta Client <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="sim-control-group">
+          <label for="wsKeyInput"><strong>Sec-WebSocket-Key</strong></label>
+          <input id="wsKeyInput" type="text" class="ex-input" value="dGhlIHNhbXBsZSBub25jZQ==" aria-label="Sec-WebSocket-Key" />
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" id="btnCalcAccept">⚙️ Calcola Accept</button>
+          <button type="button" class="btn" id="btnRandKey">🎲 Chiave casuale</button>
+          <button type="button" class="btn" id="btnRfcKey">↺ Chiave standard</button>
+        </div>
+        <p class="small-note">Magic GUID concatenato: <code>258EAFA5-E914-47DA-95CA-C5AB0DC85B11</code></p>
+      </div>
+      <div class="card soft-card">
+        <h2>📡 Risposta Server (101)</h2>
+        <div class="ok-box" aria-live="polite">
+          <strong>Sec-WebSocket-Accept:</strong><br />
+          <code id="wsAcceptOut">s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code>
+        </div>
+        <pre class="prompt-box"><code id="wsHttpPreview">HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: LISTATO JAVA PURO -->
+  <section class="slide" data-index="4" data-slide-type="code">
+    <div class="slide-header">
+      <span class="badge">T1 · Slide 5 di 8</span>
+      <span class="meta">codice/ws-java/HandshakeDemoServer.java</span>
+    </div>
+    <h1 class="slide-title">Handshake su ServerSocket in Java standard (zero JAR)</h1>
+    <div class="single-col-wide">
+      <p class="small-note">Usiamo solo <strong>MessageDigest (SHA-1)</strong> e <strong>Base64</strong> del JDK. Nel server completo leggi i byte senza <code>BufferedReader</code> per non perdere il primo frame.</p>
+      <pre class="prompt-box"><code>private static final String WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
+
+public static String calcolaAccept(String key) throws Exception {
+    MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
+    byte[] hash = sha1.digest((key + WS_GUID).getBytes(StandardCharsets.UTF_8));
+    return Base64.getEncoder().encodeToString(hash);
+}
+
+// Risposta sulla OutputStream del Socket TCP
+String risposta =
+    "HTTP/1.1 101 Switching Protocols\r\n" +
+    "Upgrade: websocket\r\n" +
+    "Connection: Upgrade\r\n" +
+    "Sec-WebSocket-Accept: " + calcolaAccept(secWebSocketKey) + "\r\n\r\n";
+out.write(risposta.getBytes(StandardCharsets.UTF_8));</code></pre>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T1 · Slide 6 di 8</span>
+      <span class="meta">Dai Socket TCP ai WebSocket</span>
+    </div>
+    <h1 class="slide-title">Allenamento guidato: frame, mask XOR e sicurezza</h1>
+    <div class="two-col" data-widget="exercise-generator" id="exGenT1">
+      <div class="card">
+        <h2>🎯 Difficoltà e traccia <span class="live-badge"><span class="live-dot"></span>Live</span></h2>
+        <div class="diff-bar" role="group" aria-label="Seleziona livello di difficoltà">
+          <button type="button" class="diff-btn active" data-level="base">Base</button>
+          <button type="button" class="diff-btn" data-level="inter">Intermedio</button>
+          <button type="button" class="diff-btn" data-level="adv">Avanzato</button>
+        </div>
+        <div class="ex-prompt-box" aria-live="polite">
+          <span class="pill pill-base" data-role="level-badge">Base</span>
+          <p data-role="question">Premi "Nuovo esercizio" per iniziare.</p>
+        </div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="generate">🎲 Nuovo esercizio</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Verifica e soluzione passo-passo</h2>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="answer" placeholder="Scrivi la risposta (es. 24 o AB)..." aria-label="Risposta" />
+          <button type="button" class="btn" data-action="check">✓ Verifica</button>
+        </div>
+        <div class="ex-feedback" data-role="feedback" aria-live="polite"></div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="hint">💡 Indizio</button>
+          <button type="button" class="btn" data-action="solution">👁️ Mostra soluzione</button>
+        </div>
+        <div class="quote-box is-hidden" data-role="hint-box"></div>
+        <div class="ok-box is-hidden" data-role="solution-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: LABORATORIO -->
+  <section class="slide" data-index="6" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T1 · Slide 7 di 8</span>
+      <span class="meta">Laboratorio d'aula · 60 minuti</span>
+    </div>
+    <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧪 Livelli operativi</h2>
+        <table class="clean-table">
+          <thead>
+            <tr><th>Livello</th><th>Attività pratica</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Esegui <code>HandshakeDemoServer.java</code> e osserva lo stato <code>101</code> in Browser DevTools.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Verifica in Java la coppia chiave/accept standard con il simulatore.</td></tr>
+            <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Controlla l'header <code>Origin</code> e respingi origini esterne con <code>403 Forbidden</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>📋 Consegna e comandi rapidi</h2>
+        <ul>
+          <li><strong>Cartella:</strong> <code>codice/ws-java/</code></li>
+          <li><strong>Tempo:</strong> 60 minuti in coppia</li>
+          <li><strong>Test console browser:</strong></li>
+        </ul>
+        <pre class="prompt-box"><code>const ws = new WebSocket("ws://localhost:[porta: 8089]");
+ws.onopen = () => console.log("Connesso!");</code></pre>
+        <button type="button" class="copy-btn">📋 Copia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: CHECKLIST FINALE -->
+  <section class="slide" data-index="7" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T1 · Slide 8 di 8</span>
+      <span class="meta">Dai Socket TCP ai WebSocket</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Verifica del modulo T1</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> So spiegare perché il browser blocca i socket TCP grezzi.</li>
+          <li><span class="chk">☐</span> Riconosco lo stato <code>101 Switching Protocols</code> e gli header di Upgrade.</li>
+          <li><span class="chk">☐</span> So calcolare <code>Sec-WebSocket-Accept</code> e decodificare un byte con XOR.</li>
+          <li><span class="chk">☐</span> Distinguo sviluppo <code>ws://</code> da produzione cifrata <code>wss://</code>.</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>➡️ Prossimo passo: Modulo T2</h2>
+        <p>Nel prossimo modulo trasformiamo questo handshake nel <strong>Server WebSocket concorrente Smart Campus</strong> in Java puro (<code>MiniWebSocketServer.java</code>) con messaggi JSON + Markdown.</p>
+        <p class="small-note">Apri la <strong>Dispensa (.md)</strong> dalla barra in alto per gli approfondimenti completi.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
+</main>
+
+<footer class="node-nav-bar" aria-label="Navigazione tra i moduli del corso">
+  <div class="node-nav-inner">
+    <div class="node-nav-slot"></div>
+    <div class="node-nav-slot center"><a class="btn btn-sm" href="../index.html">🏠 Indice del corso</a></div>
+    <div class="node-nav-slot right"><a class="btn btn-sm btn-primary" href="../02_T2_Server_WebSocket_Java_JSON/T2_LIM.html">T2 · Server WebSocket Concorrente in Java con Gson e Messaggi JSON+MD →</a></div>
+  </div>
+</footer>
+
+<script src="../assets/course-common.js"></script>
+<script>
+  // --- SHA-1 puro client-side (funziona anche 100% offline su file:// senza HTTPS) ---
+  function sha1Bytes(str) {
+    const utf8 = new TextEncoder().encode(str);
+    const bitLen = utf8.length * 8;
+    const padLen = ((56 - ((utf8.length + 1) % 64)) + 64) % 64;
+    const buf = new Uint8Array(utf8.length + 1 + padLen + 8);
+    buf.set(utf8);
+    buf[utf8.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(buf.length - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(buf.length - 4, bitLen >>> 0, false);
+
+    let h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
+    const w = new Uint32Array(80);
+    const rotl = (n, b) => ((n << b) | (n >>> (32 - b))) >>> 0;
+
+    for (let i = 0; i < buf.length; i += 64) {
+      for (let t = 0; t < 16; t++) w[t] = view.getUint32(i + t * 4, false);
+      for (let t = 16; t < 80; t++) w[t] = rotl(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+      let a = h0, b = h1, c = h2, d = h3, e = h4;
+      for (let t = 0; t < 80; t++) {
+        let f, k;
+        if (t < 20) { f = (b & c) | ((~b) & d); k = 0x5A827999; }
+        else if (t < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
+        else if (t < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+        else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+        const temp = (rotl(a, 5) + f + e + k + w[t]) >>> 0;
+        e = d; d = c; c = rotl(b, 30); b = a; a = temp;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0;
+      h3 = (h3 + d) >>> 0; h4 = (h4 + e) >>> 0;
+    }
+    const out = new Uint8Array(20);
+    const ov = new DataView(out.buffer);
+    ov.setUint32(0, h0, false); ov.setUint32(4, h1, false); ov.setUint32(8, h2, false);
+    ov.setUint32(12, h3, false); ov.setUint32(16, h4, false);
+    return out;
+  }
+
+  function calcWsAccept(key) {
+    const bytes = sha1Bytes(key.trim() + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11');
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+
+  (function initHandshakeWidget() {
+    const input = document.getElementById('wsKeyInput');
+    const out = document.getElementById('wsAcceptOut');
+    const pre = document.getElementById('wsHttpPreview');
+    if (!input || !out || !pre) return;
+
+    function update() {
+      const k = input.value.trim();
+      if (!k) { out.textContent = 'Inserisci una chiave valida.'; return; }
+      const accept = calcWsAccept(k);
+      out.textContent = accept;
+      pre.textContent = 'HTTP/1.1 101 Switching Protocols\nUpgrade: websocket\nConnection: Upgrade\nSec-WebSocket-Accept: ' + accept;
+    }
+
+    document.getElementById('btnCalcAccept')?.addEventListener('click', update);
+    document.getElementById('btnRfcKey')?.addEventListener('click', () => {
+      input.value = 'dGhlIHNhbXBsZSBub25jZQ==';
+      update();
+    });
+    document.getElementById('btnRandKey')?.addEventListener('click', () => {
+      const arr = new Uint8Array(16);
+      for (let i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
+      let s = '';
+      arr.forEach(b => { s += String.fromCharCode(b); });
+      input.value = btoa(s);
+      update();
+    });
+    input.addEventListener('input', update);
+    update();
+  })();
+
+  // --- Motore generatore parametrico esercizi ---
+  function mountExerciseGenerator(rootId, buildExercise) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    let level = 'base';
+    let current = null;
+    let lastKey = '';
+    const levelLabels = {
+      base: ['Base', 'pill-base'],
+      inter: ['Intermedio', 'pill-inter'],
+      adv: ['Avanzato', 'pill-adv']
+    };
+    const qEl = root.querySelector('[data-role="question"]');
+    const badgeEl = root.querySelector('[data-role="level-badge"]');
+    const hintBox = root.querySelector('[data-role="hint-box"]');
+    const solBox = root.querySelector('[data-role="solution-box"]');
+    const ansInput = root.querySelector('[data-role="answer"]');
+    const fbEl = root.querySelector('[data-role="feedback"]');
+    const solBtn = root.querySelector('[data-action="solution"]');
+
+    function nextExercise() {
+      let candidate = null;
+      for (let tries = 0; tries < 6; tries++) {
+        candidate = buildExercise(level);
+        if (candidate.questionHtml !== lastKey) { lastKey = candidate.questionHtml; break; }
+      }
+      current = candidate;
+      const [lbl, cls] = levelLabels[level];
+      badgeEl.textContent = lbl;
+      badgeEl.className = 'pill ' + cls;
+      qEl.innerHTML = current.questionHtml;
+      hintBox.innerHTML = '<strong>💡 Indizio:</strong> ' + current.hintHtml;
+      solBox.innerHTML = '<strong>✓ Soluzione passo-passo:</strong><br>' + current.solutionHtml;
+      hintBox.classList.add('is-hidden');
+      solBox.classList.add('is-hidden');
+      if (solBtn) solBtn.textContent = '👁️ Mostra soluzione';
+      if (ansInput) ansInput.value = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.className = 'ex-feedback'; }
+    }
+
+    root.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        level = btn.dataset.level;
+        nextExercise();
+      });
+    });
+    root.querySelector('[data-action="generate"]')?.addEventListener('click', nextExercise);
+    root.querySelector('[data-action="hint"]')?.addEventListener('click', () => hintBox.classList.toggle('is-hidden'));
+    solBtn?.addEventListener('click', () => {
+      const hidden = solBox.classList.toggle('is-hidden');
+      solBtn.textContent = hidden ? '👁️ Mostra soluzione' : '🙈 Nascondi soluzione';
+    });
+    root.querySelector('[data-action="check"]')?.addEventListener('click', () => {
+      if (!current || !ansInput || !fbEl) return;
+      const raw = ansInput.value.trim();
+      if (!raw) { fbEl.textContent = 'Inserisci una risposta prima di verificare.'; fbEl.className = 'ex-feedback warn'; return; }
+      const ok = typeof current.expected === 'function'
+        ? current.expected(raw)
+        : raw.toLowerCase() === String(current.expected || '').trim().toLowerCase();
+      fbEl.textContent = ok ? '✓ Ottimo lavoro! Risposta corretta.' : 'Non ancora: controlla l’indizio e riprova.';
+      fbEl.className = 'ex-feedback ' + (ok ? 'ok' : 'warn');
+    });
+    nextExercise();
+  }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function toHex(b) { return '0x' + b.toString(16).toUpperCase().padStart(2, '0'); }
+
+  function buildExerciseT1(level) {
+    if (level === 'base') {
+      const fromClient = Math.random() < 0.65;
+      const payloadLen = randInt(8, 110);
+      const maskBytes = fromClient ? 4 : 0;
+      const total = 2 + maskBytes + payloadLen;
+      return {
+        questionHtml: `Un frame WebSocket ${fromClient ? '<strong>dal client al server</strong> (mascherato)' : '<strong>dal server al client</strong> (non mascherato)'} trasporta un messaggio JSON di <strong>${payloadLen} byte</strong>. Quanti <strong>byte totali</strong> misura il frame?`,
+        hintHtml: `Con payload ≤ 125 byte l'intestazione base è 2 byte; aggiungi ${maskBytes} byte di maschera + ${payloadLen} byte di payload.`,
+        solutionHtml: `1. Header base = <code>2 byte</code> (payload ≤ 125).<br>2. Chiave mask = <code>${maskBytes} byte</code> (${fromClient ? 'obbligatoria dal client' : 'assente dal server'}).<br>3. Totale = <code>2 + ${maskBytes} + ${payloadLen} = <strong>${total}</strong> byte</code>.`,
+        expected: String(total)
+      };
+    }
+    if (level === 'inter') {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const c1 = chars[randInt(0, 25)];
+      const c2 = chars[randInt(0, 25)];
+      const m0 = randInt(16, 120);
+      const m1 = randInt(16, 120);
+      const enc0 = c1.charCodeAt(0) ^ m0;
+      const enc1 = c2.charCodeAt(0) ^ m1;
+      const word = c1 + c2;
+      return {
+        questionHtml: `Un client invia 2 byte mascherati <code>[${toHex(enc0)}, ${toHex(enc1)}]</code> con chiave <code>mask = [${toHex(m0)}, ${toHex(m1)}, ...]</code>. Quali sono i <strong>2 caratteri ASCII</strong> decodificati?`,
+        hintHtml: `Calcola <code>enc[0] ^ mask[0]</code> e <code>enc[1] ^ mask[1]</code>, poi converti i codici ASCII (65='A', ..., 90='Z').`,
+        solutionHtml: `1. Byte 0: <code>${toHex(enc0)} ^ ${toHex(m0)} = ${c1.charCodeAt(0)}</code> → <code>'${c1}'</code>.<br>2. Byte 1: <code>${toHex(enc1)} ^ ${toHex(m1)} = ${c2.charCodeAt(0)}</code> → <code>'${c2}'</code>.<br>3. Messaggio decodificato: <strong>${word}</strong>.`,
+        expected: word
+      };
+    }
+    const payloadLen = randInt(140, 1200);
+    const totalClient = 2 + 2 + 4 + payloadLen;
+    return {
+      questionHtml: `Un client WebSocket invia un report JSON+Markdown lungo <strong>${payloadLen} byte</strong> (compreso tra 126 e 65535). Quanti <strong>byte totali</strong> occupa il frame mascherato sulla rete?`,
+      hintHtml: `Quando il payload supera 125 byte (fino a 65535), il byte 1 vale 126 e servono <strong>2 byte extra</strong> per la lunghezza, più 4 byte di maschera.`,
+      solutionHtml: `1. Header fisso = <code>2 byte</code> (byte 1 = <code>128 + 126 = 254</code>).<br>2. Lunghezza estesa 16 bit = <code>2 byte</code>.<br>3. Chiave di mascheramento = <code>4 byte</code>.<br>4. Totale = <code>2 + 2 + 4 + ${payloadLen} = <strong>${totalClient}</strong> byte</code>.`,
+      expected: String(totalClient)
+    };
+  }
+
+  mountExerciseGenerator('exGenT1', buildExerciseT1);
+</script>
+</body>
+</html>

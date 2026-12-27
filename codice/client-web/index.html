@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus — Dashboard Web Live (WebSocket + REST)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Smart Campus · Dashboard Web</h1>
+      <p class="subtitle">Client Web interoperabile: WebSocket Java (live) + Micro-API REST PHP (storico e soglie)</p>
+    </div>
+    <span id="wsBadge" class="badge badge-off">WebSocket: Disconnesso</span>
+  </header>
+
+  <main class="grid">
+    <!-- Colonna 1: Controlli WebSocket Live -->
+    <section class="panel">
+      <h2>1. Monitoraggio Live (WebSocket)</h2>
+      <div class="row">
+        <input id="wsUrl" type="text" value="ws://localhost:8081" aria-label="URL WebSocket" />
+        <button id="btnWsConnect" type="button" class="primary">Connetti</button>
+        <button id="btnWsDisconnect" type="button">Disconnetti</button>
+      </div>
+      <div class="row">
+        <label for="aulaFilter">Filtro aula:</label>
+        <select id="aulaFilter">
+          <option value="ALL">Tutte le aule (ALL)</option>
+          <option value="LAB-INFO-1">LAB-INFO-1</option>
+          <option value="LAB-INFO-2">LAB-INFO-2</option>
+          <option value="AULA-MAGNA">AULA-MAGNA</option>
+          <option value="LAB-TPSIT">LAB-TPSIT</option>
+        </select>
+        <button id="btnApplyFilter" type="button">Applica filtro</button>
+      </div>
+
+      <div id="alertBanner" class="banner banner-ok" aria-live="polite">
+        In attesa di eventi telemetrici dal server WebSocket...
+      </div>
+
+      <h3>Feed eventi live (JSON + report Markdown sicuro)</h3>
+      <ul id="liveFeed" class="feed"></ul>
+    </section>
+
+    <!-- Colonna 2: Storico & Soglie REST PHP -->
+    <section class="panel">
+      <h2>2. Storico & Soglie (REST PHP su XAMPP)</h2>
+      <div class="row">
+        <input id="apiUrl" type="text" value="http://localhost/smart-campus/api" aria-label="URL base REST API" />
+        <button id="btnLoadHistory" type="button" class="primary">Carica Storico (GET)</button>
+      </div>
+      <div class="row">
+        <input id="apiToken" type="password" value="SMART-CAMPUS-2026-DEMO" placeholder="Bearer Token" aria-label="API Token" />
+        <select id="sogliaAula" aria-label="Aula soglia">
+          <option value="LAB-INFO-1">LAB-INFO-1</option>
+          <option value="LAB-INFO-2">LAB-INFO-2</option>
+          <option value="AULA-MAGNA">AULA-MAGNA</option>
+          <option value="LAB-TPSIT">LAB-TPSIT</option>
+        </select>
+        <input id="sogliaVal" type="number" min="400" max="5000" value="950" aria-label="Nuova soglia CO2" />
+        <button id="btnSaveSoglia" type="button">Aggiorna (PUT)</button>
+      </div>
+      <p id="restStatus" class="status-line">Premi "Carica Storico" dopo aver avviato XAMPP.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Aula</th>
+              <th>Sensore</th>
+              <th>Valore</th>
+              <th>Stato</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
