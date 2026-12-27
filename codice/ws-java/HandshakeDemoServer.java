@@ -57,6 +57,8 @@ public class HandshakeDemoServer {
 
             System.out.println("--- Risposta HTTP 101 inviata! Connessione promossa a WebSocket ---");
             System.out.println("Sec-WebSocket-Accept: " + accept);
+            System.out.println("Mantengo il canale aperto per 5 secondi per osservare onopen in DevTools...");
+            Thread.sleep(5000);
         }
     }
 

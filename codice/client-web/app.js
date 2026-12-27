@@ -183,6 +183,10 @@ async function updateThreshold() {
   }
 }
 
+if (window.location.port === '8080') {
+  el('apiUrl').value = `${window.location.origin}/api`;
+}
+
 el('btnWsConnect').addEventListener('click', connectWs);
 el('btnWsDisconnect').addEventListener('click', disconnectWs);
 el('btnApplyFilter').addEventListener('click', applyFilter);

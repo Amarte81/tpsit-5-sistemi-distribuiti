@@ -92,7 +92,7 @@ e timeout 4s su HttpClient. Restituisci anche 3 casi di test negativi con curl."
 - **Soluzione passo-passo:**
   1. PHP risponde `200` con `{"errore":"..."}`; Java crede che la chiamata sia riuscita, crea un DTO con `dto.codice == null` e stampa `"Aula null — soglia: 0"` (bug silenzioso!).
   2. Correzione: PHP deve rispondere **`400 Bad Request`**, Java deve controllare `if (resp.statusCode() != 200)` e gestire `dto == null`.
-  3. Test negativi `curl`: (a) `GET /api/letture.php?aula=` → atteso `400`; (b) `GET /api/aule.php?codice=XXX` → atteso `404`.
+  3. Test negativi `curl`: (a) `GET /api/endpoint_audit_buggy.php?aula=` (dopo la patch) → atteso `400`; (b) `GET /api/aule.php?codice=NON-ESISTE` → atteso `404`.
 
 ---
 

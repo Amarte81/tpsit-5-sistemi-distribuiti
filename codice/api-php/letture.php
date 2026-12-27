@@ -66,7 +66,12 @@ if ($method === 'POST') {
     $codiceAula = strtoupper(trim((string) ($input['aula'] ?? $input['codice_aula'] ?? '')));
     $sensore = strtoupper(trim((string) ($input['sensore'] ?? 'CO2')));
     $valoreRaw = $input['valore'] ?? null;
-    $unita = trim((string) ($input['unita'] ?? ($sensore === 'TEMP' ? '°C' : 'ppm')));
+    $defaultUnita = match ($sensore) {
+        'TEMP'   => '°C',
+        'RUMORE' => 'dB',
+        default  => 'ppm',
+    };
+    $unita = trim((string) ($input['unita'] ?? $defaultUnita));
 
     if ($codiceAula === '' || !in_array($sensore, ['CO2', 'TEMP', 'RUMORE'], true) || !is_numeric($valoreRaw)) {
         sc_json_response(422, [
@@ -89,7 +94,11 @@ if ($method === 'POST') {
         sc_json_response(404, ['errore' => 'Aula inesistente', 'aula' => $codiceAula]);
     }
 
-    $soglia = $sensore === 'TEMP' ? (float) $aulaRow['soglia_temp'] : (float) $aulaRow['soglia_co2'];
+    $soglia = match ($sensore) {
+        'TEMP'   => (float) $aulaRow['soglia_temp'],
+        'RUMORE' => 75.0,
+        default  => (float) $aulaRow['soglia_co2'],
+    };
     $inAllarme = $valore > $soglia ? 1 : 0;
 
     $reportMd = isset($input['report_md']) && is_string($input['report_md']) && trim($input['report_md']) !== ''

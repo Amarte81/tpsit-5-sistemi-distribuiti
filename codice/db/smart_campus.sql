@@ -45,7 +45,7 @@ INSERT INTO aule (codice, nome, piano, soglia_co2, soglia_temp, stato) VALUES
   ('LAB-TPSIT', 'Laboratorio Sistemi e TPSIT', 2, 1000, 27.0, 'OK')
 ON DUPLICATE KEY UPDATE nome = VALUES(nome);
 
-INSERT INTO letture (codice_aula, sensore, valore, unita, in_allarme, report_md) VALUES
-  ('LAB-INFO-1', 'CO2', 680.00, 'ppm', 0, '### Stato regolare — **LAB-INFO-1**\n- CO2: `680 ppm` (soglia `1000 ppm`)'),
-  ('LAB-INFO-2', 'CO2', 1240.00, 'ppm', 1, '### Allarme CO2 — **LAB-INFO-2**\n- Valore rilevato: `1240 ppm` (soglia `1000 ppm`)\n- Azione consigliata: aprire le finestre per 10 minuti.'),
-  ('AULA-MAGNA', 'TEMP', 22.40, '°C', 0, '### Stato regolare — **AULA-MAGNA**\n- Temperatura: `22.4 °C` (soglia `26.0 °C`)');
+INSERT IGNORE INTO letture (id, codice_aula, sensore, valore, unita, in_allarme, report_md) VALUES
+  (1, 'LAB-INFO-1', 'CO2', 680.00, 'ppm', 0, '### Stato regolare — **LAB-INFO-1**\n- CO2: `680 ppm` (soglia `1000 ppm`)'),
+  (2, 'LAB-INFO-2', 'CO2', 1240.00, 'ppm', 1, '### Allarme CO2 — **LAB-INFO-2**\n- Valore rilevato: `1240 ppm` (soglia `1000 ppm`)\n- Azione consigliata: aprire le finestre per 10 minuti.'),
+  (3, 'AULA-MAGNA', 'TEMP', 22.40, '°C', 0, '### Stato regolare — **AULA-MAGNA**\n- Temperatura: `22.4 °C` (soglia `26.0 °C`)');

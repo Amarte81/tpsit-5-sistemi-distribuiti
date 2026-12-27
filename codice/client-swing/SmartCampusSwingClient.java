@@ -25,15 +25,16 @@ import java.util.concurrent.CompletionStage;
  */
 public class SmartCampusSwingClient extends JFrame {
 
+    private static final long serialVersionUID = 1L;
     private static final String DEFAULT_WS_URL = "ws://localhost:8081";
     private static final String DEFAULT_API_URL = "http://localhost/smart-campus/api";
 
-    private final Gson gson = new Gson();
-    private final HttpClient httpClient = HttpClient.newBuilder()
+    private final transient Gson gson = new Gson();
+    private final transient HttpClient httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(4))
             .build();
 
-    private WebSocket activeWebSocket;
+    private transient WebSocket activeWebSocket;
     private final StringBuilder wsBuffer = new StringBuilder();
 
     // Componenti Scheda 1: Live WebSocket
@@ -185,11 +186,19 @@ public class SmartCampusSwingClient extends JFrame {
 
     private void connettiWebSocket() {
         String url = txtWsUrl.getText().trim();
+        URI uri;
+        try {
+            uri = URI.create(url);
+        } catch (IllegalArgumentException ex) {
+            lblStatoWs.setText("Stato: URL WebSocket non valido");
+            aggiungiLog("[ERRORE] URL non valido: " + url);
+            return;
+        }
         lblStatoWs.setText("Stato: Connessione in corso a " + url + "...");
 
         httpClient.newWebSocketBuilder()
                 .connectTimeout(Duration.ofSeconds(4))
-                .buildAsync(URI.create(url), new WebSocket.Listener() {
+                .buildAsync(uri, new WebSocket.Listener() {
                     @Override
                     public void onOpen(WebSocket ws) {
                         activeWebSocket = ws;
@@ -251,8 +260,10 @@ public class SmartCampusSwingClient extends JFrame {
             return;
         }
         String aula = String.valueOf(cmbFiltroAula.getSelectedItem());
-        String json = "{\"tipo\":\"ISCRIVI\",\"aula\":\"" + aula + "\"}";
-        activeWebSocket.sendText(json, true);
+        EventoWs cmd = new EventoWs();
+        cmd.tipo = "ISCRIVI";
+        cmd.aula = aula;
+        activeWebSocket.sendText(gson.toJson(cmd), true);
         aggiungiLog("[FILTRO] Iscritto a: " + aula);
     }
 
@@ -283,10 +294,17 @@ public class SmartCampusSwingClient extends JFrame {
 
     private void caricaStoricoRest() {
         String endpoint = txtApiUrl.getText().trim().replaceAll("/+$", "") + "/letture.php?limit=30";
+        URI uri;
+        try {
+            uri = URI.create(endpoint);
+        } catch (IllegalArgumentException ex) {
+            lblStatoRest.setText("URL API non valido: " + endpoint);
+            return;
+        }
         lblStatoRest.setText("Caricamento GET " + endpoint + "...");
 
         HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create(endpoint))
+                .uri(uri)
                 .timeout(Duration.ofSeconds(5))
                 .GET()
                 .build();
@@ -329,11 +347,18 @@ public class SmartCampusSwingClient extends JFrame {
         }
 
         String endpoint = txtApiUrl.getText().trim().replaceAll("/+$", "") + "/soglie.php";
+        URI uri;
+        try {
+            uri = URI.create(endpoint);
+        } catch (IllegalArgumentException ex) {
+            lblStatoRest.setText("URL API non valido: " + endpoint);
+            return;
+        }
         String token = txtApiToken.getText().trim();
         String jsonBody = gson.toJson(new PayloadSoglia(aula, nuovaSoglia));
 
         HttpRequest req = HttpRequest.newBuilder()
-                .uri(URI.create(endpoint))
+                .uri(uri)
                 .timeout(Duration.ofSeconds(5))
                 .header("Content-Type", "application/json")
                 .header("Authorization", "Bearer " + token)
@@ -347,9 +372,11 @@ public class SmartCampusSwingClient extends JFrame {
                         lblStatoRest.setText("HTTP 200 OK · Soglia " + aula + " aggiornata a " + nuovaSoglia + " ppm.");
                         // Notifica anche il Server WebSocket così applica la nuova soglia in tempo reale!
                         if (activeWebSocket != null) {
-                            String wsCmd = "{\"tipo\":\"AGGIORNA_SOGLIA\",\"aula\":\"" + aula
-                                    + "\",\"soglia\":" + nuovaSoglia + "}";
-                            activeWebSocket.sendText(wsCmd, true);
+                            EventoWs wsCmd = new EventoWs();
+                            wsCmd.tipo = "AGGIORNA_SOGLIA";
+                            wsCmd.aula = aula;
+                            wsCmd.soglia = nuovaSoglia;
+                            activeWebSocket.sendText(gson.toJson(wsCmd), true);
                         }
                     } else {
                         lblStatoRest.setText("Errore HTTP " + resp.statusCode() + ": " + resp.body());

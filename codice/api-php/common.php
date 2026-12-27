@@ -46,7 +46,7 @@ function sc_setup_headers(string $allowedMethods = 'GET, POST, PUT, OPTIONS'): v
     }
 }
 
-function sc_json_response(int $statusCode, array $payload): never
+function sc_json_response(int $statusCode, array $payload): void
 {
     http_response_code($statusCode);
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -66,19 +66,39 @@ function sc_read_json_body(): array
     return $decoded;
 }
 
+function sc_get_header(string $name): string
+{
+    $serverKey = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
+    if (!empty($_SERVER[$serverKey])) {
+        return trim((string) $_SERVER[$serverKey]);
+    }
+    if (strcasecmp($name, 'Authorization') === 0 && !empty($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
+        return trim((string) $_SERVER['REDIRECT_HTTP_AUTHORIZATION']);
+    }
+    // Fallback fondamentale su Apache/XAMPP dove HTTP_AUTHORIZATION può non essere popolato
+    if (function_exists('getallheaders')) {
+        foreach (getallheaders() as $k => $v) {
+            if (strcasecmp((string) $k, $name) === 0) {
+                return trim((string) $v);
+            }
+        }
+    }
+    return '';
+}
+
 function sc_require_token(): void
 {
     $cfg = sc_config();
     $expected = (string) $cfg['api_token'];
 
-    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
-    $apiKeyHeader = $_SERVER['HTTP_X_API_KEY'] ?? '';
+    $authHeader = sc_get_header('Authorization');
+    $apiKeyHeader = sc_get_header('X-API-Key');
 
     $provided = '';
     if (stripos($authHeader, 'Bearer ') === 0) {
         $provided = trim(substr($authHeader, 7));
     } elseif ($apiKeyHeader !== '') {
-        $provided = trim($apiKeyHeader);
+        $provided = $apiKeyHeader;
     }
 
     if ($provided === '' || !hash_equals($expected, $provided)) {

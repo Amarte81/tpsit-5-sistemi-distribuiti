@@ -177,13 +177,17 @@ public abstract class MiniWebSocketServer {
             clients.add(conn);
             onOpen(conn);
 
-            // Ciclo lettura frame RFC 6455
+            // Ciclo lettura frame RFC 6455 (supporta anche frame testuali frammentati FIN=0 / opcode=0x0)
+            ByteArrayOutputStream textFragments = new ByteArrayOutputStream();
+            boolean readingText = false;
+
             while (running && conn.isOpen()) {
                 int b0 = rawIn.read();
                 if (b0 == -1) break;
                 int b1 = rawIn.read();
                 if (b1 == -1) break;
 
+                boolean fin = (b0 & 0x80) != 0;
                 int opcode = b0 & 0x0F;
                 boolean masked = (b1 & 0x80) != 0;
                 long payloadLen = b1 & 0x7F;
@@ -227,9 +231,27 @@ public abstract class MiniWebSocketServer {
                     break;
                 } else if (opcode == 0x9) { // PING -> risponde PONG
                     conn.sendPong(payload);
-                } else if (opcode == 0x1) { // TEXT
-                    String text = new String(payload, StandardCharsets.UTF_8);
-                    onMessage(conn, text);
+                } else if (opcode == 0x1) { // TEXT (inizio o messaggio completo)
+                    textFragments.reset();
+                    textFragments.write(payload);
+                    if (fin) {
+                        readingText = false;
+                        onMessage(conn, textFragments.toString(StandardCharsets.UTF_8));
+                        textFragments.reset();
+                    } else {
+                        readingText = true;
+                    }
+                } else if (opcode == 0x0 && readingText) { // CONTINUATION frame
+                    if (textFragments.size() + payload.length > MAX_PAYLOAD_BYTES) {
+                        conn.sendClose();
+                        break;
+                    }
+                    textFragments.write(payload);
+                    if (fin) {
+                        readingText = false;
+                        onMessage(conn, textFragments.toString(StandardCharsets.UTF_8));
+                        textFragments.reset();
+                    }
                 }
             }
         } catch (Exception e) {
@@ -266,14 +288,17 @@ public abstract class MiniWebSocketServer {
 
         String headers = headerBuf.toString(StandardCharsets.UTF_8);
         String secKey = null;
+        boolean hasUpgradeWs = false;
         for (String line : headers.split("\r\n")) {
-            if (line.toLowerCase().startsWith("sec-websocket-key:")) {
+            String lower = line.toLowerCase();
+            if (lower.startsWith("sec-websocket-key:")) {
                 secKey = line.substring("sec-websocket-key:".length()).trim();
-                break;
+            } else if (lower.startsWith("upgrade:") && lower.contains("websocket")) {
+                hasUpgradeWs = true;
             }
         }
 
-        if (secKey == null || secKey.isEmpty()) {
+        if (secKey == null || secKey.isEmpty() || !hasUpgradeWs) {
             out.write("HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n".getBytes(StandardCharsets.UTF_8));
             out.flush();
             return false;

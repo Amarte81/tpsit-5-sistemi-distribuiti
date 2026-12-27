@@ -97,7 +97,7 @@ public class SmartCampusWsServer extends MiniWebSocketServer {
                 break;
 
             case "AGGIORNA_SOGLIA":
-                if (msg.aula != null && msg.soglia >= 400 && msg.soglia <= 5000) {
+                if (msg.aula != null && !msg.aula.isBlank() && msg.soglia >= 400 && msg.soglia <= 5000) {
                     String aula = msg.aula.trim().toUpperCase();
                     soglieCo2.put(aula, msg.soglia);
                     msg.aula = aula;
@@ -105,6 +105,8 @@ public class SmartCampusWsServer extends MiniWebSocketServer {
                     msg.report_md = "### Soglia aggiornata — **" + aula + "**\n- Nuova soglia CO2: `" + (int) msg.soglia + " ppm`";
                     System.out.println("[SOGLIA] " + aula + " -> " + msg.soglia + " ppm");
                     broadcastFiltrato(aula, gson.toJson(msg));
+                } else {
+                    inviaErrore(conn, "Soglia CO2 non valida: specifica 'aula' e 'soglia' compresa tra 400 e 5000 ppm.");
                 }
                 break;
 
@@ -121,9 +123,11 @@ public class SmartCampusWsServer extends MiniWebSocketServer {
         if (msg.aula == null || msg.aula.isBlank()) return;
         String aula = msg.aula.trim().toUpperCase();
         String sensore = (msg.sensore == null || msg.sensore.isBlank()) ? "CO2" : msg.sensore.trim().toUpperCase();
-        String unita = (msg.unita == null || msg.unita.isBlank()) ? ("TEMP".equals(sensore) ? "°C" : "ppm") : msg.unita;
+        String defaultUnita = "TEMP".equals(sensore) ? "°C" : ("RUMORE".equals(sensore) ? "dB" : "ppm");
+        String unita = (msg.unita == null || msg.unita.isBlank()) ? defaultUnita : msg.unita;
 
-        double soglia = "TEMP".equals(sensore) ? 27.0 : soglieCo2.getOrDefault(aula, 1000.0);
+        double soglia = "TEMP".equals(sensore) ? 27.0
+                : ("RUMORE".equals(sensore) ? 75.0 : soglieCo2.getOrDefault(aula, 1000.0));
         boolean inAllarme = msg.valore > soglia;
 
         MessaggioCampus out = new MessaggioCampus();

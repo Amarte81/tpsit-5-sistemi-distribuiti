@@ -162,9 +162,9 @@
         <h2>📦 Dockerfile.ws-java (6 istruzioni chiave)</h2>
         <pre class="prompt-box"><code>FROM eclipse-temurin:21-jdk-alpine
 WORKDIR /app
-COPY ws-java/lib/gson-2.11.0.jar ./lib/
-COPY ws-java/*.java ./
-RUN javac -cp "lib/gson-2.11.0.jar" MiniWebSocketServer.java SmartCampusWsServer.java
+COPY ws-java/lib/gson-2.11.0.jar ./lib/gson-2.11.0.jar
+COPY ws-java/MiniWebSocketServer.java ws-java/SmartCampusWsServer.java ./
+RUN javac -encoding UTF-8 -cp "lib/gson-2.11.0.jar" MiniWebSocketServer.java SmartCampusWsServer.java
 EXPOSE 8081
 CMD ["java", "-cp", ".:lib/gson-2.11.0.jar", "SmartCampusWsServer"]</code></pre>
       </div>

@@ -3,19 +3,22 @@ import com.google.gson.Gson;
 import javax.swing.*;
 import java.awt.*;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
 /**
  * Palestra T9 (Simulazione pubblica) — Starter Client Java Swing.
- * Compilazione: javac -cp "../ws-java/lib/gson-2.11.0.jar" PalestraSwingStarter.java
+ * Compilazione: javac -encoding UTF-8 -cp "../ws-java/lib/gson-2.11.0.jar" PalestraSwingStarter.java
  */
 public class PalestraSwingStarter extends JFrame {
 
-    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
-    private final Gson gson = new Gson();
+    private static final long serialVersionUID = 1L;
+    private final transient HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(4)).build();
+    private final transient Gson gson = new Gson();
     private final JTextField txtCodice = new JTextField("LAB-INFO-2", 14);
     private final JTextArea txtOutput = new JTextArea(10, 42);
 
@@ -34,11 +37,15 @@ public class PalestraSwingStarter extends JFrame {
     public PalestraSwingStarter() {
         super("Palestra T9 — Verifica Stato Aula (REST)");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(520, 320);
+        setSize(560, 340);
         setLocationRelativeTo(null);
 
         JButton btnCerca = new JButton("Interroga API (GET)");
         btnCerca.addActionListener(e -> interrogaAula());
+
+        // TODO (Parte B della Palestra T9): aggiungi qui il pulsante "Segna OFFLINE (POST)"
+        // che invia POST JSON {"aula": codice, "stato": "OFFLINE"} con header "X-API-Key"
+        // usando http.sendAsync() e aggiorna txtOutput dentro SwingUtilities.invokeLater(...).
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
         top.add(new JLabel("Codice aula:"));
@@ -50,9 +57,11 @@ public class PalestraSwingStarter extends JFrame {
         add(new JScrollPane(txtOutput), BorderLayout.CENTER);
     }
 
+    /** Esempio GET già funzionante (riferimento per la Parte B della Palestra). */
     private void interrogaAula() {
         String codice = txtCodice.getText().trim().toUpperCase();
-        String url = "http://localhost/smart-campus/api/aule.php?codice=" + codice;
+        String encoded = URLEncoder.encode(codice, StandardCharsets.UTF_8);
+        String url = "http://localhost/smart-campus/api/aule.php?codice=" + encoded;
 
         HttpRequest req = HttpRequest.newBuilder()
                 .uri(URI.create(url))
@@ -60,8 +69,6 @@ public class PalestraSwingStarter extends JFrame {
                 .GET()
                 .build();
 
-        // TODO: sostituisci questo blocco con sendAsync(), deserializza RispostaDettaglio con Gson
-        // e aggiorna txtOutput dentro SwingUtilities.invokeLater(...) gestendo sia 200 sia 404!
         http.sendAsync(req, HttpResponse.BodyHandlers.ofString())
                 .thenAccept(resp -> SwingUtilities.invokeLater(() -> {
                     if (resp.statusCode() == 200) {
