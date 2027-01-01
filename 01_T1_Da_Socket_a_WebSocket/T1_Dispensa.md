@@ -90,7 +90,9 @@ Che cosa significa ogni riga?
 ### Passo 2 — La formula lato server (`Sec-WebSocket-Accept`)
 Il server legge `Sec-WebSocket-Key` e dimostra al client di parlare davvero WebSocket calcolando una firma con una formula fissa definita dalla RFC 6455:
 
-$$\text{Sec-WebSocket-Accept} = \text{Base64}\Big(\text{SHA-1}\big(\text{Sec-WebSocket-Key} + \text{Magic GUID}\big)\Big)$$
+```text
+Sec-WebSocket-Accept = Base64( SHA-1( Sec-WebSocket-Key + Magic GUID ) )
+```
 
 Dove il **Magic GUID** è una costante universale identica in tutti i server WebSocket del mondo:
 ```text
@@ -151,7 +153,9 @@ Dopo lo stato `101`, client e server smettono di parlare HTTP e si scambiano **f
 ### Come funziona il mascheramento XOR (esempio svolto)
 Per impedire a vecchi proxy di interpretare male il traffico WebSocket, la RFC 6455 obbliga il **client** a mascherare ogni byte del payload con una chiave casuale di 4 byte (`mask[0..3]`):
 
-$$\text{byte\_mascherato}[i] = \text{byte\_originale}[i] \oplus \text{mask}[i \bmod 4]$$
+```text
+byte_mascherato[i] = byte_originale[i] ^ mask[i % 4]
+```
 
 L'operatore bit a bit **XOR (`^`)** è reversibile: applicandolo una seconda volta con la stessa chiave si riottiene il byte originale.
 
