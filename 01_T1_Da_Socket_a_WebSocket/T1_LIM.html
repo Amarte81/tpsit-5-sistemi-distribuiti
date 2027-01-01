@@ -174,7 +174,7 @@
         <ol>
           <li>Il client apre TCP e invia <code>GET / HTTP/1.1</code> con <code>Upgrade: websocket</code> e <code>Connection: Upgrade</code>.</li>
           <li>Allega <strong><code>Sec-WebSocket-Key</code></strong> (16 byte casuali in Base64).</li>
-          <li>Il server concatena il <strong>Magic GUID</strong>, calcola <strong>SHA-1</strong> e codifica in <strong>Base64</strong> <button type="button" class="inline-help-btn" data-open-base64-modal>ℹ️ Cos'è Base64?</button></li>
+          <li>Il server concatena il <strong>Magic GUID</strong>, calcola <strong>SHA-1</strong> <button type="button" class="inline-help-btn" data-open-sha1-modal>ℹ️ Cos'è SHA-1?</button> e codifica in <strong>Base64</strong> <button type="button" class="inline-help-btn" data-open-base64-modal>ℹ️ Cos'è Base64?</button></li>
           <li>Il server risponde <strong><code>HTTP/1.1 101 Switching Protocols</code></strong> + riga vuota <code>\r\n\r\n</code>.</li>
         </ol>
         <div class="formula-box">Accept = Base64(SHA-1(Key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"))</div>
@@ -244,6 +244,7 @@
           <button type="button" class="btn btn-primary" id="btnCalcAccept">⚙️ Calcola Accept</button>
           <button type="button" class="btn" id="btnRandKey">🎲 Chiave casuale</button>
           <button type="button" class="btn" id="btnRfcKey">↺ Chiave standard</button>
+          <button type="button" class="btn" data-open-sha1-modal>ℹ️ Cos'è SHA-1?</button>
           <button type="button" class="btn" data-open-base64-modal>ℹ️ Cos'è Base64?</button>
         </div>
         <p class="small-note">Magic GUID concatenato: <code>258EAFA5-E914-47DA-95CA-C5AB0DC85B11</code></p>
@@ -292,7 +293,7 @@ out.flush();</code></pre>
         <h2>🧭 Spiegazione passo passo</h2>
         <ol>
           <li><strong>Header client:</strong> leggiamo gli header fino alla riga vuota ed estraiamo <code>sec-websocket-key:</code> (se manca → <code>400 Bad Request</code>).</li>
-          <li><strong><code>MessageDigest</code> + <code>Base64</code>:</strong> classi native JDK, zero librerie esterne. <button type="button" class="inline-help-btn" data-open-base64-modal>ℹ️ Cos'è Base64?</button></li>
+          <li><strong><code>MessageDigest</code> + <code>Base64</code>:</strong> classi native JDK, zero librerie esterne. <button type="button" class="inline-help-btn" data-open-sha1-modal>ℹ️ Cos'è SHA-1?</button> <button type="button" class="inline-help-btn" data-open-base64-modal>ℹ️ Cos'è Base64?</button></li>
           <li><strong><code>\r\n\r\n</code> + <code>flush()</code>:</strong> la riga vuota chiude gli header HTTP e forza l'invio immediato.</li>
           <li><strong>⚠️ Nota chiave:</strong> in <code>MiniWebSocketServer.java</code> leggiamo gli header <strong>byte per byte senza <code>BufferedReader</code></strong>, altrimenti il buffer consumerebbe il primo frame!</li>
         </ol>
@@ -469,6 +470,32 @@ ws.onopen = () => console.log("Connesso (101 OK)!");</code></pre>
         <input id="base64DemoInput" type="text" class="ex-input" value="Hi" aria-label="Testo da codificare in Base64" />
         <span>→</span>
         <span id="base64DemoOut" class="info-modal-demo-out">SGk=</span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="sha1Modal" class="info-modal" aria-labelledby="sha1ModalTitle">
+  <div class="info-modal-header">
+    <h2 id="sha1ModalTitle">ℹ️ Cos'è SHA-1 (e perché serve in WebSocket)?</h2>
+    <button type="button" class="btn btn-sm" id="btnCloseSha1Modal" aria-label="Chiudi finestra SHA-1">✕ Chiudi</button>
+  </div>
+  <div class="info-modal-body">
+    <p><strong>SHA-1</strong> (<em>Secure Hash Algorithm 1</em>) è una <strong>funzione di hash</strong>: trasforma un testo o file di qualsiasi lunghezza in un'<strong>impronta digitale fissa di 20 byte (160 bit)</strong>, spesso scritta come 40 cifre esadecimali.</p>
+    <ul>
+      <li><strong>Deterministica:</strong> lo stesso input produce sempre lo stesso hash identico.</li>
+      <li><strong>Unidirezionale:</strong> dall'impronta non si può ricostruire il testo di partenza (a differenza di Base64!).</li>
+      <li><strong>Effetto valanga:</strong> cambiare anche <strong>una sola lettera</strong> stravolge completamente tutti i 20 byte in uscita.</li>
+      <li><strong>⚠️ Perché WebSocket lo usa ancora?</strong> Nell'handshake <code>101</code> SHA-1 <strong>non cifra i dati</strong> e <strong>non autentica l'utente</strong>: serve solo come impronta di controllo per dimostrare che il server parla WebSocket e non è una vecchia cache HTTP.</li>
+    </ul>
+    <div class="info-modal-demo">
+      <label for="sha1DemoInput"><strong>Prova l'effetto valanga dal vivo:</strong> modifica anche 1 carattere</label>
+      <div class="info-modal-demo-row">
+        <input id="sha1DemoInput" type="text" class="ex-input" value="SmartCampus" aria-label="Testo di cui calcolare l'hash SHA-1" />
+      </div>
+      <div class="info-modal-demo-row">
+        <span>SHA-1 (20 byte hex):</span>
+        <span id="sha1DemoOut" class="info-modal-demo-out"></span>
       </div>
     </div>
   </div>
@@ -702,6 +729,36 @@ ws.onopen = () => console.log("Connesso (101 OK)!");</code></pre>
     });
     demoIn?.addEventListener('input', updateBase64Demo);
     updateBase64Demo();
+  })();
+
+  // --- Popup spiegazione SHA-1 ---
+  (function initSha1Modal() {
+    const modal = document.getElementById('sha1Modal');
+    const closeBtn = document.getElementById('btnCloseSha1Modal');
+    const demoIn = document.getElementById('sha1DemoInput');
+    const demoOut = document.getElementById('sha1DemoOut');
+    if (!modal) return;
+
+    function updateSha1Demo() {
+      if (!demoIn || !demoOut) return;
+      const bytes = sha1Bytes(demoIn.value);
+      demoOut.textContent = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    document.querySelectorAll('[data-open-sha1-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateSha1Demo();
+        if (typeof modal.showModal === 'function') modal.showModal();
+        else modal.setAttribute('open', '');
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.close();
+    });
+    demoIn?.addEventListener('input', updateSha1Demo);
+    updateSha1Demo();
   })();
 </script>
 </body>
