@@ -90,7 +90,24 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva, zero do
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Caso negativo (test)** | Prova mirata a verificare che il sistema respinga correttamente errori e accessi non autorizzati (`401`, `404`, `422`). |
+| **Checkpoint incrementale** | Traguardo intermedio a tempo in cui compili e testi un singolo componente prima di passare al successivo. |
+| **EDT (Event Dispatch Thread)** | Thread grafico di Java Swing su cui eseguire ogni modifica della GUI tramite `SwingUtilities.invokeLater(...)`. |
+| **Endpoint REST** | Indirizzo URL di un micro-servizio (`aule.php`, `letture.php`, `soglie.php`) che risponde in JSON a metodi HTTP precisi. |
+| **Linting (`php -l`)** | Controllo automatico della sintassi PHP da terminale per scovare errori prima di eseguire le richieste HTTP. |
+| **Pre-allarme (`PRE_ALLARME`)** | Evento WebSocket di avviso preventivo emesso quando una misura supera l'85% della soglia prima dello sforamento. |
+| **Prepared Statement (PDO)** | Query SQL parametrizzata che impedisce a input esterni di alterare la struttura del comando SQL. |
+| **Smoke Test** | Batteria rapida di controlli automatici (`curl` / `WsEndToEndTest`) che verifica il funzionamento essenziale dello stack. |
+| **Starter (scheletro codice)** | File iniziale predisposto con segnaposto `TODO` da completare e compilare durante la prova pratica. |
+| **Valutazione autentica** | Verifica basata su compiti realistici e su una griglia trasparente di criteri e punteggi condivisi in anticipo. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

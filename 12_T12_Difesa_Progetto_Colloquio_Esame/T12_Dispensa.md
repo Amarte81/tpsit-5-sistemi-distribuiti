@@ -99,7 +99,23 @@ Allega il link al tuo repository GitHub e sintetizza 4 paragrafi brevi (max 150 
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **`AI_REVIEW_LOG.md`** | Diario strutturato in Markdown che documenta bug dell'IA scoperti, patch applicate e decisioni motivate dello studente. |
+| **Capolavoro (E-Portfolio)** | Prodotto autentico scelto dallo studente sulla piattaforma ministeriale Unica per valorizzare le competenze maturate. |
+| **Demo End-to-End** | Dimostrazione dal vivo dell'intera catena distribuita (Swing ↔ API PHP/MySQL ↔ Server WS Java ↔ Dashboard Web). |
+| **Difesa orale (Pitch tecnico)** | Presentazione sintetica (5–7 minuti) che espone problema, architettura, demo, qualità e compromessi del progetto. |
+| **Mappa interdisciplinare** | Schema dei collegamenti organici tra il progetto TPSIT e Informatica, Sistemi e Reti, GPOI ed Educazione Civica. |
+| **Modello ER (1:N)** | Schema concettuale del database relazionale (in Smart Campus: una riga in `aule` collegata a molte righe in `letture`). |
+| **Rubrica autentica** | Griglia di valutazione per dimensioni e livelli (`Base`, `Intermedio`, `Avanzato`) con pesi percentuali dichiarati. |
+| **System Design** | Progettazione ragionata dell'architettura software basata su requisiti di latenza, sicurezza, persistenza e scalabilità. |
+| **Trade-off (compromesso)** | Scelta ingegneristica motivata tra alternative tecniche confrontandone vantaggi, costi e limiti nel contesto reale. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

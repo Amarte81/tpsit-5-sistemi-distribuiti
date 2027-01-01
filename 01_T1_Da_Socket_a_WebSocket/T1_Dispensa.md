@@ -454,7 +454,26 @@ Nella scheda **Network → WS** vedrai la richiesta con stato **`101 Switching P
 
 ---
 
-## 15. Valutazione delle Fonti secondo il Criterio KSM
+## 15. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Base64** | Codifica che trasforma byte binari in caratteri ASCII leggibili e sicuri per gli header HTTP. |
+| **Frame** | Pacchetto binario WebSocket composto da intestazione compatta (`2–14 byte`), maschera opzionale e payload. |
+| **Full-duplex** | Canale bidirezionale in cui client e server trasmettono dati contemporaneamente senza attendere il turno. |
+| **Handshake (`101 Upgrade`)** | Scambio iniziale HTTP/1.1 con cui client e server promuovono una connessione TCP a canale WebSocket. |
+| **Magic GUID** | Stringa costante (`258EAFA5-E914-47DA-95CA-C5AB0DC85B11`) concatenata alla chiave per calcolare `Sec-WebSocket-Accept`. |
+| **Maschere bit (`& 0x80`, `& 0x0F`, `& 0x7F`)** | Operazioni bit a bit in Java per isolare i campi `FIN`, `opcode`, `MASK` e lunghezza payload dai primi due byte del frame. |
+| **Mascheramento XOR** | Offuscamento obbligatorio a 4 byte applicato ai frame dal client al server per proteggere i proxy intermedi. |
+| **Opcode** | Codice a 4 bit che identifica il tipo di frame WebSocket (`0x1` testo, `0x8` chiusura, `0x9` Ping, `0xA` Pong). |
+| **Overhead** | Byte aggiuntivi di controllo (intestazioni) trasmessi oltre ai dati utili del messaggio. |
+| **Sandbox del browser** | Ambiente isolato di sicurezza che vieta a JavaScript di aprire socket TCP grezzi arbitrari. |
+| **SHA-1** | Funzione di hash a 160 bit (20 byte) usata dallo standard RFC 6455 per generare la firma `Sec-WebSocket-Accept`. |
+| **`ws://` vs `wss://`** | Schema WebSocket in chiaro (`ws://`, solo sviluppo locale) contro WebSocket cifrato su TLS (`wss://`, produzione). |
+
+---
+
+## 16. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

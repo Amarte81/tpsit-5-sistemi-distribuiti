@@ -135,7 +135,24 @@ curl -i -X PUT http://localhost/smart-campus/api/soglie.php \
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **API Key (`X-API-Key`)** | Chiave segreta inviata in un header HTTP per autenticare comunicazioni tra servizi o client autorizzati. |
+| **Bearer Token** | Token di accesso trasmesso nell'header standard `Authorization: Bearer <token>` (RFC 6750). |
+| **CORS** | Meccanismo di header HTTP (`Access-Control-Allow-*`) con cui un server autorizza richieste da un'origine diversa. |
+| **`curl`** | Strumento da riga di comando per inviare richieste HTTP (`GET`, `POST`, `PUT`) e ispezionare header e status code. |
+| **`hash_equals()`** | Funzione PHP di confronto a tempo costante che impedisce attacchi *timing* durante la verifica dei token. |
+| **JWT (JSON Web Token)** | Token compatto e firmato (`Header.Payload.Signature`) che trasporta identità e scadenza senza query al DB. |
+| **OWASP API Top 10** | Classifica internazionale dei rischi di sicurezza più critici nelle API REST (es. Broken Authentication). |
+| **PDO Prepared Statement** | Query SQL compilata separando il comando dai parametri (`:codice`) per neutralizzare la SQL Injection. |
+| **Preflight `OPTIONS`** | Richiesta automatica inviata dal browser prima di `PUT` o header personalizzati per verificare i permessi CORS. |
+| **Same-Origin Policy** | Regola di sicurezza del browser che blocca richieste JavaScript verso protocolli, domini o porte diversi. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

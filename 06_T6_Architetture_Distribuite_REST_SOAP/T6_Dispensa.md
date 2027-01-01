@@ -121,7 +121,24 @@ PUT    /api/soglie.php                   -> 200 OK (aggiornamento idempotente)
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Architettura 3-Tier** | Suddivisione del software in 3 livelli distinti: Presentazione (client), Logica applicativa (API/server) e Dati (DB). |
+| **Idempotenza** | Proprietà di un metodo HTTP (`GET`, `PUT`, `DELETE`) che produce lo stesso stato finale anche se ripetuto più volte. |
+| **OpenAPI / Swagger** | Specifica standard per descrivere endpoint, parametri, schemi JSON e codici di risposta di un'API REST. |
+| **REST** | Stile architetturale basato su risorse identificate da URI, verbi HTTP standard e comunicazione stateless. |
+| **RPC (Remote Procedure Call)** | Approccio in cui gli URL richiamano verbi/azioni (`cancellaLettura.php`) invece di rappresentare risorse. |
+| **SOA (Service-Oriented Architecture)** | Modello architetturale che organizza un sistema in servizi indipendenti comunicanti via rete su interfacce standard. |
+| **SOAP** | Protocollo formale basato su buste XML (`Envelope`, `Header`, `Body`) e contratto rigido WSDL/XSD. |
+| **Stateless** | Vincolo REST in cui il server non mantiene sessioni client in memoria: ogni richiesta è autosufficiente. |
+| **Status Code HTTP** | Codice numerico a 3 cifre che comunica l'esito della richiesta (`2xx` successo, `4xx` errore client, `5xx` errore server). |
+| **WSDL / WS-Security** | File XML che descrive formalmente un servizio SOAP (`WSDL`) e standard di sicurezza a livello di messaggio (`WS-Security`). |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

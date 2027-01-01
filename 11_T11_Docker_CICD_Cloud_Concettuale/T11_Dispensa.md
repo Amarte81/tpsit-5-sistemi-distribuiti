@@ -117,7 +117,24 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva, zero do
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **CI / CD** | *Continuous Integration* (test automatici a ogni push/PR) e *Continuous Delivery/Deployment* (rilascio automatizzato). |
+| **Container** | Processo applicativo isolato che impacchetta codice e dipendenze condividendo il kernel del sistema host. |
+| **`Dockerfile`** | File dichiarativo con le istruzioni (`FROM`, `COPY`, `RUN`, `CMD`) per costruire un'immagine Docker riproducibile. |
+| **`docker-compose.yml`** | Manifest YAML che definisce, collega su rete privata e avvia più container coordinati (`db`, `api-php`, `ws-java`). |
+| **GitHub Actions** | Piattaforma CI/CD integrata in GitHub che esegue workflow YAML su runner cloud a ogni `push` o Pull Request. |
+| **IaaS / PaaS / SaaS** | Modelli di servizio Cloud: infrastruttura virtuale (`IaaS`), piattaforma applicativa gestita (`PaaS`) o software pronto (`SaaS`). |
+| **Immagine Docker** | Modello immutabile in sola lettura contenente runtime, librerie e codice da cui nascono uno o più container. |
+| **Rete Bridge (DNS interno)** | Rete virtuale privata di Compose in cui i container si raggiungono usando il nome del servizio (`db`, `api-php`). |
+| **Reverse Proxy** | Server frontale (es. Nginx/Caddy) che termina TLS su porta `443` (`HTTPS`/`WSS`) e smista le richieste ai container. |
+| **Volume persistente** | Spazio di archiviazione gestito da Docker fuori dal filesystem effimero del container per conservare i dati del DB. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

@@ -134,7 +134,24 @@ Per risolverlo: scegli la riga giusta (o combina entrambe) usando l'editor **Mer
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Branch** | Ramo isolato della cronologia Git dove sviluppi una funzionalità (`feat/...`) o correzione (`fix/...`) senza toccare `main`. |
+| **Code Review** | Revisione del codice effettuata da un compagno o collega dentro una Pull Request prima del merge. |
+| **Commit atomico** | Salvataggio Git piccolo e coerente che racchiude una sola modifica logica verificata e compilabile. |
+| **Conventional Commits** | Convenzione per i messaggi di commit con prefisso standard (`feat:`, `fix:`, `docs:`, `refactor:`). |
+| **GitHub Flow** | Flusso collaborativo in 5 passi basato su ramo `main` sempre stabile, feature branch, Pull Request e merge. |
+| **`.gitignore`** | File di configurazione che impedisce a Git di tracciare binari (`*.class`), cartelle IDE e segreti (`.env`, `config.php`). |
+| **Merge Conflict** | Sovrapposizione segnalata da Git (`<<<<<<<`, `=======`, `>>>>>>>`) quando due branch modificano le stesse righe. |
+| **Pull Request (PR)** | Richiesta formale su GitHub per integrare un branch in `main` dopo discussione, review e controlli CI. |
+| **Staging Area (`git add`)** | Area intermedia di Git in cui selezioni con precisione i file pronti per entrare nel prossimo commit. |
+| **Working Directory** | Cartella locale sul disco contenente i file correnti del progetto che modifichi nell'editor. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

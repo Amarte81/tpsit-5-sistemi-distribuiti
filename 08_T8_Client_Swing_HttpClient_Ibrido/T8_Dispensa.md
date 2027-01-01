@@ -131,7 +131,24 @@ In un sistema distribuito i guasti sono normali, mai eccezioni impreviste:
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **`CompletableFuture`** | Oggetto Java che rappresenta il risultato futuro di un'operazione asincrona (`thenAccept`, `exceptionally`). |
+| **Degradazione elegante** | Comportamento controllato di un client che resta reattivo e mostra un avviso chiaro quando un server è offline. |
+| **Errore HTTP applicativo** | Risposta HTTP valida ricevuta dal server con codice `4xx`/`5xx` (gestita controllando `resp.statusCode()`). |
+| **Errore di trasporto (rete)** | Guasto di connessione, DNS o timeout prima della risposta HTTP (catturato dal blocco `.exceptionally(...)`). |
+| **Fonte di verità (*Source of Truth*)** | Archivio autorevole dello stato (MySQL via API PHP) su cui gli altri nodi (server WS) si allineano. |
+| **`HttpClient` (JDK 11+)** | Client HTTP/2 e WebSocket standard di Java (`java.net.http`) che supporta chiamate asincrone senza JAR extra. |
+| **`HttpRequest` / `HttpResponse`** | Oggetti immutabili di `java.net.http` che descrivono richiesta (URI, metodo, header, body) e risposta ricevuta. |
+| **Integrazione ibrida (REST + WS)** | Architettura che combina WebSocket per gli eventi live e REST/JSON per storico e configurazioni persistenti. |
+| **`sendAsync()`** | Metodo non bloccante di `HttpClient` che esegue la chiamata su un thread di rete lasciando libero l'EDT Swing. |
+| **Timeout** | Tempo massimo di attesa (es. 4–5 secondi) oltre il quale la richiesta fallisce evitando attese infinite. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

@@ -100,7 +100,23 @@ Spiega in massimo 12 righe come metti in produzione il sistema in Cloud (disting
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Audit di sicurezza** | Ispezione sistematica di codice e configurazioni per individuare SQLi, CORS `*`, segreti hardcoded e status errati. |
+| **Contratto JSON+MD** | Formato di scambio dati strutturato in JSON che trasporta anche un riepilogo leggibile in Markdown (`report_md`). |
+| **Idempotenza (`PUT` vs `POST`)** | Garanzia che ripetere una `PUT` lasci invariato lo stato sul DB, mentre ripetere una `POST` crea nuove risorse. |
+| **MQTT vs WebSocket** | MQTT collega sensori IoT tramite Broker Pub/Sub con QoS; WebSocket offre canali full-duplex 1:1 verso browser e Swing. |
+| **Peer Review** | Revisione incrociata tra compagni basata sulla griglia oggettiva per individuare lacune prima della prova ufficiale. |
+| **Persistenza su volume** | Montaggio di un volume Docker su `/var/lib/mysql` per evitare la perdita dei dati al riavvio del container database. |
+| **REST Stateless vs SOAP** | REST+JSON è leggero sopra HTTP per web/mobile/IoT; SOAP+XML impone contratto WSDL/XSD e WS-Security enterprise. |
+| **Reverse Proxy TLS (`443`)** | Punto unico di ingresso che cifra il traffico (`HTTPS` e `WSS`) e instrada internamente verso API PHP e Server WS. |
+| **Swing EDT (`invokeLater`)** | Meccanismo obbligatorio per aggiornare l'interfaccia grafica Java Swing in modo sicuro dopo chiamate di rete asincrone. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

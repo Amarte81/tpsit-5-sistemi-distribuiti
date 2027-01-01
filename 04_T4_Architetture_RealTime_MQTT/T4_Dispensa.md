@@ -111,7 +111,24 @@ WebSocket e MQTT eccellono nello **streaming di eventi live**, ma **non sono pen
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Bridge (MQTT → WS)** | Servizio intermedio che riceve messaggi da un Broker MQTT e li inoltra via WebSocket a browser e app desktop. |
+| **Broker MQTT** | Server centrale (es. Mosquitto) che smista i messaggi tra chi pubblica e chi si iscrive ai topic. |
+| **Disaccoppiamento** | Separazione tra produttori e consumatori di dati: i sensori inviano al Broker senza conoscere gli IP dei client. |
+| **Long Polling** | Tecnica HTTP in cui il server trattiene aperta la risposta finché arriva un dato nuovo, poi il client riapre. |
+| **MQTT** | Protocollo leggero IoT basato su TCP e modello Publish/Subscribe con header fisso minimo di 2 byte. |
+| **Publish / Subscribe** | Modello asincrono in cui i produttori pubblicano eventi su un canale (topic) e gli iscritti li ricevono. |
+| **QoS (Quality of Service)** | Livello di garanzia di consegna MQTT: `0` (al massimo una volta), `1` (almeno una volta), `2` (esattamente una). |
+| **Short Polling** | Richieste HTTP periodiche inviate dal client a intervalli fissi anche quando i dati sul server restano invariati. |
+| **SSE (Server-Sent Events)** | Standard HTTP unidirezionale (`text/event-stream`) per spingere aggiornamenti live solo dal server al browser. |
+| **Topic e Wildcard (`+`, `#`)** | Percorso gerarchico dei messaggi MQTT; `+` sostituisce un singolo livello, `#` tutti i sottolivelli. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

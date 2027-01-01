@@ -115,7 +115,24 @@ e timeout 4s su HttpClient. Restituisci anche 3 casi di test negativi con curl."
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **AI Act (Reg. UE 2024/1689)** | Regolamento europeo sull'Intelligenza Artificiale che richiama trasparenza, gestione rischi e supervisione umana. |
+| **Allucinazione (LLM)** | Codice, API o comportamento inventato o difettoso generato da un modello IA in modo statisticamente plausibile. |
+| **CWE (Common Weakness Enumeration)** | Catalogo standard internazionale delle debolezze software note (es. `CWE-798` credenziali hardcoded). |
+| **Human-in-the-loop** | Principio per cui un revisore umano verifica, testa e approva sempre l'output dell'IA prima dell'uso reale. |
+| **LLM (Large Language Model)** | Modello linguistico generativo addestrato su grandi volumi di testo e codice, privo di verifica deterministica autonoma. |
+| **Overreliance** | Affidamento acritico sui suggerimenti dell'IA che porta a introdurre bug silenziosi o falle di sicurezza. |
+| **Paternità del codice** | Responsabilità tecnica e legale dello sviluppatore su ogni riga committata, anche se proposta da un assistente IA. |
+| **Prompting vincolato** | Tecnica di richiesta all'IA che specifica contesto, standard di sicurezza, gestione errori e casi di test negativi. |
+| **Segreto hardcoded** | Password, API key o token scritto in chiaro nel sorgente e quindi esposto a chiunque legga il repository Git. |
+| **SQL Injection (SQLi)** | Vulnerabilità nata dalla concatenazione di input utente nella query SQL, prevenuta tramite PDO Prepared Statements. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

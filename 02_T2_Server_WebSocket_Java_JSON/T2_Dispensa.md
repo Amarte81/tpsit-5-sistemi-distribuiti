@@ -566,7 +566,24 @@ java -cp ".;lib/gson-2.11.0.jar" SensoreSimulatore
 
 ---
 
-## 15. Valutazione delle Fonti secondo il Criterio KSM
+## 15. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Broadcast** | Invio simultaneo di un messaggio da un server a tutti i client connessi (o a un sottoinsieme filtrato). |
+| **`ConcurrentHashMap`** | Mappa chiave-valore thread-safe di `java.util.concurrent` che supporta letture e scritture concorrenti sicure. |
+| **`CopyOnWriteArraySet`** | Insieme thread-safe ottimizzato per molte letture (broadcast) e poche modifiche (connessioni/disconnessioni). |
+| **Contratto dati** | Schema condiviso di campi, tipi e valori ammessi che client e server rispettano nei messaggi scambiati. |
+| **DTO (Data Transfer Object)** | Classe Java leggera con soli campi dati usata da Gson per serializzare e deserializzare oggetti JSON. |
+| **Gson** | Libreria Java leggera (`gson-2.11.0.jar`) che converte oggetti Java in stringhe JSON valide e viceversa. |
+| **`JsonSyntaxException`** | Eccezione lanciata da Gson quando il testo ricevuto non rispetta la sintassi JSON standard (RFC 8259). |
+| **Payload ibrido JSON+MD** | Messaggio JSON strutturato che include un campo stringa (`report_md`) formattato in Markdown. |
+| **`synchronized`** | Modificatore Java che garantisce l'accesso esclusivo di un solo thread alla volta a un metodo o risorsa. |
+| **Thread-safety** | Proprietà di una classe o struttura dati che rimane coerente e priva di crash con più thread simultanei. |
+
+---
+
+## 16. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 

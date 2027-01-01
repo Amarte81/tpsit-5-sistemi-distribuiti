@@ -140,7 +140,24 @@ Se provassi a fare `gson.fromJson(data.toString(), ...)` ignorando `last`, un me
 
 ---
 
-## 7. Valutazione delle Fonti secondo il Criterio KSM
+## 7. Glossario dei termini tecnici
+
+| Termine | Significato operativo |
+| :--- | :--- |
+| **Backoff (riconnessione)** | Attesa programmata (es. 3 secondi) prima di ritentare la connessione dopo una caduta di rete. |
+| **Callback asincrona** | Metodo (es. `onText`, `onOpen`) invocato automaticamente dal runtime quando arriva un evento di rete. |
+| **Client eterogenei** | Applicazioni scritte in tecnologie diverse (Browser JS e Desktop Java Swing) che usano lo stesso server. |
+| **DOM (Document Object Model)** | Struttura ad albero dei nodi HTML manipolata da JavaScript nel browser per aggiornare la pagina. |
+| **EDT (Event Dispatch Thread)** | Unico thread autorizzato in Java Swing a creare, leggere e modificare i componenti grafici. |
+| **Frammentazione (`last`)** | Suddivisione di un messaggio WebSocket in più frame consecutivi; `last == true` segna il frammento finale. |
+| **Interoperabilità** | Capacità di sistemi e linguaggi diversi di scambiarsi dati senza errori grazie a standard aperti (WS + JSON). |
+| **Single-Thread Rule** | Regola di Swing che impone di racchiudere ogni aggiornamento GUI dentro `SwingUtilities.invokeLater(...)`. |
+| **`textContent` vs `innerHTML`** | `textContent` inserisce testo letterale sicuro; `innerHTML` interpreta tag HTML ed espone ad attacchi XSS. |
+| **XSS (Cross-Site Scripting)** | Vulnerabilità che consente di eseguire codice JavaScript malevolo nel browser tramite dati non sanificati. |
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
 
 > Tabella unica delle fonti. **Categoria:** `Primaria` (standard e documentazione ufficiale, almeno 1 obbligatoria) oppure `Secondaria` (manuali e corsi universitari). Pesi KSM: **K 35% · S 40% · M 25%**. Il **Grado D** è sempre escluso.
 
