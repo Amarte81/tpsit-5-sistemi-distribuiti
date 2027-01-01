@@ -114,7 +114,7 @@ tpsit-5-sistemi-distribuiti/
 
 | ID | Padre | Percorso Cartella | Titolo del Modulo | Ruolo (`type`) | Durata (min) | Prerequisiti | Generatore Esercizi | Stato | Drive Folder ID (opz.) |
 | :--- | :--- | :--- | :--- | :--- | :-: | :--- | :-: | :--- | :--- |
-| `T1` | — | `01_T1_Da_Socket_a_WebSocket` | Dai Socket TCP ai WebSocket: Handshake RFC 6455 | `mandatory` | 120 | — | Sì | Pronto | `1_kJ8G9_pfz1P2HfgzLRiw9yBjuklOtBN` |
+| `T1` | — | `01_T1_Da_Socket_a_WebSocket` | Dai Socket TCP ai WebSocket: Handshake RFC 6455 | `mandatory` | 120 | `Socket` | Sì | Pronto | `1_kJ8G9_pfz1P2HfgzLRiw9yBjuklOtBN` |
 | `T2` | — | `02_T2_Server_WebSocket_Java_JSON` | Server WebSocket Concorrente in Java con Gson e Messaggi JSON+MD | `core` | 120 | `T1` | Sì | Pronto | `1ez3Pl_bHR-QnWhcxuUXW5ABMkykgLHZE` |
 | `T3` | — | `03_T3_Client_Eterogenei_Swing_Web` | Interoperabilità Live: Client Desktop Java Swing (EDT) e Dashboard Web | `core` | 180 | `T2` | Sì | Pronto | `1TmyjXXk3zjh8uDtzhTAb2ERehIn7mtWy` |
 | `T4` | — | `04_T4_Architetture_RealTime_MQTT` | Polling, SSE, WebSocket e MQTT: Scegliere il Protocollo Real-Time | `core` | 60 | `T3` | Sì | Pronto | `1wlYjykjsz0r5dd9x0VwbcwpNtbo7KkWm` |

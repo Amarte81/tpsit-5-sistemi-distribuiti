@@ -106,6 +106,9 @@ Dove il **Magic GUID** è una costante universale identica in tutti i server Web
 4. Codifica in **Base64** dei 20 byte:
    `s3pPLMBiTxaQ9kYGzzhZRbK+xOo=`
 
+> **Cos'è Base64 (e perché serve qui)?**  
+> **Base64** è una **codifica** (non una cifratura!) che trasforma byte binari qualsiasi in **64 caratteri testuali stampabili** (`A–Z`, `a–z`, `0–9`, `+`, `/`, più `=` di riempimento finale). L'hash SHA-1 produce 20 byte binari che potrebbero contenere caratteri non stampabili e rompere gli header HTTP: Base64 raggruppa i bit 6 alla volta e li converte in 28 caratteri sicuri (es. `"Hi"` → `01001000 01101001` → blocchi da 6 bit → `"SGk="`). Chiunque può decodificarlo subito, quindi non protegge i dati.
+
 > **Domanda frequente:** *SHA-1 oggi è insicuro per le password: perché WebSocket lo usa?*  
 > Perché `Sec-WebSocket-Accept` **non autentica l'utente** e **non cifra i dati**. Serve solo a evitare che un proxy HTTP vecchio restituisca una risposta salvata in cache, confermando che il server ha capito la richiesta WebSocket. La sicurezza vera in produzione si ottiene incapsulando WebSocket dentro **TLS (`wss://` sulla porta 443)**, come avviene per HTTPS.
 
