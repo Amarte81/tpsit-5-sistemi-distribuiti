@@ -57,91 +57,101 @@
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo modulo serve</h2>
-        <p class="big-text">Costruiamo il cuore real-time di <strong>Smart Campus</strong>: un server WebSocket multi-client in Java puro con strutture concorrenti e contratto ibrido JSON + Markdown.</p>
-        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>Zero JAR esterni</strong> per il protocollo WebSocket e un solo <code>gson-2.11.0.jar</code> (292 KB) già noto alla classe.</div>
+        <p class="big-text">Prima capiamo <strong>concorrenza, architettura e contratto dati JSON+MD</strong> (Parte I); poi analizziamo <strong>passo passo il codice reale</strong> del server Smart Campus (Parte II).</p>
+        <div class="efficacy-box"><strong>📊 Dato chiave:</strong> <strong>Zero JAR esterni</strong> per WebSocket e un solo <code>gson-2.11.0.jar</code> (292 KB) già noto alla classe.</div>
         <p class="small-note"><strong>Prerequisiti:</strong> Modulo T1 (Handshake RFC 6455 e framing).</p>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso delle slide</h2>
-        <p><strong>Strumenti:</strong> JDK 11+, <code>gson-2.11.0.jar</code>, <code>MiniWebSocketServer.java</code>, VS Code</p>
+        <h2>🧰 Percorso: Parte I (Teoria) → Parte II (Codice)</h2>
         <ol class="toc-list">
-          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
-          <li><button type="button" class="toc-link" onclick="show(2)">Architettura di MiniWebSocketServer</button></li>
-          <li><button type="button" class="toc-link" onclick="show(3)">Contratto dati ibrido JSON + Markdown</button></li>
-          <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: soglie e broadcast</button></li>
-          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula a 3 livelli</button></li>
-          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+          <li><button type="button" class="toc-link" onclick="show(1)">Parte I · Concorrenza: PRIMA e DOPO</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Parte I · Architettura e tipi di messaggio</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Parte I · Contratto dati JSON + Markdown</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Parte II · Codice (1/3): MiniWebSocketServer</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Parte II · Codice (2/3): DTO, onOpen e onMessage</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Parte II · Codice (3/3): Telemetria e Simulatore</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Allenamento guidato: soglie e broadcast</button></li>
+          <li><button type="button" class="toc-link" onclick="show(8)">Laboratorio d'aula a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(9)">Checklist di verifica finale</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: PRIMA E DOPO -->
+  <!-- SLIDE 2: PARTE I - CONCORRENZA PRIMA E DOPO -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T2 · Slide 2 di 7</span>
-      <span class="meta">Server WebSocket Concorrente</span>
+      <span class="badge">T2 · Parte I (Teoria) · Slide 2 di 10</span>
+      <span class="meta">Modello multi-thread (1 thread per client)</span>
     </div>
-    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <h1 class="slide-title">Concorrenza multi-client: PRIMA e DOPO</h1>
     <div class="two-col">
       <div class="card bad-card">
-        <h2>❌ PRIMA — Liste non sicure e JSON a mano</h2>
+        <h2>❌ PRIMA — Strutture non sicure e JSON a mano</h2>
         <ul>
-          <li><code>ArrayList</code> modificata da più thread causa <strong>ConcurrentModificationException</strong>.</li>
-          <li>Costruire JSON concatenando stringhe si rompe su virgolette e caratteri <code>\n</code>.</li>
-          <li>Due thread sullo stesso <code>OutputStream</code> mescolano i byte dei frame.</li>
+          <li><strong><code>ArrayList</code> condivisa:</strong> una disconnessione durante il broadcast genera <code>ConcurrentModificationException</code>.</li>
+          <li><strong><code>HashMap</code> condivisa:</strong> scritture simultanee su soglie e filtri corrompono la mappa.</li>
+          <li><strong><code>OutputStream</code> senza lock:</strong> due thread mescolano i byte di due frame sullo stesso socket.</li>
+          <li><strong>JSON concatenato:</strong> virgolette o <code>\n</code> rompono il formato.</li>
         </ul>
       </div>
       <div class="card ok-card">
         <h2>✅ DOPO — java.util.concurrent + Gson</h2>
         <ul>
-          <li><code>CopyOnWriteArraySet</code> per client connessi e <code>ConcurrentHashMap</code> per soglie e filtri.</li>
-          <li><code>synchronized</code> su <code>ClientConnection.sendText()</code> isola ogni frame in uscita.</li>
-          <li><code>Gson</code> serializza DTO tipizzati con escape automatico del campo <code>report_md</code>.</li>
+          <li><strong><code>CopyOnWriteArraySet</code>:</strong> ideale per tanti broadcast (letture) e poche connessioni/disconnessioni.</li>
+          <li><strong><code>ConcurrentHashMap</code>:</strong> protegge <code>soglieCo2</code> e <code>filtroAulaClient</code> senza bloccare il server.</li>
+          <li><strong><code>synchronized</code> su <code>sendText()</code>:</strong> isola ogni frame sul singolo client, senza frenare gli altri.</li>
+          <li><strong><code>Gson</code> + DTO:</strong> escape automatico e JSON valido RFC 8259.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: ARCHITETTURA -->
+  <!-- SLIDE 3: PARTE I - ARCHITETTURA E TIPI MESSAGGIO -->
   <section class="slide" data-index="2" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T2 · Slide 3 di 7</span>
-      <span class="meta">Server WebSocket Concorrente</span>
+      <span class="badge">T2 · Parte I (Teoria) · Slide 3 di 10</span>
+      <span class="meta">Pattern Template Method e Protocollo applicativo</span>
     </div>
-    <h1 class="slide-title">Separazione tra motore RFC 6455 e logica Smart Campus</h1>
+    <h1 class="slide-title">Architettura a 2 livelli e tipi di messaggio</h1>
     <div class="two-col">
       <div class="card">
-        <h2>🧱 MiniWebSocketServer (Java puro)</h2>
+        <h2>🧱 Separazione dei compiti (ereditarietà)</h2>
         <ul>
-          <li><strong><code>start()</code>:</strong> ciclo <code>accept()</code> su <code>ServerSocket</code> + thread worker.</li>
-          <li><strong><code>performHandshake()</code>:</strong> legge header byte per byte senza <code>BufferedReader</code>.</li>
-          <li><strong><code>handleClient()</code>:</strong> smaschera payload, risponde a <code>PING</code> con <code>PONG</code> e gestisce <code>CLOSE</code>.</li>
-          <li><strong><code>broadcast()</code>:</strong> itera sicuro su <code>CopyOnWriteArraySet</code>.</li>
+          <li><strong><code>abstract class MiniWebSocketServer</code>:</strong> motore RFC 6455 riusabile (accept, thread worker, handshake 101, PING/PONG, CLOSE).</li>
+          <li><strong><code>SmartCampusWsServer extends MiniWebSocketServer</code>:</strong> implementa i 3 hook <code>onOpen</code>, <code>onMessage</code>, <code>onClose</code> con la logica delle aule.</li>
+          <li><strong>Difesa dell'input:</strong> <code>try/catch(JsonSyntaxException)</code> + controllo <code>null</code> + range soglia <code>400..5000 ppm</code>.</li>
         </ul>
       </div>
       <div class="card soft-card">
-        <h2>🏫 SmartCampusWsServer (estende la base)</h2>
-        <ul>
-          <li><strong><code>onOpen(conn)</code>:</strong> registra filtro <code>ALL</code> e invia benvenuto JSON.</li>
-          <li><strong><code>onMessage(conn, json)</code>:</strong> smista <code>TELEMETRIA</code>, <code>ISCRIVI</code> e <code>AGGIORNA_SOGLIA</code>.</li>
-          <li><strong><code>onClose(conn)</code>:</strong> pulisce le mappe senza memory leak.</li>
-          <li><strong>Difesa:</strong> blocco <code>try/catch(JsonSyntaxException)</code> + controllo <code>null</code>.</li>
-        </ul>
+        <h2>📡 I 6 tipi di messaggio Smart Campus</h2>
+        <table class="clean-table">
+          <thead>
+            <tr><th><code>tipo</code></th><th>Direzione e scopo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong><code>INFO</code></strong></td><td>Server → Client: benvenuto con ID univoco.</td></tr>
+            <tr><td><strong><code>TELEMETRIA</code></strong></td><td>Sensore → Server → Client: lettura regolare (<code>valore ≤ soglia</code>).</td></tr>
+            <tr><td><strong><code>ALLARME_SOGLIA</code></strong></td><td>Server → Client: scatta quando <code>valore &gt; soglia</code>.</td></tr>
+            <tr><td><strong><code>ISCRIVI</code></strong></td><td>Client → Server: filtra un'aula o <code>ALL</code>.</td></tr>
+            <tr><td><strong><code>AGGIORNA_SOGLIA</code></strong></td><td>Client → Server → Client: cambia soglia CO2.</td></tr>
+            <tr><td><strong><code>ERRORE</code></strong></td><td>Server → Mittente: JSON o dati non validi.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: CONTRATTO DATI JSON + MD -->
+  <!-- SLIDE 4: PARTE I - CONTRATTO DATI JSON + MD -->
   <section class="slide" data-index="3" data-slide-type="code">
     <div class="slide-header">
-      <span class="badge">T2 · Slide 4 di 7</span>
+      <span class="badge">T2 · Parte I (Teoria) · Slide 4 di 10</span>
       <span class="meta">codice/tests/sample_telemetria.json</span>
     </div>
-    <h1 class="slide-title">Contratto dati ibrido: contenitore JSON + report Markdown</h1>
+    <h1 class="slide-title">Contratto dati ibrido: campi JSON + report Markdown</h1>
     <div class="single-col-wide">
-      <p class="small-note">Un solo payload standardizzato alimenta sia la <strong>Dashboard Web</strong> sia la <strong>Console Java Swing</strong>. Il campo <code>report_md</code> viaggia come stringa escape dentro JSON.</p>
-      <pre class="prompt-box"><code>{
+      <p class="small-note">I campi strutturati servono ai client (filtri, grafici, DB); il campo <code>report_md</code> trasporta un riepilogo leggibile pronto per la Dashboard Web.</p>
+      <pre><code>{
   "tipo": "ALLARME_SOGLIA",
   "aula": "LAB-INFO-2",
   "sensore": "CO2",
@@ -154,10 +164,127 @@
     </div>
   </section>
 
-  <!-- SLIDE 5: GENERATORE PARAMETRICO -->
+  <!-- SLIDE 5: PARTE II - CODICE (1/3) MINIWEBSOCKETSERVER -->
   <section class="slide" data-index="4" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T2 · Slide 5 di 7</span>
+      <span class="badge">T2 · Parte II (Implementazione) · Slide 5 di 10</span>
+      <span class="meta">codice/ws-java/MiniWebSocketServer.java</span>
+    </div>
+    <h1 class="slide-title">Codice (1/3): Motore concorrente e invio frame</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Ciclo accept() e sendText() sicuro</h2>
+        <pre><code>// Un thread worker daemon per ogni client
+while (running) {
+    Socket socket = serverSocket.accept();
+    Thread w = new Thread(() -&gt; handleClient(socket));
+    w.setDaemon(true);
+    w.start();
+}
+
+// In ClientConnection: lock sul singolo socket
+public synchronized void sendText(String text) throws IOException {
+    writeFrame(0x1, text.getBytes(UTF_8));
+}
+private void writeFrame(int opcode, byte[] payload) {
+    frame.write(0x80 | (opcode &amp; 0x0F)); // FIN=1 + opcode
+    // lunghezza non mascherata (MASK=0) + payload + flush()
+}</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Spiegazione passo passo</h2>
+        <ol>
+          <li><strong><code>volatile boolean running</code>:</strong> visibile subito a tutti i thread quando si chiama <code>stop()</code>.</li>
+          <li><strong><code>synchronized sendText</code>:</strong> impedisce a due thread di sovrapporre byte sullo stesso client.</li>
+          <li><strong><code>0x80 | opcode</code>:</strong> imposta <code>FIN=1</code> e l'opcode (<code>0x1</code> testo, <code>0xA</code> pong, <code>0x8</code> close).</li>
+          <li><strong>Blocco <code>finally</code> in <code>handleClient</code>:</strong> rimuove sempre il client da <code>clients</code> e chiama <code>onClose(conn)</code> evitando memory leak.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: PARTE II - CODICE (2/3) DTO, ONOPEN E ONMESSAGE -->
+  <section class="slide" data-index="5" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T2 · Parte II (Implementazione) · Slide 6 di 10</span>
+      <span class="meta">codice/ws-java/SmartCampusWsServer.java</span>
+    </div>
+    <h1 class="slide-title">Codice (2/3): Validazione e smistamento in onMessage</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Parsing Gson difensivo + switch</h2>
+        <pre><code>protected void onMessage(ClientConnection conn, String rawJson) {
+    MessaggioCampus msg;
+    try {
+        msg = gson.fromJson(rawJson, MessaggioCampus.class);
+    } catch (JsonSyntaxException e) {
+        inviaErrore(conn, "JSON non valido");
+        return;
+    }
+    if (msg == null || msg.tipo == null) {
+        inviaErrore(conn, "Campo 'tipo' obbligatorio");
+        return;
+    }
+    switch (msg.tipo.toUpperCase()) {
+        case "ISCRIVI":         /* aggiorna filtroAulaClient */ break;
+        case "AGGIORNA_SOGLIA": /* valida 400..5000 e broadcast */ break;
+        case "TELEMETRIA":      gestisciTelemetria(msg); break;
+        default:                inviaErrore(conn, "Tipo ignoto");
+    }
+}</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Spiegazione passo passo</h2>
+        <ol>
+          <li><strong><code>onOpen(conn)</code>:</strong> registra il client con filtro <code>"ALL"</code> e invia un JSON <code>INFO</code> di benvenuto.</li>
+          <li><strong><code>catch (JsonSyntaxException)</code>:</strong> un JSON rotto non abbatte il server: risponde <code>ERRORE</code> solo al mittente.</li>
+          <li><strong>Controllo <code>null</code>:</strong> evita <code>NullPointerException</code> su <code>msg.tipo</code>.</li>
+          <li><strong><code>onClose(conn)</code>:</strong> esegue <code>filtroAulaClient.remove(conn.getId())</code> per pulire la memoria.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: PARTE II - CODICE (3/3) TELEMETRIA, BROADCAST E SIMULATORE -->
+  <section class="slide" data-index="6" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T2 · Parte II (Implementazione) · Slide 7 di 10</span>
+      <span class="meta">SmartCampusWsServer.java + SensoreSimulatore.java</span>
+    </div>
+    <h1 class="slide-title">Codice (3/3): Telemetria, broadcastFiltrato e Simulatore</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Soglia e invio filtrato per aula</h2>
+        <pre><code>double soglia = soglieCo2.getOrDefault(aula, 1000.0);
+boolean inAllarme = msg.valore &gt; soglia;
+out.tipo = inAllarme ? "ALLARME_SOGLIA" : "TELEMETRIA";
+out.report_md = /* testo Markdown con valore e azione */;
+broadcastFiltrato(aula, gson.toJson(out));
+
+private void broadcastFiltrato(String aulaEv, String json) {
+    for (ClientConnection c : getClients()) {
+        String f = filtroAulaClient.getOrDefault(c.getId(), "ALL");
+        if ("ALL".equals(f) || f.equalsIgnoreCase(aulaEv)) {
+            c.sendText(json); // in try/catch: se cade rimuove c
+        }
+    }
+}</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Come lo testiamo: SensoreSimulatore</h2>
+        <ul>
+          <li><strong>Confronto stretto:</strong> l'allarme scatta solo per <code>valore &gt; soglia</code>.</li>
+          <li><strong>Filtro selettivo:</strong> ricevono il frame solo i client iscritti ad <code>ALL</code> o all'aula dell'evento.</li>
+          <li><strong><code>SensoreSimulatore.java</code>:</strong> usa <code>HttpClient.newHttpClient().newWebSocketBuilder()</code> (JDK 11+ nativo) e invia una lettura CO2 (<code>550..1450 ppm</code>) ogni <strong>3 secondi</strong> con <code>ws.sendText(json, true)</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="7" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T2 · Allenamento · Slide 8 di 10</span>
       <span class="meta">Server WebSocket Concorrente</span>
     </div>
     <h1 class="slide-title">Allenamento guidato: soglie, filtri e concorrenza</h1>
@@ -194,10 +321,10 @@
     </div>
   </section>
 
-  <!-- SLIDE 6: LABORATORIO -->
-  <section class="slide" data-index="5" data-slide-type="content">
+  <!-- SLIDE 9: LABORATORIO -->
+  <section class="slide" data-index="8" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T2 · Slide 6 di 7</span>
+      <span class="badge">T2 · Laboratorio · Slide 9 di 10</span>
       <span class="meta">Laboratorio d'aula · 60 minuti</span>
     </div>
     <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
@@ -218,17 +345,19 @@
       <div class="card soft-card">
         <h2>💻 Compilazione da terminale</h2>
         <p>Usa un solo JAR in <code>lib/</code> (zero Maven):</p>
-        <pre class="prompt-box"><code>javac -encoding UTF-8 -cp "lib/gson-2.11.0.jar" MiniWebSocketServer.java SmartCampusWsServer.java SensoreSimulatore.java
-java -cp ".;lib/gson-2.11.0.jar" [classe: SmartCampusWsServer]</code></pre>
-        <button type="button" class="copy-btn">📋 Copia</button>
+        <pre><code>javac -encoding UTF-8 -cp "lib/gson-2.11.0.jar" \
+  MiniWebSocketServer.java SmartCampusWsServer.java SensoreSimulatore.java
+
+java -cp ".;lib/gson-2.11.0.jar" SmartCampusWsServer
+java -cp ".;lib/gson-2.11.0.jar" SensoreSimulatore</code></pre>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 7: CHECKLIST FINALE -->
-  <section class="slide" data-index="6" data-slide-type="checklist">
+  <!-- SLIDE 10: CHECKLIST FINALE -->
+  <section class="slide" data-index="9" data-slide-type="checklist">
     <div class="slide-header">
-      <span class="badge">T2 · Slide 7 di 7</span>
+      <span class="badge">T2 · Verifica · Slide 10 di 10</span>
       <span class="meta">Server WebSocket Concorrente</span>
     </div>
     <h1 class="slide-title">Checklist di verifica finale</h1>
@@ -236,22 +365,24 @@ java -cp ".;lib/gson-2.11.0.jar" [classe: SmartCampusWsServer]</code></pre>
       <div class="card">
         <h2>✅ Verifica del modulo T2</h2>
         <ul class="chk-list">
-          <li><span class="chk">☐</span> Compilo e avvio il server WebSocket con il solo <code>gson-2.11.0.jar</code>.</li>
           <li><span class="chk">☐</span> Uso <code>CopyOnWriteArraySet</code>, <code>ConcurrentHashMap</code> e <code>synchronized</code> correttamente.</li>
+          <li><span class="chk">☐</span> Comprendo la separazione tra <code>MiniWebSocketServer</code> e <code>SmartCampusWsServer</code>.</li>
+          <li><span class="chk">☐</span> So leggere <code>onOpen</code>, <code>onMessage</code>, <code>gestisciTelemetria</code> e <code>broadcastFiltrato</code>.</li>
           <li><span class="chk">☐</span> Gestisco <code>JsonSyntaxException</code> e campi <code>null</code> senza fermare il server.</li>
-          <li><span class="chk">☐</span> Conosco il contratto ibrido JSON + <code>report_md</code> di Smart Campus.</li>
+          <li><span class="chk">☐</span> Compilo e avvio server e simulatore con il solo <code>gson-2.11.0.jar</code>.</li>
         </ul>
       </div>
       <div class="card accent-card">
         <h2>➡️ Prossimo passo: Modulo T3</h2>
         <p>Ora che il server WebSocket Java trasmette in tempo reale, colleghiamo <strong>due client eterogenei</strong>: la <strong>Dashboard Web</strong> e la <strong>Console Desktop Java Swing</strong>.</p>
+        <p class="small-note">Apri la <strong>Dispensa (.md)</strong> dalla barra in alto per tutto il codice completo spiegato passo passo.</p>
       </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 10</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>

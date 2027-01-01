@@ -57,93 +57,124 @@
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo modulo serve</h2>
-        <p class="big-text">Il browser blocca i socket TCP grezzi. Il protocollo WebSocket trasforma una normale richiesta HTTP in un canale TCP full-duplex standard.</p>
+        <p class="big-text">Il browser blocca i socket TCP grezzi. Prima capiamo <strong>la teoria</strong> di WebSocket (handshake 101 e frame binari), poi costruiamo <strong>il codice Java passo passo</strong>.</p>
         <div class="efficacy-box"><strong>📊 Dato chiave:</strong> Un frame WebSocket usa solo <strong>2–14 byte</strong> di intestazione, contro <strong>400–800 byte</strong> per ogni richiesta HTTP di polling.</div>
-        <p class="small-note"><strong>Prerequisiti:</strong> Socket TCP Java, Thread, Semaphore e basi JSON.</p>
+        <p class="small-note"><strong>Prerequisiti:</strong> Socket TCP Java, Thread e basi JSON.</p>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso delle slide</h2>
-        <p><strong>Strumenti:</strong> JDK 11+, IDE Java / VS Code, Browser DevTools, LIM</p>
+        <h2>🧰 Percorso: Parte I (Teoria) → Parte II (Codice)</h2>
         <ol class="toc-list">
-          <li><button type="button" class="toc-link" onclick="show(1)">Confronto pratico: PRIMA e DOPO</button></li>
-          <li><button type="button" class="toc-link" onclick="show(2)">I 4 passi dell'Handshake e i frame</button></li>
-          <li><button type="button" class="toc-link" onclick="show(3)">Simulatore live: calcola Sec-WebSocket-Accept</button></li>
-          <li><button type="button" class="toc-link" onclick="show(4)">Handshake in Java puro (ServerSocket)</button></li>
-          <li><button type="button" class="toc-link" onclick="show(5)">Generatore parametrico di esercizi</button></li>
-          <li><button type="button" class="toc-link" onclick="show(6)">Laboratorio d'aula a 3 livelli</button></li>
-          <li><button type="button" class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+          <li><button type="button" class="toc-link" onclick="show(1)">Parte I · PRIMA / DOPO e ciclo di vita</button></li>
+          <li><button type="button" class="toc-link" onclick="show(2)">Parte I · Handshake 101 e formula Accept</button></li>
+          <li><button type="button" class="toc-link" onclick="show(3)">Parte I · Anatomia del frame e XOR</button></li>
+          <li><button type="button" class="toc-link" onclick="show(4)">Simulatore live: Sec-WebSocket-Accept</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Parte II · Codice (1/2): Handshake in Java</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Parte II · Codice (2/2): Decodifica frame</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Generatore parametrico di esercizi</button></li>
+          <li><button type="button" class="toc-link" onclick="show(8)">Laboratorio d'aula a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(9)">Checklist di verifica finale</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: PRIMA E DOPO -->
+  <!-- SLIDE 2: PARTE I - PRIMA/DOPO E CICLO DI VITA -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T1 · Slide 2 di 8</span>
+      <span class="badge">T1 · Parte I (Teoria) · Slide 2 di 10</span>
       <span class="meta">Dai Socket TCP ai WebSocket</span>
     </div>
-    <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
+    <h1 class="slide-title">Confronto PRIMA / DOPO e ciclo di vita</h1>
     <div class="two-col">
       <div class="card bad-card">
-        <h2>❌ PRIMA — Socket TCP proprietario</h2>
+        <h2>❌ Limiti di TCP grezzo e HTTP Polling</h2>
         <ul>
-          <li><strong>Isolato dal browser:</strong> JavaScript non può aprire socket TCP grezzi per sicurezza sandbox.</li>
-          <li><strong>Firewall e proxy:</strong> le porte TCP custom vengono spesso bloccate nelle reti aziendali.</li>
-          <li><strong>Framing fragile:</strong> con <code>readLine()</code> un carattere a capo dentro i dati spezza il messaggio.</li>
+          <li><strong>Socket TCP grezzi:</strong> JavaScript nel browser li blocca per sicurezza (sandbox); firewall e proxy filtrano porte custom.</li>
+          <li><strong>Framing fragile:</strong> con <code>readLine()</code> un carattere <code>\n</code> nei dati spezza il messaggio.</li>
+          <li><strong>HTTP Polling:</strong> invia 400–800 byte di header a ogni richiesta ripetuta.</li>
         </ul>
       </div>
       <div class="card ok-card">
-        <h2>✅ DOPO — WebSocket standard (HTTP 101)</h2>
+        <h2>✅ WebSocket: 3 fasi sullo stesso TCP</h2>
+        <ol>
+          <li><strong>Fase 1 — Handshake HTTP 101:</strong> nasce come richiesta HTTP/1.1 <code>GET</code> con <code>Upgrade: websocket</code>.</li>
+          <li><strong>Fase 2 — Scambio frame full-duplex:</strong> client e server inviano frame binari o testo (2–14 byte di header) in ogni momento.</li>
+          <li><strong>Fase 3 — Chiusura pulita:</strong> scambio di frame <code>CLOSE (0x8)</code> e rilascio del socket.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PARTE I - HANDSHAKE 101 -->
+  <section class="slide" data-index="2" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T1 · Parte I (Teoria) · Slide 3 di 10</span>
+      <span class="meta">Handshake RFC 6455</span>
+    </div>
+    <h1 class="slide-title">L'Handshake 101 e la formula Sec-WebSocket-Accept</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📌 I 4 passi della stretta di mano</h2>
+        <ol>
+          <li>Il client apre TCP e invia <code>GET / HTTP/1.1</code> con <code>Upgrade: websocket</code> e <code>Connection: Upgrade</code>.</li>
+          <li>Allega <strong><code>Sec-WebSocket-Key</code></strong> (16 byte casuali in Base64).</li>
+          <li>Il server concatena il <strong>Magic GUID</strong>, calcola <strong>SHA-1</strong> e codifica in <strong>Base64</strong>.</li>
+          <li>Il server risponde <strong><code>HTTP/1.1 101 Switching Protocols</code></strong> + riga vuota <code>\r\n\r\n</code>.</li>
+        </ol>
+        <div class="formula-box">Accept = Base64(SHA-1(Key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"))</div>
+      </div>
+      <div class="card soft-card">
+        <h2>🔎 Esempio numerico e sicurezza</h2>
         <ul>
-          <li><strong>Interoperabile:</strong> lo stesso server Java parla con browser Web, Java Swing e app mobile.</li>
-          <li><strong>Full-duplex persistente:</strong> client e server inviano frame in tempo reale sullo stesso socket TCP.</li>
-          <li><strong>Cifrabile in produzione:</strong> passa facilmente da <code>ws://</code> a <code>wss://</code> su TLS (porta 443).</li>
+          <li><strong>Key client:</strong> <code>dGhlIHNhbXBsZSBub25jZQ==</code></li>
+          <li><strong>Accept server:</strong> <code>s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code></li>
+          <li><strong>Perché SHA-1?</strong> Non cifra i dati: dimostra solo che il server parla WebSocket e non è una cache HTTP.</li>
+          <li><strong>In produzione:</strong> usa sempre <strong><code>wss://</code></strong> (WebSocket dentro TLS, porta 443).</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: CONCETTI CHIAVE -->
-  <section class="slide" data-index="2" data-slide-type="content">
+  <!-- SLIDE 4: PARTE I - ANATOMIA FRAME E XOR -->
+  <section class="slide" data-index="3" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T1 · Slide 3 di 8</span>
-      <span class="meta">Dai Socket TCP ai WebSocket</span>
+      <span class="badge">T1 · Parte I (Teoria) · Slide 4 di 10</span>
+      <span class="meta">Framing binario dopo stato 101</span>
     </div>
-    <h1 class="slide-title">Handshake 101 e anatomia del frame</h1>
+    <h1 class="slide-title">Anatomia di un Frame WebSocket e maschera XOR</h1>
     <div class="two-col">
       <div class="card">
-        <h2>📌 I 4 passi dell'Handshake</h2>
-        <ol>
-          <li>Il client apre TCP e invia HTTP <code>GET</code> con <code>Upgrade: websocket</code>.</li>
-          <li>Il client allega <code>Sec-WebSocket-Key</code> (16 byte casuali in Base64).</li>
-          <li>Il server calcola <code>Base64(SHA-1(Key + Magic GUID))</code>.</li>
-          <li>Il server risponde <code>HTTP/1.1 101 Switching Protocols</code>.</li>
-        </ol>
-        <div class="formula-box">GUID = 258EAFA5-E914-47DA-95CA-C5AB0DC85B11</div>
-      </div>
-      <div class="card soft-card">
-        <h2>🔍 Struttura binaria di un frame</h2>
+        <h2>📦 Struttura byte per byte</h2>
         <table class="clean-table">
           <thead>
             <tr><th>Campo</th><th>Ruolo operativo</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Opcode</strong></td><td><code>0x1</code> Testo · <code>0x8</code> Close · <code>0x9</code> Ping · <code>0xA</code> Pong</td></tr>
-            <tr><td><strong>MASK (1 bit)</strong></td><td><code>1</code> obbligatorio dal client; <code>0</code> dal server</td></tr>
-            <tr><td><strong>Payload Len</strong></td><td><code>0..125</code> diretto · <code>126</code> (+2 B) · <code>127</code> (+8 B)</td></tr>
-            <tr><td><strong>XOR Mask (4 B)</strong></td><td><code>payload[i] ^= mask[i % 4]</code></td></tr>
+            <tr><td><strong>Byte 0: FIN + Opcode</strong></td><td><code>FIN=1</code> finale · <code>0x1</code> Testo · <code>0x8</code> Close · <code>0x9</code> Ping · <code>0xA</code> Pong</td></tr>
+            <tr><td><strong>Byte 1: MASK + Len</strong></td><td><code>MASK=1</code> dal client, <code>0</code> dal server · Len <code>0..125</code>, <code>126</code> (+2B), <code>127</code> (+8B)</td></tr>
+            <tr><td><strong>Masking-Key</strong></td><td>4 byte casuali (solo client → server)</td></tr>
+            <tr><td><strong>Payload</strong></td><td>Dati utili (es. stringa JSON in UTF-8)</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🔐 Mascheramento XOR svolto</h2>
+        <p>Ogni byte del payload dal client viene mascherato con <strong>XOR (<code>^</code>)</strong>:</p>
+        <div class="formula-box">payload[i] = payload[i] ^ mask[i % 4]</div>
+        <ul>
+          <li><strong>Reversibile:</strong> applicare XOR due volte con la stessa chiave restituisce il byte originale.</li>
+          <li><strong>Esempio:</strong> chiave <code>[0x12, 0x34]</code>, ricevuti <code>[0x5A, 0x7D]</code>:</li>
+          <li><code>0x5A ^ 0x12 = 0x48</code> (<code>'H'</code>) · <code>0x7D ^ 0x34 = 0x49</code> (<code>'I'</code>) → <strong>"HI"</strong>.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: WIDGET LIVE CALCOLATORE HANDSHAKE -->
-  <section class="slide" data-index="3" data-slide-type="content">
+  <!-- SLIDE 5: SIMULATORE LIVE HANDSHAKE -->
+  <section class="slide" data-index="4" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T1 · Slide 4 di 8</span>
-      <span class="meta">Simulatore interattivo offline</span>
+      <span class="badge">T1 · Laboratorio Interattivo · Slide 5 di 10</span>
+      <span class="meta">Simulatore offline RFC 6455</span>
     </div>
     <h1 class="slide-title">Simulatore live: Handshake Sec-WebSocket-Accept</h1>
     <div class="two-col" data-widget="ws-handshake-sim" id="wsHandshakeSim">
@@ -166,7 +197,7 @@
           <strong>Sec-WebSocket-Accept:</strong><br />
           <code id="wsAcceptOut">s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code>
         </div>
-        <pre class="prompt-box"><code id="wsHttpPreview">HTTP/1.1 101 Switching Protocols
+        <pre><code id="wsHttpPreview">HTTP/1.1 101 Switching Protocols
 Upgrade: websocket
 Connection: Upgrade
 Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code></pre>
@@ -174,37 +205,86 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code></pre>
     </div>
   </section>
 
-  <!-- SLIDE 5: LISTATO JAVA PURO -->
-  <section class="slide" data-index="4" data-slide-type="code">
+  <!-- SLIDE 6: PARTE II - CODICE (1/2) HANDSHAKE JAVA -->
+  <section class="slide" data-index="5" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T1 · Slide 5 di 8</span>
+      <span class="badge">T1 · Parte II (Implementazione) · Slide 6 di 10</span>
       <span class="meta">codice/ws-java/HandshakeDemoServer.java</span>
     </div>
-    <h1 class="slide-title">Handshake su ServerSocket in Java standard (zero JAR)</h1>
-    <div class="single-col-wide">
-      <p class="small-note">Usiamo solo <strong>MessageDigest (SHA-1)</strong> e <strong>Base64</strong> del JDK. Nel server completo leggi i byte senza <code>BufferedReader</code> per non perdere il primo frame.</p>
-      <pre class="prompt-box"><code>private static final String WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
-
+    <h1 class="slide-title">Codice (1/2): Handshake in Java puro (zero JAR)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Estrazione Key, SHA-1 e Risposta 101</h2>
+        <pre><code>// 1. Calcolo Sec-WebSocket-Accept (JDK standard)
 public static String calcolaAccept(String key) throws Exception {
     MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
-    byte[] hash = sha1.digest((key + WS_GUID).getBytes(StandardCharsets.UTF_8));
+    byte[] hash = sha1.digest((key + WS_GUID).getBytes(UTF_8));
     return Base64.getEncoder().encodeToString(hash);
 }
 
-// Risposta sulla OutputStream del Socket TCP
+// 2. Risposta HTTP 101 sul Socket TCP
 String risposta =
     "HTTP/1.1 101 Switching Protocols\r\n" +
     "Upgrade: websocket\r\n" +
     "Connection: Upgrade\r\n" +
-    "Sec-WebSocket-Accept: " + calcolaAccept(secWebSocketKey) + "\r\n\r\n";
-out.write(risposta.getBytes(StandardCharsets.UTF_8));</code></pre>
+    "Sec-WebSocket-Accept: " + calcolaAccept(secKey) + "\r\n\r\n";
+out.write(risposta.getBytes(UTF_8));
+out.flush();</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Spiegazione passo passo</h2>
+        <ol>
+          <li><strong>Header client:</strong> leggiamo gli header fino alla riga vuota ed estraiamo <code>sec-websocket-key:</code> (se manca → <code>400 Bad Request</code>).</li>
+          <li><strong><code>MessageDigest</code> + <code>Base64</code>:</strong> classi native JDK, zero librerie esterne.</li>
+          <li><strong><code>\r\n\r\n</code> + <code>flush()</code>:</strong> la riga vuota chiude gli header HTTP e forza l'invio immediato.</li>
+          <li><strong>⚠️ Nota chiave:</strong> in <code>MiniWebSocketServer.java</code> leggiamo gli header <strong>byte per byte senza <code>BufferedReader</code></strong>, altrimenti il buffer consumerebbe il primo frame!</li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- SLIDE 6: GENERATORE PARAMETRICO -->
-  <section class="slide" data-index="5" data-slide-type="content">
+  <!-- SLIDE 7: PARTE II - CODICE (2/2) DECODIFICA FRAME -->
+  <section class="slide" data-index="6" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T1 · Slide 6 di 8</span>
+      <span class="badge">T1 · Parte II (Implementazione) · Slide 7 di 10</span>
+      <span class="meta">codice/ws-java/MiniWebSocketServer.java</span>
+    </div>
+    <h1 class="slide-title">Codice (2/2): Decodifica del frame e XOR in Java</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>💻 Lettura bit e smascheramento</h2>
+        <pre><code>int b0 = rawIn.read();
+int b1 = rawIn.read();
+boolean fin    = (b0 &amp; 0x80) != 0; // bit 7
+int opcode     = b0 &amp; 0x0F;        // bit 0..3
+boolean masked = (b1 &amp; 0x80) != 0; // bit 7
+long len       = b1 &amp; 0x7F;        // bit 0..6
+// Se len == 126 legge 2 byte; se 127 legge 8 byte
+
+byte[] maskKey = masked ? readExactly(rawIn, 4) : null;
+byte[] payload = readExactly(rawIn, (int) len);
+if (masked) {
+    for (int i = 0; i &lt; payload.length; i++) {
+        payload[i] = (byte) (payload[i] ^ maskKey[i % 4]);
+    }
+}</code></pre>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Spiegazione passo passo</h2>
+        <ol>
+          <li><strong>Maschere bit (<code>&amp;</code>):</strong> <code>0x80</code> isola il bit più alto (<code>FIN</code>/<code>MASK</code>); <code>0x0F</code> estrae l'<code>opcode</code>; <code>0x7F</code> estrae la lunghezza base.</li>
+          <li><strong><code>readExactly(in, n)</code>:</strong> su TCP i byte possono arrivare a pezzi; il ciclo garantisce di leggere tutti gli <code>n</code> byte attesi.</li>
+          <li><strong>Ciclo XOR:</strong> decodifica in-place il payload usando i 4 byte di <code>maskKey</code> a rotazione (<code>i % 4</code>).</li>
+          <li><strong>Risultato:</strong> <code>new String(payload, UTF_8)</code> è pronto per il parsing JSON!</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: GENERATORE PARAMETRICO -->
+  <section class="slide" data-index="7" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T1 · Allenamento · Slide 8 di 10</span>
       <span class="meta">Dai Socket TCP ai WebSocket</span>
     </div>
     <h1 class="slide-title">Allenamento guidato: frame, mask XOR e sicurezza</h1>
@@ -241,10 +321,10 @@ out.write(risposta.getBytes(StandardCharsets.UTF_8));</code></pre>
     </div>
   </section>
 
-  <!-- SLIDE 7: LABORATORIO -->
-  <section class="slide" data-index="6" data-slide-type="content">
+  <!-- SLIDE 9: LABORATORIO -->
+  <section class="slide" data-index="8" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T1 · Slide 7 di 8</span>
+      <span class="badge">T1 · Laboratorio · Slide 9 di 10</span>
       <span class="meta">Laboratorio d'aula · 60 minuti</span>
     </div>
     <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
@@ -256,8 +336,8 @@ out.write(risposta.getBytes(StandardCharsets.UTF_8));</code></pre>
             <tr><th>Livello</th><th>Attività pratica</th></tr>
           </thead>
           <tbody>
-            <tr><td><span class="pill pill-base">Base</span></td><td>Esegui <code>HandshakeDemoServer.java</code> e osserva lo stato <code>101</code> in Browser DevTools.</td></tr>
-            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Verifica in Java la coppia chiave/accept standard con il simulatore.</td></tr>
+            <tr><td><span class="pill pill-base">Base</span></td><td>Compila ed esegui <code>HandshakeDemoServer.java</code> e osserva lo stato <code>101</code> in Browser DevTools.</td></tr>
+            <tr><td><span class="pill pill-inter">Intermedio</span></td><td>Verifica in Java la coppia chiave/accept standard con il simulatore live.</td></tr>
             <tr><td><span class="pill pill-adv">Avanzato</span></td><td>Controlla l'header <code>Origin</code> e respingi origini esterne con <code>403 Forbidden</code>.</td></tr>
           </tbody>
         </table>
@@ -265,21 +345,20 @@ out.write(risposta.getBytes(StandardCharsets.UTF_8));</code></pre>
       <div class="card soft-card">
         <h2>📋 Consegna e comandi rapidi</h2>
         <ul>
-          <li><strong>Cartella:</strong> <code>codice/ws-java/</code></li>
-          <li><strong>Tempo:</strong> 60 minuti in coppia</li>
-          <li><strong>Test console browser:</strong></li>
+          <li><strong>Cartella:</strong> <code>codice/ws-java/</code> · <strong>Tempo:</strong> 60 minuti</li>
+          <li><strong>Terminale:</strong> <code>javac HandshakeDemoServer.java &amp;&amp; java HandshakeDemoServer</code></li>
+          <li><strong>Console Browser (F12):</strong></li>
         </ul>
-        <pre class="prompt-box"><code>const ws = new WebSocket("ws://localhost:[porta: 8089]");
-ws.onopen = () => console.log("Connesso!");</code></pre>
-        <button type="button" class="copy-btn">📋 Copia</button>
+        <pre><code>const ws = new WebSocket("ws://localhost:8089");
+ws.onopen = () => console.log("Connesso (101 OK)!");</code></pre>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: CHECKLIST FINALE -->
-  <section class="slide" data-index="7" data-slide-type="checklist">
+  <!-- SLIDE 10: CHECKLIST FINALE -->
+  <section class="slide" data-index="9" data-slide-type="checklist">
     <div class="slide-header">
-      <span class="badge">T1 · Slide 8 di 8</span>
+      <span class="badge">T1 · Verifica · Slide 10 di 10</span>
       <span class="meta">Dai Socket TCP ai WebSocket</span>
     </div>
     <h1 class="slide-title">Checklist di verifica finale</h1>
@@ -289,21 +368,22 @@ ws.onopen = () => console.log("Connesso!");</code></pre>
         <ul class="chk-list">
           <li><span class="chk">☐</span> So spiegare perché il browser blocca i socket TCP grezzi.</li>
           <li><span class="chk">☐</span> Riconosco lo stato <code>101 Switching Protocols</code> e gli header di Upgrade.</li>
-          <li><span class="chk">☐</span> So calcolare <code>Sec-WebSocket-Accept</code> e decodificare un byte con XOR.</li>
+          <li><span class="chk">☐</span> So calcolare <code>Sec-WebSocket-Accept</code> e smascherare un byte con XOR.</li>
+          <li><span class="chk">☐</span> So leggere il codice Java dell'handshake e della decodifica del frame.</li>
           <li><span class="chk">☐</span> Distinguo sviluppo <code>ws://</code> da produzione cifrata <code>wss://</code>.</li>
         </ul>
       </div>
       <div class="card accent-card">
         <h2>➡️ Prossimo passo: Modulo T2</h2>
-        <p>Nel prossimo modulo trasformiamo questo handshake nel <strong>Server WebSocket concorrente Smart Campus</strong> in Java puro (<code>MiniWebSocketServer.java</code>) con messaggi JSON + Markdown.</p>
-        <p class="small-note">Apri la <strong>Dispensa (.md)</strong> dalla barra in alto per gli approfondimenti completi.</p>
+        <p>Nel modulo T2 trasformiamo questo meccanismo nel <strong>Server WebSocket concorrente Smart Campus</strong> in Java puro (<code>MiniWebSocketServer.java</code> + <code>SmartCampusWsServer.java</code>) con messaggi JSON + Markdown.</p>
+        <p class="small-note">Apri la <strong>Dispensa (.md)</strong> dalla barra in alto per tutto il codice commentato passo passo.</p>
       </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 10</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
