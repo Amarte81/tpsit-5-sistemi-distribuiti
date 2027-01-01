@@ -69,8 +69,9 @@
           <li><button type="button" class="toc-link" onclick="show(2)">Architetture 2-tier, 3-tier, SOA e verbi REST</button></li>
           <li><button type="button" class="toc-link" onclick="show(3)">Confronto d'Esame: REST+JSON vs SOAP+XML</button></li>
           <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: verbi, idempotenza e status</button></li>
-          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula: progettare API.md</button></li>
-          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Mini-Quiz d'Esame: REST vs SOAP &amp; Idempotenza</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Laboratorio d'aula: progettare API.md</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
         </ol>
       </div>
     </div>
@@ -79,7 +80,7 @@
   <!-- SLIDE 2: PRIMA E DOPO -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T6 · Slide 2 di 7</span>
+      <span class="badge">T6 · Slide 2 di 8</span>
       <span class="meta">Progettazione REST</span>
     </div>
     <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
@@ -106,7 +107,7 @@
   <!-- SLIDE 3: ARCHITETTURE & VERBI -->
   <section class="slide" data-index="2" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T6 · Slide 3 di 7</span>
+      <span class="badge">T6 · Slide 3 di 8</span>
       <span class="meta">Architetture Distribuite</span>
     </div>
     <h1 class="slide-title">Architettura 3-Tier, verbi HTTP e idempotenza</h1>
@@ -137,7 +138,7 @@
   <!-- SLIDE 4: REST VS SOAP -->
   <section class="slide" data-index="3" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T6 · Slide 4 di 7</span>
+      <span class="badge">T6 · Slide 4 di 8</span>
       <span class="meta">Confronto classico Esame di Stato</span>
     </div>
     <h1 class="slide-title">Confronto d'Esame: REST+JSON vs SOAP+XML</h1>
@@ -166,7 +167,7 @@
   <!-- SLIDE 5: GENERATORE PARAMETRICO -->
   <section class="slide" data-index="4" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T6 · Slide 5 di 7</span>
+      <span class="badge">T6 · Slide 5 di 8</span>
       <span class="meta">Architetture REST e SOAP</span>
     </div>
     <h1 class="slide-title">Allenamento guidato: status code, idempotenza e scelte</h1>
@@ -203,10 +204,39 @@
     </div>
   </section>
 
-  <!-- SLIDE 6: LABORATORIO -->
+  <!-- SLIDE 6: MINI-QUIZ FORMATIVO REST VS SOAP & IDEMPOTENZA -->
   <section class="slide" data-index="5" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T6 · Slide 6 di 7</span>
+      <span class="badge">T6 · Slide 6 di 8</span>
+      <span class="meta">Scaffolding d'Esame</span>
+    </div>
+    <h1 class="slide-title">Mini-Quiz d'Esame: REST+JSON, SOAP+XML e Idempotenza</h1>
+    <div class="two-col" data-widget="arch-quiz-t6" id="quizT6">
+      <div class="card">
+        <h2>🧠 Quesito <span class="pill core" data-role="q-counter">1 / 4</span></h2>
+        <p data-role="q-text" aria-live="polite">Per un micro-timeout di rete, la Console Java Swing invia 3 volte la stessa richiesta di aggiornamento soglia CO2 a 900 ppm. Quale verbo HTTP evita effetti collaterali?</p>
+        <div data-role="q-options">
+          <button type="button" class="quiz-opt">A) POST /api/soglie.php</button>
+          <button type="button" class="quiz-opt">B) PUT /api/soglie.php</button>
+          <button type="button" class="quiz-opt">C) GET /api/soglie.php?set=900</button>
+          <button type="button" class="quiz-opt">D) POST /api/aggiornaSoglia.php</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>💬 Scaffolding e argomentazione tecnica</h2>
+        <div class="quote-box" data-role="q-feedback" aria-live="polite">Clicca un'opzione a sinistra per verificare la risposta con spiegazione da Seconda Prova.</div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="prev-q">← Quesito prec.</button>
+          <button type="button" class="btn btn-primary" data-action="next-q">Quesito succ. →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: LABORATORIO -->
+  <section class="slide" data-index="6" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T6 · Slide 7 di 8</span>
       <span class="meta">Laboratorio di progettazione · 45 minuti</span>
     </div>
     <h1 class="slide-title">Laboratorio: redazione del contratto API.md</h1>
@@ -225,7 +255,7 @@
       <div class="card soft-card">
         <h2>📝 Struttura minima di API.md</h2>
         <ul>
-          <li><strong>Intestazione:</strong> URL base + header di autenticazione.</li>
+          <li><strong>Intestazione:</strong> URL base + header di autenticazione (modello in <code>codice/API.md</code>).</li>
           <li><strong>Tabella endpoint:</strong> Verbo · Percorso · Auth · Status.</li>
           <li><strong>Esempi payload:</strong> blocchi <code>```json</code> validati e coerenti con T2.</li>
           <li><strong>Git workflow:</strong> committa su branch <code>docs/api-spec</code> e apri PR!</li>
@@ -234,10 +264,10 @@
     </div>
   </section>
 
-  <!-- SLIDE 7: CHECKLIST FINALE -->
-  <section class="slide" data-index="6" data-slide-type="checklist">
+  <!-- SLIDE 8: CHECKLIST FINALE -->
+  <section class="slide" data-index="7" data-slide-type="checklist">
     <div class="slide-header">
-      <span class="badge">T6 · Slide 7 di 7</span>
+      <span class="badge">T6 · Slide 8 di 8</span>
       <span class="meta">Architetture REST e SOAP</span>
     </div>
     <h1 class="slide-title">Checklist di verifica finale</h1>
@@ -260,7 +290,7 @@
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
@@ -388,6 +418,106 @@
   }
 
   mountExerciseGenerator('exGenT6', buildExerciseT6);
+
+  (function mountArchQuizT6() {
+    const root = document.getElementById('quizT6');
+    if (!root) return;
+    const questions = [
+      {
+        text: 'Per un micro-timeout di rete, la Console Java Swing invia 3 volte la stessa richiesta di aggiornamento soglia CO2 a 900 ppm. Quale verbo HTTP evita effetti collaterali indesiderati?',
+        options: ['A) POST /api/soglie.php', 'B) PUT /api/soglie.php', 'C) GET /api/soglie.php?set=900', 'D) POST /api/aggiornaSoglia.php'],
+        correct: 1,
+        why: '✓ Esatto! <strong>PUT è idempotente</strong> (RFC 9110): impostare lo stato della soglia a 900 ppm 1 volta o 3 volte lascia il database esattamente nello stesso stato.',
+        hints: [
+          '💡 POST non è idempotente: è progettato per creare nuove risorse o accodare eventi, non per sostituire in modo ripetibile uno stato.',
+          null,
+          '💡 Gravissimo errore REST: GET deve essere sicuro (read-only) e non deve mai modificare dati sul server!',
+          '💡 Oltre a usare POST non idempotente, inserisce un verbo nell’URI (stile RPC) anziché identificare la risorsa.'
+        ]
+      },
+      {
+        text: 'Un consorzio interbancario richiede firma digitale XML-Signature dentro il messaggio stesso (anche attraverso più intermediari) e validazione formale tramite WSDL/XSD. Cosa scegli?',
+        options: ['A) REST + JSON su HTTPS', 'B) SOAP 1.2 + XML con WS-Security', 'C) HTTP Short Polling con CSV', 'D) WebSocket senza schema'],
+        correct: 1,
+        why: '✓ Perfetto! <strong>SOAP + XML</strong> offre contratto formale WSDL/XSD e sicurezza end-to-end a livello di busta XML (<strong>WS-Security</strong>).',
+        hints: [
+          '💡 HTTPS cifra il trasporto punto-punto, ma non fornisce nativamente busta XML-Signature multi-hop né contratto WSDL.',
+          null,
+          '💡 CSV su Short Polling non ha né schema formale XSD né standard di sicurezza enterprise.',
+          '💡 WebSocket è un trasporto real-time full-duplex, non uno standard di Web Service enterprise con WSDL.'
+        ]
+      },
+      {
+        text: 'Un client invia PUT /api/soglie.php con Bearer Token valido e JSON sintatticamente perfetto {"aula":"LAB-INFO-2","soglia_co2":120}, ma il range ammesso è 400..5000. Quale status restituisci?',
+        options: ['A) 200 OK con {"errore": true}', 'B) 400 Bad Request', 'C) 401 Unauthorized', 'D) 422 Unprocessable Entity'],
+        correct: 3,
+        why: '✓ Corretto! La sintassi JSON è valida e il token è autenticato, ma il valore viola i vincoli semantici di dominio: <strong>422 Unprocessable Entity</strong>.',
+        hints: [
+          '💡 Mai restituire 200 OK su un errore: i client HTTP e i test automatici interpreterebbero l’operazione come riuscita!',
+          '💡 400 Bad Request si usa quando il JSON è malformato o il body è illeggibile, non quando fallisce una regola di business.',
+          '💡 401 indica credenziali/token mancanti o non validi, ma qui il Bearer Token è valido.',
+          null
+        ]
+      },
+      {
+        text: 'Cosa significa che un’API REST in TPSIT è "Stateless"?',
+        options: [
+          'A) Il database MySQL viene svuotato a ogni richiesta',
+          'B) Il server non conserva sessioni client in RAM: ogni richiesta porta token e parametri necessari',
+          'C) L’API può rispondere solo con codice 200 OK',
+          'D) Il client deve riconnettersi al Wi-Fi a ogni chiamata'
+        ],
+        correct: 1,
+        why: '✓ Giustissimo! <strong>Stateless</strong> significa zero stato di sessione client sul server (`$_SESSION` assente): lo stato delle risorse vive nel DB, mentre ogni richiesta HTTP è autosufficiente.',
+        hints: [
+          '💡 Attenzione a non confondere lo stato di sessione con la persistenza dei dati: il database MySQL conserva regolarmente le risorse!',
+          null,
+          '💡 Al contrario, un’API REST usa tutta la semantica degli status code HTTP (200, 201, 400, 401, 404, 422...).',
+          '💡 Stateless riguarda il livello applicativo HTTP, non la connessione fisica Wi-Fi.'
+        ]
+      }
+    ];
+    let idx = 0;
+    const counterEl = root.querySelector('[data-role="q-counter"]');
+    const textEl = root.querySelector('[data-role="q-text"]');
+    const optsEl = root.querySelector('[data-role="q-options"]');
+    const fbEl = root.querySelector('[data-role="q-feedback"]');
+
+    function renderQ() {
+      const q = questions[idx];
+      counterEl.textContent = (idx + 1) + ' / ' + questions.length;
+      textEl.textContent = q.text;
+      optsEl.innerHTML = '';
+      q.options.forEach((label, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt';
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          if (i === q.correct) {
+            fbEl.className = 'ok-box';
+            fbEl.innerHTML = q.why;
+          } else {
+            fbEl.className = 'quote-box';
+            fbEl.innerHTML = q.hints[i] || '💡 Controlla la tabella dei verbi HTTP e del confronto REST vs SOAP.';
+          }
+        });
+        optsEl.appendChild(b);
+      });
+      fbEl.className = 'quote-box';
+      fbEl.innerHTML = 'Clicca un’opzione a sinistra per verificare la risposta con spiegazione da Seconda Prova.';
+    }
+
+    root.querySelector('[data-action="prev-q"]')?.addEventListener('click', () => {
+      idx = (idx - 1 + questions.length) % questions.length;
+      renderQ();
+    });
+    root.querySelector('[data-action="next-q"]')?.addEventListener('click', () => {
+      idx = (idx + 1) % questions.length;
+      renderQ();
+    });
+    renderQ();
+  })();
 </script>
 </body>
 </html>

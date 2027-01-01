@@ -69,8 +69,9 @@
           <li><button type="button" class="toc-link" onclick="show(2)">.gitignore sicuro e Conventional Commits</button></li>
           <li><button type="button" class="toc-link" onclick="show(3)">GitHub Flow: branch, Pull Request e Review</button></li>
           <li><button type="button" class="toc-link" onclick="show(4)">Risolvere un Merge Conflict senza panico</button></li>
-          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio in coppia a 3 livelli</button></li>
-          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Simulatore live: Merge Conflict &amp; Commit</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Laboratorio in coppia a 3 livelli</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
         </ol>
       </div>
     </div>
@@ -79,7 +80,7 @@
   <!-- SLIDE 2: PRIMA E DOPO -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T5 · Slide 2 di 7</span>
+      <span class="badge">T5 · Slide 2 di 8</span>
       <span class="meta">Git &amp; GitHub Workflow</span>
     </div>
     <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
@@ -106,7 +107,7 @@
   <!-- SLIDE 3: .GITIGNORE E CONVENTIONAL COMMITS -->
   <section class="slide" data-index="2" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T5 · Slide 3 di 7</span>
+      <span class="badge">T5 · Slide 3 di 8</span>
       <span class="meta">Igiene del Repository</span>
     </div>
     <h1 class="slide-title">.gitignore sicuro e Conventional Commits</h1>
@@ -137,7 +138,7 @@ codice/api-php/config.php
   <!-- SLIDE 4: GITHUB FLOW -->
   <section class="slide" data-index="3" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T5 · Slide 4 di 7</span>
+      <span class="badge">T5 · Slide 4 di 8</span>
       <span class="meta">Collaborazione in team</span>
     </div>
     <h1 class="slide-title">Il ciclo GitHub Flow in 5 passi</h1>
@@ -168,7 +169,7 @@ git push -u origin [branch: feat/filtro-aule]</code></pre>
   <!-- SLIDE 5: MERGE CONFLICTS -->
   <section class="slide" data-index="4" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T5 · Slide 5 di 7</span>
+      <span class="badge">T5 · Slide 5 di 8</span>
       <span class="meta">Gestione conflitti</span>
     </div>
     <h1 class="slide-title">Anatomia e risoluzione di un Merge Conflict</h1>
@@ -194,10 +195,47 @@ soglieCo2.put("LAB-INFO-2", 1000.0);
     </div>
   </section>
 
-  <!-- SLIDE 6: LABORATORIO -->
+  <!-- SLIDE 6: SIMULATORE INTERATTIVO MERGE CONFLICT + CONVENTIONAL COMMIT -->
   <section class="slide" data-index="5" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T5 · Slide 6 di 7</span>
+      <span class="badge">T5 · Slide 6 di 8</span>
+      <span class="meta">Palestra interattiva Git</span>
+    </div>
+    <h1 class="slide-title">Simulatore live: Merge Editor e Conventional Commits</h1>
+    <div class="two-col" data-widget="git-conflict-sim" id="gitSimT5">
+      <div class="card">
+        <h2>🔀 1. Risolvi il conflitto <span class="pill mandatory" data-role="conflict-idx">Caso 1 / 3</span></h2>
+        <p class="small-note" data-role="conflict-desc" aria-live="polite">Caricamento conflitto...</p>
+        <pre class="formula-box"><code data-role="conflict-code"></code></pre>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-sm" data-resolve="head">Accetta HEAD</button>
+          <button type="button" class="btn btn-sm" data-resolve="incoming">Accetta Incoming</button>
+          <button type="button" class="btn btn-sm" data-resolve="both">Combina Entrambe</button>
+          <button type="button" class="btn btn-sm btn-primary" data-action="next-conflict">Caso succ. →</button>
+        </div>
+        <div class="quote-box" data-role="conflict-fb" aria-live="polite">Scegli la risoluzione in base al requisito del team.</div>
+      </div>
+      <div class="card soft-card">
+        <h2>🏷️ 2. Valida un Conventional Commit</h2>
+        <p class="small-note">Scrivi un messaggio conforme (es. <code>feat(ws): sincronizza soglie al boot</code>) e premi Verifica.</p>
+        <div class="ex-check-row">
+          <input type="text" class="ex-input" data-role="commit-input" placeholder="tipo(scope): descrizione breve..." aria-label="Messaggio Conventional Commit" />
+          <button type="button" class="btn btn-primary" data-action="check-commit">✓ Verifica</button>
+        </div>
+        <div class="quote-box" data-role="commit-fb" aria-live="polite">Tipi ammessi: <code>feat</code>, <code>fix</code>, <code>docs</code>, <code>refactor</code>, <code>test</code>, <code>chore</code>.</div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-sm" data-sample="feat(api): aggiungi filtro aula su letture.php">Esempio feat</button>
+          <button type="button" class="btn btn-sm" data-sample="fix(swing): aggiorna JTable dentro invokeLater">Esempio fix</button>
+          <button type="button" class="btn btn-sm" data-sample="roba sistemata">Esempio errato</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: LABORATORIO -->
+  <section class="slide" data-index="6" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T5 · Slide 7 di 8</span>
       <span class="meta">Laboratorio in coppia · 110 minuti</span>
     </div>
     <h1 class="slide-title">Laboratorio d'aula a 3 livelli</h1>
@@ -224,10 +262,10 @@ soglieCo2.put("LAB-INFO-2", 1000.0);
     </div>
   </section>
 
-  <!-- SLIDE 7: CHECKLIST FINALE -->
-  <section class="slide" data-index="6" data-slide-type="checklist">
+  <!-- SLIDE 8: CHECKLIST FINALE -->
+  <section class="slide" data-index="7" data-slide-type="checklist">
     <div class="slide-header">
-      <span class="badge">T5 · Slide 7 di 7</span>
+      <span class="badge">T5 · Slide 8 di 8</span>
       <span class="meta">Git &amp; GitHub Workflow</span>
     </div>
     <h1 class="slide-title">Checklist di verifica finale</h1>
@@ -250,7 +288,7 @@ soglieCo2.put("LAB-INFO-2", 1000.0);
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
@@ -264,5 +302,122 @@ soglieCo2.put("LAB-INFO-2", 1000.0);
 </footer>
 
 <script src="../assets/course-common.js"></script>
+<script>
+  (function mountGitSimulatorT5() {
+    const root = document.getElementById('gitSimT5');
+    if (!root) return;
+    const conflicts = [
+      {
+        desc: 'Requisito: su main è stata aggiunta LAB-RETI, mentre sul tuo branch è stata aggiunta AULA-MAGNA. Non perdere nessuna aula!',
+        raw: '<<<<<<< HEAD (main)\nsoglieCo2.put("LAB-RETI", 1000.0);\n=======\nsoglieCo2.put("AULA-MAGNA", 1200.0);\n>>>>>>> feat/aula-magna',
+        resolved: {
+          head: 'soglieCo2.put("LAB-RETI", 1000.0);',
+          incoming: 'soglieCo2.put("AULA-MAGNA", 1200.0);',
+          both: 'soglieCo2.put("LAB-RETI", 1000.0);\nsoglieCo2.put("AULA-MAGNA", 1200.0);'
+        },
+        best: 'both',
+        why: '✓ Perfetto! Entrambe le aule sono nuove: combinandole e rimuovendo i marcatori <<< === >>> mantieni intatto il lavoro di tutto il team.'
+      },
+      {
+        desc: 'Requisito: il bug su EDT in Swing è stato corretto sul branch fix/swing-edt; la riga su HEAD chiamava ancora setText() fuori dall’EDT.',
+        raw: '<<<<<<< HEAD\nlblStato.setText("Connesso");\n=======\nSwingUtilities.invokeLater(() -> lblStato.setText("Connesso"));\n>>>>>>> fix/swing-edt',
+        resolved: {
+          head: 'lblStato.setText("Connesso");',
+          incoming: 'SwingUtilities.invokeLater(() -> lblStato.setText("Connesso"));',
+          both: 'lblStato.setText("Connesso");\nSwingUtilities.invokeLater(() -> lblStato.setText("Connesso"));'
+        },
+        best: 'incoming',
+        why: '✓ Esatto! Accettando Incoming sostituisci la chiamata non thread-safe con la versione protetta da SwingUtilities.invokeLater().'
+      },
+      {
+        desc: 'Requisito: in .gitignore su HEAD c’è config.php protetto; un compagno su feat/test ha cancellato per errore la riga sostituendola con un commento vuoto.',
+        raw: '<<<<<<< HEAD\ncodice/api-php/config.php\n=======\n# TODO verificare ignore\n>>>>>>> feat/test',
+        resolved: {
+          head: 'codice/api-php/config.php',
+          incoming: '# TODO verificare ignore',
+          both: 'codice/api-php/config.php\n# TODO verificare ignore'
+        },
+        best: 'head',
+        why: '✓ Ottima scelta di sicurezza! Mantieni HEAD così config.php resta protetto e non rischi di pubblicare credenziali DB su GitHub.'
+      }
+    ];
+    let cIdx = 0;
+    const idxEl = root.querySelector('[data-role="conflict-idx"]');
+    const descEl = root.querySelector('[data-role="conflict-desc"]');
+    const codeEl = root.querySelector('[data-role="conflict-code"]');
+    const fbEl = root.querySelector('[data-role="conflict-fb"]');
+
+    function renderConflict() {
+      const c = conflicts[cIdx];
+      idxEl.textContent = 'Caso ' + (cIdx + 1) + ' / ' + conflicts.length;
+      descEl.textContent = c.desc;
+      codeEl.textContent = c.raw;
+      fbEl.className = 'quote-box';
+      fbEl.textContent = 'Premi un pulsante per simulare il Merge Editor e vedere il file risultante.';
+    }
+
+    root.querySelectorAll('[data-resolve]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.resolve;
+        const c = conflicts[cIdx];
+        codeEl.textContent = c.resolved[mode];
+        if (mode === c.best) {
+          fbEl.className = 'ok-box';
+          fbEl.textContent = c.why;
+        } else {
+          fbEl.className = 'quote-box';
+          fbEl.textContent = '💡 Rileggi il requisito sopra: con questa scelta perderesti una modifica utile o manterresti codice difettoso. Riprova!';
+        }
+      });
+    });
+
+    root.querySelector('[data-action="next-conflict"]')?.addEventListener('click', () => {
+      cIdx = (cIdx + 1) % conflicts.length;
+      renderConflict();
+    });
+
+    const inputEl = root.querySelector('[data-role="commit-input"]');
+    const commitFb = root.querySelector('[data-role="commit-fb"]');
+    const re = /^(feat|fix|docs|refactor|test|chore)(\([a-z0-9_-]+\))?:\s+(.+)$/i;
+
+    function validateCommit() {
+      const msg = (inputEl.value || '').trim();
+      if (!msg) {
+        commitFb.className = 'quote-box';
+        commitFb.innerHTML = 'Scrivi un messaggio di commit prima di verificare.';
+        return;
+      }
+      const m = msg.match(re);
+      if (!m) {
+        commitFb.className = 'quote-box';
+        commitFb.innerHTML = '⚠️ Formato non conforme. Usa <code>tipo: descrizione</code> o <code>tipo(scope): descrizione</code> (es. <code>fix(api): valida range CO2</code>).';
+        return;
+      }
+      const desc = m[3];
+      if (desc.length < 8 || /^(roba|varie|update|test|ok)$/i.test(desc)) {
+        commitFb.className = 'quote-box';
+        commitFb.innerHTML = '💡 Prefisso valido, ma la descrizione è troppo vaga: spiega in modo sintetico <strong>cosa</strong> cambia.';
+        return;
+      }
+      if (msg.length > 72) {
+        commitFb.className = 'quote-box';
+        commitFb.innerHTML = '💡 Sintassi valida, ma supera i 72 caratteri consigliati (' + msg.length + '): accorcia la prima riga.';
+        return;
+      }
+      commitFb.className = 'ok-box';
+      commitFb.innerHTML = '✓ <strong>Conventional Commit perfetto!</strong> Tipo: <code>' + m[1].toLowerCase() + '</code>' + (m[2] ? ' · Scope: <code>' + m[2] + '</code>' : '') + ' · Lunghezza: ' + msg.length + '/72.';
+    }
+
+    root.querySelector('[data-action="check-commit"]')?.addEventListener('click', validateCommit);
+    root.querySelectorAll('[data-sample]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        inputEl.value = btn.dataset.sample;
+        validateCommit();
+      });
+    });
+
+    renderConflict();
+  })();
+</script>
 </body>
 </html>

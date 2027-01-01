@@ -69,7 +69,8 @@
           <li><button type="button" class="toc-link" onclick="show(2)">Pesi e griglia oggettiva (100 punti)</button></li>
           <li><button type="button" class="toc-link" onclick="show(3)">Simulazione Palestra: Parti A, B, C e D</button></li>
           <li><button type="button" class="toc-link" onclick="show(4)">Allenamento graduato per fascia di voto</button></li>
-          <li><button type="button" class="toc-link" onclick="show(5)">Checklist pre-consegna</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Timer 120 min e Calcolatore Voto live</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Checklist pre-consegna</button></li>
         </ol>
       </div>
     </div>
@@ -78,7 +79,7 @@
   <!-- SLIDE 2: PRIMA E DOPO -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T9 · Slide 2 di 6</span>
+      <span class="badge">T9 · Slide 2 di 7</span>
       <span class="meta">Metodo in verifica</span>
     </div>
     <h1 class="slide-title">Gestire i 120 minuti: PRIMA e DOPO</h1>
@@ -106,7 +107,7 @@
   <!-- SLIDE 3: GRIGLIA 100 PUNTI -->
   <section class="slide" data-index="2" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T9 · Slide 3 di 6</span>
+      <span class="badge">T9 · Slide 3 di 7</span>
       <span class="meta">Trasparenza valutativa</span>
     </div>
     <h1 class="slide-title">Pesi della verifica e criteri di correzione</h1>
@@ -124,12 +125,12 @@
         </table>
       </div>
       <div class="card soft-card">
-        <h2>🎯 Scala di conversione</h2>
+        <h2>🎯 Scala di conversione ufficiale</h2>
         <ul>
-          <li><strong>60 / 100 = 6:</strong> Parte A base + Parte B base + Parte D.</li>
-          <li><strong>70 / 100 = 7:</strong> A e B complete con gestione errori.</li>
-          <li><strong>80 / 100 = 8:</strong> Integrazione pulita anche su Parte C.</li>
-          <li><strong>96–100 / 100 = 10:</strong> Codice robusto, sicuro e lessico impeccabile.</li>
+          <li><strong>&lt;45 = 4</strong> · <strong>45–54 = 5</strong> · <strong>55–59 = 5.5</strong></li>
+          <li><strong>60–67 = 6</strong> (sufficienza) · <strong>68–75 = 7</strong></li>
+          <li><strong>76–83 = 8</strong> · <strong>84–91 = 9</strong></li>
+          <li><strong>92–95 = 9.5</strong> · <strong>96–100 = 10</strong></li>
         </ul>
       </div>
     </div>
@@ -138,7 +139,7 @@
   <!-- SLIDE 4: PALESTRA PUBBLICA -->
   <section class="slide" data-index="3" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T9 · Slide 4 di 6</span>
+      <span class="badge">T9 · Slide 4 di 7</span>
       <span class="meta">codice/verifica-t9-palestra/</span>
     </div>
     <h1 class="slide-title">Traccia Palestra Pubblica (allenamento)</h1>
@@ -164,7 +165,7 @@
   <!-- SLIDE 5: PERCORSO ALLENAMENTO -->
   <section class="slide" data-index="4" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T9 · Slide 5 di 6</span>
+      <span class="badge">T9 · Slide 5 di 7</span>
       <span class="meta">Autovalutazione guidata</span>
     </div>
     <h1 class="slide-title">Allenamento graduato in 3 livelli</h1>
@@ -189,10 +190,53 @@ javac -cp "codice/ws-java/lib/gson-2.11.0.jar" codice/verifica-t9-palestra/Pales
     </div>
   </section>
 
-  <!-- SLIDE 6: CHECKLIST FINALE -->
-  <section class="slide" data-index="5" data-slide-type="checklist">
+  <!-- SLIDE 6: TIMER 120 MINUTI & CALCOLATORE PUNTEGGIO -> VOTO -->
+  <section class="slide" data-index="5" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T9 · Slide 6 di 6</span>
+      <span class="badge">T9 · Slide 6 di 7</span>
+      <span class="meta">Strumento d'aula LIM</span>
+    </div>
+    <h1 class="slide-title">Timer Prova (120 min) e Simulatore Punteggio → Voto</h1>
+    <div class="two-col" data-widget="exam-timer-calc" id="examToolT9">
+      <div class="card">
+        <h2>⏱️ Timer Verifica <span class="live-badge"><span class="live-dot"></span>LIM</span></h2>
+        <div class="formula-box" data-role="timer-display" aria-live="polite">120:00</div>
+        <div class="quote-box" data-role="phase-box" aria-live="polite"><strong>Checkpoint attivo (0–40 min):</strong> Parte A — API REST PHP + 3 test <code>curl</code> (<code>200/404/401</code>).</div>
+        <div class="widget-actions">
+          <button type="button" class="btn btn-primary" data-action="timer-start">▶ Avvia</button>
+          <button type="button" class="btn" data-action="timer-pause">⏸ Pausa</button>
+          <button type="button" class="btn" data-action="timer-reset">↺ Reset 120m</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧮 Calcolatore live Punteggio → Voto</h2>
+        <div class="prompt-fields">
+          <div class="prompt-field">
+            <label for="t9pA">Parte A · REST PHP (max 35)</label>
+            <input id="t9pA" type="number" min="0" max="35" value="24" data-part="35" />
+          </div>
+          <div class="prompt-field">
+            <label for="t9pB">Parte B · Swing EDT (max 30)</label>
+            <input id="t9pB" type="number" min="0" max="30" value="20" data-part="30" />
+          </div>
+          <div class="prompt-field">
+            <label for="t9pC">Parte C · WebSocket (max 20)</label>
+            <input id="t9pC" type="number" min="0" max="20" value="12" data-part="20" />
+          </div>
+          <div class="prompt-field">
+            <label for="t9pD">Parte D · Quesiti Esame (max 15)</label>
+            <input id="t9pD" type="number" min="0" max="15" value="10" data-part="15" />
+          </div>
+        </div>
+        <div class="ok-box" data-role="grade-output" aria-live="polite">Totale: <strong>66 / 100</strong> → Voto in decimi: <strong>6</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CHECKLIST FINALE -->
+  <section class="slide" data-index="6" data-slide-type="checklist">
+    <div class="slide-header">
+      <span class="badge">T9 · Slide 7 di 7</span>
       <span class="meta">Palestra Verifica Intermedia</span>
     </div>
     <h1 class="slide-title">Checklist pre-consegna</h1>
@@ -215,7 +259,7 @@ javac -cp "codice/ws-java/lib/gson-2.11.0.jar" codice/verifica-t9-palestra/Pales
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 6</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
@@ -229,5 +273,84 @@ javac -cp "codice/ws-java/lib/gson-2.11.0.jar" codice/verifica-t9-palestra/Pales
 </footer>
 
 <script src="../assets/course-common.js"></script>
+<script>
+  (function mountExamToolT9() {
+    const root = document.getElementById('examToolT9');
+    if (!root) return;
+    const totalSec = 120 * 60;
+    let remSec = totalSec;
+    let timerId = null;
+    const disp = root.querySelector('[data-role="timer-display"]');
+    const phaseBox = root.querySelector('[data-role="phase-box"]');
+
+    function renderTimer() {
+      const m = Math.floor(remSec / 60);
+      const s = remSec % 60;
+      disp.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      const elapsedMin = (totalSec - remSec) / 60;
+      if (remSec === 0) {
+        phaseBox.innerHTML = '<strong>⏰ Tempo scaduto (120 min):</strong> salva i file, verifica la compilazione e consegna.';
+      } else if (elapsedMin < 40) {
+        phaseBox.innerHTML = '<strong>Checkpoint 1 (0–40 min):</strong> Parte A — API REST PHP + 3 test <code>curl</code> (<code>200/404/401</code>).';
+      } else if (elapsedMin < 75) {
+        phaseBox.innerHTML = '<strong>Checkpoint 2 (40–75 min):</strong> Parte B — Client Java Swing <code>HttpClient.sendAsync()</code> + EDT.';
+      } else if (elapsedMin < 100) {
+        phaseBox.innerHTML = '<strong>Checkpoint 3 (75–100 min):</strong> Parte C — Regola broadcast WebSocket su server Java.';
+      } else {
+        phaseBox.innerHTML = '<strong>Checkpoint 4 (100–120 min):</strong> Parte D — 2 quesiti d’Esame + ricompilazione finale.';
+      }
+    }
+
+    root.querySelector('[data-action="timer-start"]')?.addEventListener('click', () => {
+      if (timerId !== null) return;
+      timerId = setInterval(() => {
+        if (remSec > 0) { remSec--; renderTimer(); }
+        else { clearInterval(timerId); timerId = null; }
+      }, 1000);
+    });
+    root.querySelector('[data-action="timer-pause"]')?.addEventListener('click', () => {
+      if (timerId !== null) { clearInterval(timerId); timerId = null; }
+    });
+    root.querySelector('[data-action="timer-reset"]')?.addEventListener('click', () => {
+      if (timerId !== null) { clearInterval(timerId); timerId = null; }
+      remSec = totalSec;
+      renderTimer();
+    });
+
+    const inputs = root.querySelectorAll('input[data-part]');
+    const out = root.querySelector('[data-role="grade-output"]');
+
+    function scoreToGrade(pt) {
+      if (pt < 45) return '4';
+      if (pt <= 54) return '5';
+      if (pt <= 59) return '5.5';
+      if (pt <= 67) return '6';
+      if (pt <= 75) return '7';
+      if (pt <= 83) return '8';
+      if (pt <= 91) return '9';
+      if (pt <= 95) return '9.5';
+      return '10';
+    }
+
+    function recalc() {
+      let sum = 0;
+      inputs.forEach(inp => {
+        const max = Number(inp.dataset.part);
+        let v = Number(inp.value);
+        if (Number.isNaN(v) || v < 0) v = 0;
+        if (v > max) { v = max; inp.value = String(max); }
+        sum += v;
+      });
+      sum = Math.round(sum * 10) / 10;
+      const voto = scoreToGrade(sum);
+      out.className = sum >= 60 ? 'ok-box' : 'quote-box';
+      out.innerHTML = 'Totale: <strong>' + sum + ' / 100</strong> → Voto in decimi: <strong>' + voto + '</strong>' + (sum >= 60 ? ' (Prova superata ✓)' : ' (Sotto la soglia 60/100)');
+    }
+
+    inputs.forEach(inp => inp.addEventListener('input', recalc));
+    renderTimer();
+    recalc();
+  })();
+</script>
 </body>
 </html>

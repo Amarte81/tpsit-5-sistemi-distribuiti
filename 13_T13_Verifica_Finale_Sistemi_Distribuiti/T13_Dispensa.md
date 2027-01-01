@@ -38,7 +38,7 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva, zero do
 | **Sezione 3 — DevOps, Git Flow & Containerizzazione** | **20 pt** | Lettura/diagnosi di un `docker-compose.yml` (rete interna `db` vs `localhost`, `ports`, `volumes`, `.env`), di un `.github/workflows/ci.yml` e gestione di un conflitto/PR Git. | Padronanza di Container vs VM, persistenza dati, CI automatica e igiene `.gitignore`. |
 | **Sezione 4 — Sintesi Orale / Esame (Scelta critica)** | **15 pt** | Domanda aperta di raccordo multidisciplinare (TPSIT + Sistemi e Reti + Educazione Civica: `HTTPS`/`WSS`, Reverse Proxy, IaaS/PaaS/SaaS, responsabilità IA). | Proprietà lessicale, sintesi, collegamenti corretti e argomentati. |
 
-**Scala di conversione:** `60/100 = 6` · `70/100 = 7` · `80/100 = 8` · `90/100 = 9` · `96–100/100 = 10`.
+**Scala di conversione trasparente:** `<45 = 4` · `45–54 = 5` · `55–59 = 5.5` · `60–67 = 6` · `68–75 = 7` · `76–83 = 8` · `84–91 = 9` · `92–95 = 9.5` · `96–100 = 10`. Nelle slide LIM (`T13_LIM.html`) sono integrati il **Timer Countdown da 120 minuti con fasi checkpoint** e il **Calcolatore live Punteggio → Voto**.
 
 ### 📊 Perché questo metodo funziona (Evidenze e riferimenti)
 - **Coerenza con il modello di Seconda Prova ITIS Informatica:** integrare analisi progettuale, frammenti di codice critico e motivazione delle scelte rispecchia fedelmente i quadri di riferimento ministeriali ([MIM — Quadri di riferimento Seconda Prova](https://www.mim.gov.it/)).

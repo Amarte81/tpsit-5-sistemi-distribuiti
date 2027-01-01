@@ -42,7 +42,7 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva, zero do
 | **Parte C — Evento WebSocket Java** | **20 pt** | Parsing JSON su `SmartCampusWsServer`, controllo soglia, broadcast thread-safe di allarme con `report_md`. | Nessun crash su JSON malformato o client disconnesso, contratto JSON rispettato. |
 | **Parte D — 2 Quesiti Architetturali (Esame)** | **15 pt** | (1) Perché WebSocket vs Socket TCP raw + handshake `101`; (2) Confronto `REST+JSON` vs `SOAP+XML`. | Lessico tecnico preciso, sintesi chiara, esempi pertinenti. |
 
-**Scala di conversione trasparente:** `60/100 = 6` · `70/100 = 7` · `80/100 = 8` · `90/100 = 9` · `96–100/100 = 10`.
+**Scala di conversione trasparente:** `<45 = 4` · `45–54 = 5` · `55–59 = 5.5` · `60–67 = 6` · `68–75 = 7` · `76–83 = 8` · `84–91 = 9` · `92–95 = 9.5` · `96–100 = 10`. Nelle slide LIM (`T9_LIM.html`) sono integrati il **Timer Countdown da 120 minuti con fasi checkpoint** e il **Calcolatore live Punteggio → Voto**.
 
 ### 📊 Perché questo metodo funziona (Evidenze e riferimenti)
 - **Valutazione autentica e trasparenza dei criteri:** esplicitare in anticipo rubriche, pesi e simulazioni aumenta l'autoregolazione e riduce l'ansia da prestazione senza abbassare il rigore tecnico ([MIM — Linee guida Istituti Tecnici, Indirizzo Informatica e Telecomunicazioni](https://www.mim.gov.it/)).

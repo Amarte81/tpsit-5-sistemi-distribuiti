@@ -12,7 +12,11 @@
       <h1>Smart Campus · Dashboard Web</h1>
       <p class="subtitle">Client Web interoperabile: WebSocket Java (live) + Micro-API REST PHP (storico e soglie)</p>
     </div>
-    <span id="wsBadge" class="badge badge-off">WebSocket: Disconnesso</span>
+    <div class="topbar-actions">
+      <a class="back-link" href="../../index.html">🏠 Torna al Corso</a>
+      <button id="btnToggleDemo" type="button" class="demo-btn" aria-pressed="false">🧪 Avvia Demo Offline (LIM)</button>
+      <span id="wsBadge" class="badge badge-off">WebSocket: Disconnesso</span>
+    </div>
   </header>
 
   <main class="grid">
@@ -37,7 +41,7 @@
       </div>
 
       <div id="alertBanner" class="banner banner-ok" aria-live="polite">
-        In attesa di eventi telemetrici dal server WebSocket...
+        In attesa di eventi telemetrici dal server WebSocket (oppure premi "Avvia Demo Offline")...
       </div>
 
       <h3>Feed eventi live (JSON + report Markdown sicuro)</h3>
@@ -46,7 +50,7 @@
 
     <!-- Colonna 2: Storico & Soglie REST PHP -->
     <section class="panel">
-      <h2>2. Storico & Soglie (REST PHP su XAMPP)</h2>
+      <h2>2. Storico &amp; Soglie (REST PHP su XAMPP)</h2>
       <div class="row">
         <input id="apiUrl" type="text" value="http://localhost/smart-campus/api" aria-label="URL base REST API" />
         <button id="btnLoadHistory" type="button" class="primary">Carica Storico (GET)</button>
@@ -62,7 +66,7 @@
         <input id="sogliaVal" type="number" min="400" max="5000" value="950" aria-label="Nuova soglia CO2" />
         <button id="btnSaveSoglia" type="button">Aggiorna (PUT)</button>
       </div>
-      <p id="restStatus" class="status-line">Premi "Carica Storico" dopo aver avviato XAMPP.</p>
+      <p id="restStatus" class="status-line">Premi "Carica Storico" con XAMPP attivo, oppure usa "Avvia Demo Offline" su GitHub Pages.</p>
 
       <div class="table-wrap">
         <table>

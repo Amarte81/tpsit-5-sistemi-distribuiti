@@ -55,6 +55,8 @@ tpsit-5-sistemi-distribuiti/
 │   └── course-common.js
 ├── codice/
 │   ├── README.md
+│   ├── API.md
+│   ├── installa_su_xampp.bat
 │   ├── db/smart_campus.sql
 │   ├── api-php/ (config.example.php, common.php, aule.php, letture.php, soglie.php)
 │   ├── ws-java/ (HandshakeDemoServer.java, MiniWebSocketServer.java, SmartCampusWsServer.java, SensoreSimulatore.java, lib/gson-2.11.0.jar, *.bat)
@@ -63,7 +65,7 @@ tpsit-5-sistemi-distribuiti/
 │   ├── ai-audit-sfida/ (README.md, endpoint_audit_buggy.php, ModuloAuditBuggy.java, AI_REVIEW_LOG.template.md)
 │   ├── verifica-t9-palestra/ (README.md, palestra_aule_starter.php, PalestraSwingStarter.java)
 │   ├── docker/ (Dockerfile.ws-java, Dockerfile.api-php, docker-compose.yml, .env.example, README.md)
-│   └── tests/ (sample_telemetria.json, smoke_test.ps1, smoke_test.sh, WsEndToEndTest.java)
+│   └── tests/ (sample_telemetria.json, smoke_test.ps1, smoke_test.sh, WsEndToEndTest.java, ci_validate_and_rest_test.py)
 ├── index.html
 ├── README.md
 ├── STRUTTURA_PROGETTO.md

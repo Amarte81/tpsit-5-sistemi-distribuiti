@@ -18,6 +18,29 @@ body {
 }
 .topbar h1 { margin: 0; font-size: 1.35rem; }
 .subtitle { margin: 0.2rem 0 0; font-size: 0.9rem; color: #cbd5e1; }
+.topbar-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.back-link {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #475569;
+  border-radius: 8px;
+}
+.back-link:hover { background: #1e293b; }
+.demo-btn {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.demo-btn.active {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
 .badge {
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
@@ -25,6 +48,7 @@ body {
   font-size: 0.85rem;
 }
 .badge-on { background: #10b981; color: #052e16; }
+.badge-demo { background: #f59e0b; color: #451a03; }
 .badge-off { background: #475569; color: #f8fafc; }
 .grid {
   display: grid;

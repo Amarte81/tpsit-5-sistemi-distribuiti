@@ -69,8 +69,9 @@
           <li><button type="button" class="toc-link" onclick="show(2)">Matrice decisionale dei 4 protocolli</button></li>
           <li><button type="button" class="toc-link" onclick="show(3)">Pillola IoT: MQTT Broker, Topic e QoS</button></li>
           <li><button type="button" class="toc-link" onclick="show(4)">Allenamento guidato: calcoli e scelte</button></li>
-          <li><button type="button" class="toc-link" onclick="show(5)">Laboratorio d'aula e ponte verso REST</button></li>
-          <li><button type="button" class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+          <li><button type="button" class="toc-link" onclick="show(5)">Mini-Quiz formativo: scegli il protocollo</button></li>
+          <li><button type="button" class="toc-link" onclick="show(6)">Laboratorio d'aula e ponte verso REST</button></li>
+          <li><button type="button" class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
         </ol>
       </div>
     </div>
@@ -79,7 +80,7 @@
   <!-- SLIDE 2: PRIMA E DOPO -->
   <section class="slide" data-index="1" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T4 · Slide 2 di 7</span>
+      <span class="badge">T4 · Slide 2 di 8</span>
       <span class="meta">Architetture Real-Time</span>
     </div>
     <h1 class="slide-title">Confronto pratico: PRIMA e DOPO</h1>
@@ -106,7 +107,7 @@
   <!-- SLIDE 3: MATRICE DECISIONALE -->
   <section class="slide" data-index="2" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T4 · Slide 3 di 7</span>
+      <span class="badge">T4 · Slide 3 di 8</span>
       <span class="meta">Architetture Real-Time</span>
     </div>
     <h1 class="slide-title">Matrice decisionale dei protocolli Real-Time</h1>
@@ -138,7 +139,7 @@
   <!-- SLIDE 4: PILLOLA MQTT -->
   <section class="slide" data-index="3" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T4 · Slide 4 di 7</span>
+      <span class="badge">T4 · Slide 4 di 8</span>
       <span class="meta">IoT e Microservizi</span>
     </div>
     <h1 class="slide-title">Come funziona MQTT in uno Smart Campus reale</h1>
@@ -167,7 +168,7 @@
   <!-- SLIDE 5: GENERATORE PARAMETRICO -->
   <section class="slide" data-index="4" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T4 · Slide 5 di 7</span>
+      <span class="badge">T4 · Slide 5 di 8</span>
       <span class="meta">Architetture Real-Time</span>
     </div>
     <h1 class="slide-title">Allenamento guidato: carico Polling, scelte e Topic MQTT</h1>
@@ -204,10 +205,39 @@
     </div>
   </section>
 
-  <!-- SLIDE 6: LABORATORIO -->
+  <!-- SLIDE 6: MINI-QUIZ FORMATIVO PROTOCOLLI -->
   <section class="slide" data-index="5" data-slide-type="content">
     <div class="slide-header">
-      <span class="badge">T4 · Slide 6 di 7</span>
+      <span class="badge">T4 · Slide 6 di 8</span>
+      <span class="meta">Scaffolding d'aula</span>
+    </div>
+    <h1 class="slide-title">Mini-Quiz formativo: quale protocollo scegli all'Esame?</h1>
+    <div class="two-col" data-widget="protocol-quiz-t4" id="quizT4">
+      <div class="card">
+        <h2>🧠 Scenario <span class="pill core" data-role="q-counter">1 / 4</span></h2>
+        <p data-role="q-text" aria-live="polite">Caricamento scenario...</p>
+        <div data-role="q-options">
+          <button type="button" class="quiz-opt" data-choice="0">A) Short Polling HTTP</button>
+          <button type="button" class="quiz-opt" data-choice="1">B) Server-Sent Events (SSE)</button>
+          <button type="button" class="quiz-opt" data-choice="2">C) WebSocket (RFC 6455)</button>
+          <button type="button" class="quiz-opt" data-choice="3">D) MQTT Publish/Subscribe</button>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>💬 Feedback mirato e motivazione</h2>
+        <div class="quote-box" data-role="q-feedback" aria-live="polite">Seleziona un'opzione a sinistra: se sbagli riceverai un indizio ragionato senza penalità.</div>
+        <div class="widget-actions">
+          <button type="button" class="btn" data-action="prev-q">← Scenario prec.</button>
+          <button type="button" class="btn btn-primary" data-action="next-q">Scenario succ. →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: LABORATORIO -->
+  <section class="slide" data-index="6" data-slide-type="content">
+    <div class="slide-header">
+      <span class="badge">T4 · Slide 7 di 8</span>
       <span class="meta">Laboratorio architetturale · 30 minuti</span>
     </div>
     <h1 class="slide-title">Attività d'aula a 3 livelli</h1>
@@ -234,10 +264,10 @@
     </div>
   </section>
 
-  <!-- SLIDE 7: CHECKLIST FINALE -->
-  <section class="slide" data-index="6" data-slide-type="checklist">
+  <!-- SLIDE 8: CHECKLIST FINALE -->
+  <section class="slide" data-index="7" data-slide-type="checklist">
     <div class="slide-header">
-      <span class="badge">T4 · Slide 7 di 7</span>
+      <span class="badge">T4 · Slide 8 di 8</span>
       <span class="meta">Architetture Real-Time</span>
     </div>
     <h1 class="slide-title">Checklist di verifica finale</h1>
@@ -260,7 +290,7 @@
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
@@ -373,6 +403,93 @@
   }
 
   mountExerciseGenerator('exGenT4', buildExerciseT4);
+
+  (function mountProtocolQuizT4() {
+    const root = document.getElementById('quizT4');
+    if (!root) return;
+    const questions = [
+      {
+        text: '120 sensori ESP32 alimentati a batteria nei corridoi inviano temperatura ogni 10s e allarmi fumo garantiti su Wi-Fi soggetto a micro-cadute.',
+        correct: 3,
+        why: '✓ Esatto! <strong>MQTT Pub/Sub</strong> usa header minimi da 2 byte, disaccoppia i sensori tramite Broker e offre QoS 0 (temperatura) e QoS 1 (allarmi).',
+        hints: [
+          '💡 Short Polling obbligherebbe ogni ESP32 ad aprire connessioni HTTP continue scaricando subito la batteria.',
+          '💡 SSE è pensato per flusso Server → Browser, mentre qui sono i sensori a pubblicare dati verso il sistema.',
+          '💡 WebSocket è ottimo verso browser/desktop, ma su 120 microcontrollori a batteria MQTT offre Broker Pub/Sub e QoS nativi.'
+        ]
+      },
+      {
+        text: 'La Console Operatore Smart Campus (Browser + Java Swing) riceve allarmi CO2 in tempo reale e invia sullo stesso canale comandi interattivi ISCRIVI e AGGIORNA_SOGLIA.',
+        correct: 2,
+        why: '✓ Perfetto! <strong>WebSocket (RFC 6455)</strong> mantiene un singolo canale TCP full-duplex bidirezionale compatibile con Browser e JDK 11+.',
+        hints: [
+          '💡 Con Short Polling avresti latenza e migliaia di richieste HTTP inutili a vuoto.',
+          '💡 Attenzione alla direzione: SSE è solo Server → Client, quindi non permette di inviare comandi sullo stesso canale.',
+          null,
+          '💡 MQTT richiede un Broker esterno o MQTT-over-WS nel browser; per dialogo diretto 1:1 Client ↔ Server Java, WebSocket nativo è la scelta più snella.'
+        ]
+      },
+      {
+        text: 'Un tabellone web all’ingresso dell’istituto deve solo ricevere dal server gli avvisi ufficiali della presidenza in sola lettura, con riconnessione automatica HTTP.',
+        correct: 1,
+        why: '✓ Corretto! <strong>SSE (EventSource)</strong> è ideale per flussi unidirezionali Server → Browser su HTTP standard, con auto-reconnect integrato.',
+        hints: [
+          '💡 Short Polling spreca richieste ogni pochi secondi anche quando non esce alcuna circolare per ore.',
+          null,
+          '💡 WebSocket funzionerebbe, ma qui il tabellone non invia mai messaggi al server: SSE è più semplice e resta su HTTP puro.',
+          '💡 MQTT è nato per telemetria IoT tramite Broker, non per un semplice feed testuale unidirezionale nel browser.'
+        ]
+      },
+      {
+        text: 'Un widget meteo nella bacheca scolastica aggiorna le previsioni della giornata una sola volta ogni 30 minuti interrogando un endpoint pubblico.',
+        correct: 0,
+        why: '✓ Giusto! Con aggiornamenti rari (ogni 30 min), un semplice <strong>GET HTTP periodico (Short Polling)</strong> evita di tenere socket aperte inutilmente.',
+        hints: [
+          null,
+          '💡 Tenere aperta una connessione SSE permanente per 1 solo dato ogni 30 minuti occupa risorse server senza vantaggio.',
+          '💡 Un canale WebSocket full-duplex permanente è sovradimensionato per una lettura ogni mezz’ora.',
+          '💡 Introdurre un Broker MQTT per un meteo letto due volte all’ora viola il principio di semplicità architetturale.'
+        ]
+      }
+    ];
+    let idx = 0;
+    const counterEl = root.querySelector('[data-role="q-counter"]');
+    const textEl = root.querySelector('[data-role="q-text"]');
+    const fbEl = root.querySelector('[data-role="q-feedback"]');
+    const btns = root.querySelectorAll('.quiz-opt');
+
+    function renderQ() {
+      const q = questions[idx];
+      counterEl.textContent = (idx + 1) + ' / ' + questions.length;
+      textEl.textContent = q.text;
+      fbEl.className = 'quote-box';
+      fbEl.innerHTML = 'Scegli il protocollo migliore e verifica la motivazione da Colloquio.';
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const choice = Number(btn.dataset.choice);
+        const q = questions[idx];
+        if (choice === q.correct) {
+          fbEl.className = 'ok-box';
+          fbEl.innerHTML = q.why;
+        } else {
+          fbEl.className = 'quote-box';
+          fbEl.innerHTML = q.hints[choice] || '💡 Riconsidera direzione del traffico e frequenza degli eventi.';
+        }
+      });
+    });
+
+    root.querySelector('[data-action="prev-q"]')?.addEventListener('click', () => {
+      idx = (idx - 1 + questions.length) % questions.length;
+      renderQ();
+    });
+    root.querySelector('[data-action="next-q"]')?.addEventListener('click', () => {
+      idx = (idx + 1) % questions.length;
+      renderQ();
+    });
+    renderQ();
+  })();
 </script>
 </body>
 </html>

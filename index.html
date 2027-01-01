@@ -39,6 +39,11 @@
   <section class="page-hero">
     <h1>Sistemi Distribuiti Moderni: WebSocket, REST API e DevOps</h1>
     <p>Classe 5ª ITIS Informatica · Dai Socket Java alla piattaforma interoperabile Smart Campus (30 ore · 13 moduli) &nbsp;•&nbsp; Autore: <strong>Prof. Marco R. Cristaldi</strong> (con supporto Google Gemini)</p>
+    <div class="widget-actions">
+      <a class="btn btn-sm btn-green" href="codice/client-web/index.html?demo=1">⚡ Dashboard Web Live (Demo)</a>
+      <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/tree/main/codice" target="_blank" rel="noopener">💻 Codice Smart Campus</a>
+      <a class="btn btn-sm" href="https://github.com/Amarte81/tpsit-5-sistemi-distribuiti/blob/main/codice/API.md" target="_blank" rel="noopener">📐 Contratto API.md</a>
+    </div>
   </section>
 
   <section class="hub-toolbar" aria-label="Legenda e strumenti dell'albero">
@@ -50,8 +55,6 @@
       <span class="pill advanced">Avanzato</span>
     </div>
     <div class="controls">
-      <button type="button" class="btn btn-sm" id="btnExpandTree">Espandi tutto</button>
-      <button type="button" class="btn btn-sm" id="btnCollapseTree">Comprimi rami</button>
       <button type="button" class="btn btn-sm" id="btnOpenDD">Apri dettagli</button>
       <button type="button" class="btn btn-sm" id="btnCloseDD">Chiudi dettagli</button>
     </div>
@@ -415,11 +418,6 @@ function toggleBranch(id) {
 function vote(id, d) { state.votes[id] = Math.max(0, state.votes[id] + d); render(); }
 function toggleSelect(id) { state.selected.has(id) ? state.selected.delete(id) : state.selected.add(id); render(); }
 
-document.getElementById("btnExpandTree").addEventListener("click", () => { state.collapsed.clear(); render(); });
-document.getElementById("btnCollapseTree").addEventListener("click", () => {
-  Object.values(NODES).forEach(n => { if (n.children.length) state.collapsed.add(n.id); });
-  render();
-});
 document.getElementById("btnOpenDD").addEventListener("click", () => document.querySelectorAll("details.dd").forEach(d => d.open = true));
 document.getElementById("btnCloseDD").addEventListener("click", () => document.querySelectorAll("details.dd").forEach(d => d.open = false));
 

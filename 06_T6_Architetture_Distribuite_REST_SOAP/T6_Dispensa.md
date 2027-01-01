@@ -106,7 +106,7 @@ PUT    /api/soglie.php                   -> 200 OK (aggiornamento idempotente)
 
 | Livello | Attività operativa in classe o laboratorio |
 | :--- | :--- |
-| **Base** | Scrivi nel tuo repository il file **`API.md`** documentando i 3 endpoint di Smart Campus (`GET /api/aule.php`, `GET/POST /api/letture.php`, `PUT /api/soglie.php`) con metodo, URL e status code attesi. |
+| **Base** | Scrivi nel tuo repository il file **`API.md`** documentando i 3 endpoint di Smart Campus (`GET /api/aule.php`, `GET/POST /api/letture.php`, `PUT /api/soglie.php`) con metodo, URL e status code attesi (puoi confrontarti alla fine con il contratto completo `codice/API.md`). |
 | **Intermedio** | Aggiungi ad `API.md` gli esempi completi di richiesta e risposta JSON per ogni codice di errore (`400`, `401`, `404`, `422`). |
 | **Avanzato** | Progetta in `API.md` un quarto endpoint REST `DELETE /api/letture.php?id=<n>` specificando autenticazione, idempotenza (`200`/`204` vs `404`) e confronto tra `401 Unauthorized` e `403 Forbidden`. |
 

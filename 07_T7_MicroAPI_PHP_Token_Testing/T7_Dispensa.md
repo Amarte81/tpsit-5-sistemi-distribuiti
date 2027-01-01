@@ -120,7 +120,7 @@ curl -i -X PUT http://localhost/smart-campus/api/soglie.php \
 
 | Livello | Attività operativa in classe o laboratorio |
 | :--- | :--- |
-| **Base** | Avvia XAMPP, importa `codice/db/smart_campus.sql`, copia `codice/api-php/` in `htdocs/smart-campus/api/`, crea `config.php` da `config.example.php` ed esegui `codice/tests/smoke_test.ps1` verificando i 5 codici (`200`, `404`, `401`, `201`, `422`). |
+| **Base** | Avvia XAMPP, importa `codice/db/smart_campus.sql`, lancia `codice/installa_su_xampp.bat` (che copia `api-php/` e `client-web/` in `C:\xampp\htdocs\smart-campus\` e crea `config.php` senza sovrascriverlo), consulta `codice/API.md` ed esegui `codice/tests/smoke_test.ps1` verificando i 5 codici (`200`, `404`, `401`, `201`, `422`). |
 | **Intermedio** | Apri un branch Git `feat/api-filtri` e aggiungi a `GET /api/letture.php` un parametro opzionale `?solo_allarmi=1` che filtra con PDO solo le righe con `in_allarme = 1`. Testa con `curl`. |
 | **Avanzato** | Estendi `GET /api/letture.php` con paginazione (`?page=1&limit=10`) restituendo un oggetto JSON con metadati `page`, `limit`, `total_records` e `letture`, poi verifica con Hoppscotch/curl e apri una Pull Request. |
 

@@ -116,7 +116,7 @@ In un sistema distribuito i guasti sono normali, mai eccezioni impreviste:
 
 | Livello | Attività operativa in classe o laboratorio |
 | :--- | :--- |
-| **Base** | Avvia XAMPP + `SmartCampusWsServer` (con `API_BASE_URL` attivato in `avvia_server.bat`) + `SmartCampusSwingClient`. Clicca **"Aggiorna Storico (GET)"** nella scheda 2 e verifica che la `JTable` si popoli dai dati MySQL. |
+| **Base** | Esegui `codice/installa_su_xampp.bat`, avvia XAMPP + `SmartCampusWsServer` (con `API_BASE_URL` attivo: all'avvio sincronizza automaticamente le soglie CO2 salvate su MySQL tramite `GET /api/aule.php`) + `SmartCampusSwingClient`. Clicca **"Aggiorna Storico (GET)"** nella scheda 2 e verifica che la `JTable` si popoli dai dati MySQL (sulla LIM senza XAMPP puoi anche usare il pulsante **"🧪 Avvia Demo Offline"** nella Dashboard Web). |
 | **Intermedio** | Prova la **demo end-to-end interoperabile**: abbassa la soglia di `LAB-INFO-2` a `700 ppm` dalla Console Swing (PUT), verifica `HTTP 200 OK`, avvia il simulatore e osserva l'allarme comparire sia su Swing sia sulla Dashboard Web e nello storico MySQL! |
 | **Avanzato** | Aggiungi un menu a tendina nella scheda 2 di `SmartCampusSwingClient.java` per filtrare lo storico REST per singola aula (`?aula=LAB-INFO-2`), gestendo un eventuale `401` con una finestra `JOptionPane` sull'EDT. Apri una PR sul tuo repo. |
 

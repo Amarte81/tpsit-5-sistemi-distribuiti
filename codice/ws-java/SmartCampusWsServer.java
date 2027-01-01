@@ -46,16 +46,63 @@ public class SmartCampusWsServer extends MiniWebSocketServer {
         public String report_md;  // Contenuto Markdown annidato dentro il payload JSON
     }
 
+    /** DTO per lettura soglie iniziali da GET /api/aule.php al boot. */
+    static class RispostaAuleApi {
+        java.util.List<AulaApiDto> aule;
+    }
+
+    static class AulaApiDto {
+        String codice;
+        Double soglia_co2;
+    }
+
     public SmartCampusWsServer(int port, String apiBaseUrl, String apiToken) {
         super(port);
         this.apiBaseUrl = apiBaseUrl;
         this.apiToken = apiToken;
 
-        // Soglie iniziali di default (allineate a smart_campus.sql)
+        // Soglie iniziali di fallback (usate finché XAMPP non è attivo)
         soglieCo2.put("LAB-INFO-1", 1000.0);
         soglieCo2.put("LAB-INFO-2", 1000.0);
         soglieCo2.put("AULA-MAGNA", 900.0);
         soglieCo2.put("LAB-TPSIT", 1000.0);
+
+        if (apiBaseUrl != null && !apiBaseUrl.isBlank()) {
+            caricaSoglieInizialiDaApi();
+        }
+    }
+
+    public double getSogliaCo2(String aula) {
+        return soglieCo2.getOrDefault(aula.toUpperCase(), 1000.0);
+    }
+
+    /** Sincronizza all'avvio le soglie salvate su MySQL via GET /api/aule.php (fallback silenzioso ai default). */
+    public void caricaSoglieInizialiDaApi() {
+        try {
+            String endpoint = apiBaseUrl.replaceAll("/+$", "") + "/aule.php";
+            HttpRequest req = HttpRequest.newBuilder()
+                    .uri(URI.create(endpoint))
+                    .timeout(Duration.ofSeconds(3))
+                    .GET()
+                    .build();
+            HttpResponse<String> resp = httpClient.send(req, HttpResponse.BodyHandlers.ofString());
+            if (resp.statusCode() == 200) {
+                RispostaAuleApi body = gson.fromJson(resp.body(), RispostaAuleApi.class);
+                if (body != null && body.aule != null) {
+                    int count = 0;
+                    for (AulaApiDto a : body.aule) {
+                        if (a.codice != null && a.soglia_co2 != null && a.soglia_co2 >= 400 && a.soglia_co2 <= 5000) {
+                            soglieCo2.put(a.codice.trim().toUpperCase(), a.soglia_co2);
+                            count++;
+                        }
+                    }
+                    System.out.println("[WS<-REST] Caricate " + count + " soglie iniziali da " + endpoint);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("[WS<-REST] API PHP non raggiungibile al boot (" + e.getMessage()
+                    + "): uso soglie di default in memoria.");
+        }
     }
 
     @Override

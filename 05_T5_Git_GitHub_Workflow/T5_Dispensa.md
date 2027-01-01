@@ -81,7 +81,7 @@ soglieCo2.put("LAB-INFO-2", 950.0);
 soglieCo2.put("LAB-INFO-2", 1000.0);
 >>>>>>> feat/aggiorna-soglie
 ```
-Per risolverlo: scegli la riga giusta (o combina entrambe) usando l'editor **Merge Editor di VS Code**, rimuovi i marcatori `<<< === >>>`, verifica che il codice compili, poi esegui `git add <file>` e `git commit`.
+Per risolverlo: scegli la riga giusta (o combina entrambe) usando l'editor **Merge Editor di VS Code**, rimuovi i marcatori `<<< === >>>`, verifica che il codice compili, poi esegui `git add <file>` e `git commit`. Nelle slide LIM (`T5_LIM.html`) trovi anche un **simulatore interattivo di risoluzione conflitti e Conventional Commits** per esercitarti prima del laboratorio.
 
 ### 📊 Perché questo metodo funziona (Evidenze e riferimenti)
 - **Standard industriale universale:** la documentazione ufficiale Git e la specifica Conventional Commits garantiscono cronologie leggibili, rollback rapidi e integrazione diretta con le pipeline CI ([Pro Git Book — Chacon & Straub](https://git-scm.com/book/en/v2) · [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)).

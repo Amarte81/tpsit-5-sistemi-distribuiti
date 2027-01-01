@@ -34,10 +34,11 @@ Percorso integrativo TPSIT 5ª bilanciato 50/50 tra Esame di Stato e mondo del l
 
 ## Progetto Filo Rosso: *Smart Campus* (`codice/`)
 
-Tutto il codice di riferimento compilabile e testato è in [`codice/`](codice/README.md):
-- **Server WebSocket in Java puro (`codice/ws-java/`):** `MiniWebSocketServer.java` su `ServerSocket` (zero JAR WebSocket) + solo `gson-2.11.0.jar`, `SmartCampusWsServer.java`, `SensoreSimulatore.java` e script `.bat` per Windows.
+Tutto il codice di riferimento compilabile e testato è in [`codice/`](codice/README.md) (contratto completo in [`codice/API.md`](codice/API.md)):
+- **Server WebSocket in Java puro (`codice/ws-java/`):** `MiniWebSocketServer.java` su `ServerSocket` (zero JAR WebSocket) + solo `gson-2.11.0.jar`, `SmartCampusWsServer.java` (con sincronizzazione soglie all'avvio da REST API), `SensoreSimulatore.java` e script `.bat` per Windows.
 - **Client Desktop Java Swing (`codice/client-swing/`):** `SmartCampusSwingClient.java` (JDK 11+ `HttpClient` + `WebSocket` nativi, thread-safe sull'EDT).
-- **Dashboard Web (`codice/client-web/`):** interfaccia HTML5/CSS3/JS (`fetch` + `WebSocket`, DOM XSS-safe).
-- **Micro-API REST PHP 8+ (`codice/api-php/` + `codice/db/smart_campus.sql`):** `aule.php`, `letture.php`, `soglie.php` stateless per XAMPP con Bearer Token / `X-API-Key`, CORS e PDO.
-- **Audit IA, Palestra T9, Docker & CI:** `codice/ai-audit-sfida/`, `codice/verifica-t9-palestra/`, `codice/docker/`, `codice/tests/` e workflow automatico [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+- **Dashboard Web (`codice/client-web/`):** interfaccia HTML5/CSS3/JS (`fetch` + `WebSocket`, DOM XSS-safe) con **Modalità Demo Offline 1-click** (`?demo=1`) pronta per la LIM su GitHub Pages senza server locali.
+- **Micro-API REST PHP 8+ (`codice/api-php/` + `codice/db/smart_campus.sql`):** `aule.php`, `letture.php`, `soglie.php` stateless per XAMPP con Bearer Token / `X-API-Key`, CORS, PDO e installer rapido Windows [`codice/installa_su_xampp.bat`](codice/installa_su_xampp.bat).
+- **Audit IA, Palestra T9, Docker & CI:** `codice/ai-audit-sfida/`, `codice/verifica-t9-palestra/`, `codice/docker/`, `codice/tests/` e workflow automatico [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (audit KSM/LIM + Java WS E2E + test funzionali HTTP REST PHP).
+
 

@@ -1,4 +1,4 @@
-name: Smart Campus CI (PHP + Java + WebSocket E2E + JSON)
+name: Smart Campus CI (PHP REST + Java WS E2E + Audit KSM/LIM)
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   verifica-codice:
-    name: Lint PHP, Compila Java, Test WebSocket & JSON
+    name: Lint PHP, REST Live, Java WS E2E & Audit Corso
     runs-on: ubuntu-latest
 
     steps:
@@ -21,10 +21,16 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Setup PHP 8.3
+      - name: Setup Node.js 22 (JS syntax audit)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup PHP 8.3 (PDO + SQLite per test funzionali REST)
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
+          extensions: pdo, pdo_mysql, pdo_sqlite, sqlite3
 
       - name: Controllo sintassi PHP (php -l)
         run: |
@@ -38,10 +44,10 @@ jobs:
           python3 -m json.tool codice/tests/sample_telemetria.json > /dev/null
           echo "JSON valido!"
 
-      - name: Compilazione sorgenti Java (WS Server, Simulatore, Client Swing, Audit, Palestra)
+      - name: Compilazione sorgenti Java (-Xlint:serial)
         run: |
           mkdir -p /tmp/sc-build
-          javac -encoding UTF-8 -d /tmp/sc-build \
+          javac -Xlint:serial -encoding UTF-8 -d /tmp/sc-build \
             -cp "codice/ws-java/lib/gson-2.11.0.jar" \
             codice/ws-java/HandshakeDemoServer.java \
             codice/ws-java/MiniWebSocketServer.java \
@@ -52,6 +58,10 @@ jobs:
             codice/verifica-t9-palestra/PalestraSwingStarter.java \
             codice/tests/WsEndToEndTest.java
 
-      - name: Test End-to-End WebSocket RFC 6455 + Gson
+      - name: Test End-to-End WebSocket RFC 6455 + Boot Sync REST (10 asserzioni)
         run: |
           java -cp "/tmp/sc-build:codice/ws-java/lib/gson-2.11.0.jar" WsEndToEndTest
+
+      - name: Audit KSM/LIM (13 moduli) + Test Funzionali HTTP REST PHP (13 asserzioni)
+        run: |
+          python3 codice/tests/ci_validate_and_rest_test.py

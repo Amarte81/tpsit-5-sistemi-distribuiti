@@ -163,7 +163,29 @@ public class WsEndToEndTest {
             String pong = pongFuture.get(3, TimeUnit.SECONDS);
             assertTrue("PING-SC".equals(pong), "Atteso PONG 'PING-SC', ricevuto: " + pong);
 
-            System.out.println("PASS: WsEndToEndTest superato (9/9 asserzioni RFC 6455 + filtri + RUMORE + PING/PONG + Gson)!");
+            // 10. Verifica caricamento soglie iniziali al boot da GET /aule.php (con mock HttpServer JDK)
+            com.sun.net.httpserver.HttpServer mockApi = com.sun.net.httpserver.HttpServer.create(
+                    new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+            mockApi.createContext("/api/aule.php", exchange -> {
+                byte[] resp = "{\"totale\":1,\"aule\":[{\"codice\":\"LAB-INFO-2\",\"soglia_co2\":825}]}"
+                        .getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().add("Content-Type", "application/json; charset=utf-8");
+                exchange.sendResponseHeaders(200, resp.length);
+                exchange.getResponseBody().write(resp);
+                exchange.close();
+            });
+            mockApi.start();
+            try {
+                int apiPort = mockApi.getAddress().getPort();
+                SmartCampusWsServer bootSynced = new SmartCampusWsServer(
+                        18089, "http://127.0.0.1:" + apiPort + "/api", "DEMO");
+                assertTrue(bootSynced.getSogliaCo2("LAB-INFO-2") == 825.0,
+                        "Attesa soglia boot 825.0 da REST API, trovata: " + bootSynced.getSogliaCo2("LAB-INFO-2"));
+            } finally {
+                mockApi.stop(0);
+            }
+
+            System.out.println("PASS: WsEndToEndTest superato (10/10 asserzioni RFC 6455 + boot sync REST + filtri + PING/PONG + Gson)!");
         } finally {
             wsAll.sendClose(WebSocket.NORMAL_CLOSURE, "Test completato").join();
             wsLab1.sendClose(WebSocket.NORMAL_CLOSURE, "Test completato").join();
